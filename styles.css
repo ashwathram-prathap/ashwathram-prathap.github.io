@@ -1243,4 +1243,5 @@ h3 {
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .webring .hawk { filter: grayscale(100%) brightness(1.8); }
 }
-.footer .webring + .webring { margin-left: -0.5rem; padding-left: 1rem; border-left: 1px solid var(--border); }
+.rings { display: flex; align-items: center; gap: 1rem; }
+.rings .webring + .webring { padding-left: 1rem; border-left: 1px solid var(--border); }
