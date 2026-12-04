@@ -1236,3 +1236,11 @@ h3 {
   :root:not([data-theme="light"]) .webring .ring-light { display: none; }
   :root:not([data-theme="light"]) .webring .ring-dark { display: block; }
 }
+
+/* Laurier webring (laurier.network): hawk in greyscale, lifted to light grey in dark mode */
+.webring .hawk { filter: grayscale(100%); }
+:root[data-theme="dark"] .webring .hawk { filter: grayscale(100%) brightness(1.8); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .webring .hawk { filter: grayscale(100%) brightness(1.8); }
+}
+.footer .webring + .webring { margin-left: -0.5rem; padding-left: 1rem; border-left: 1px solid var(--border); }
