@@ -99,7 +99,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Tinos:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261219j">
+  <link rel="stylesheet" href="styles.css?v=20261219k">
   <link rel="modulepreload" href="vendor/three.module.min.js">
 </head>
 <body>
@@ -180,6 +180,7 @@
     </section>
 
     <div class="sheet" id="datasheet">
+      <div class="rail rail-l" aria-hidden="true"><i></i></div><div class="rail rail-r" aria-hidden="true"><i></i></div>
       <div class="statusbar" aria-label="Status">
         <div class="frame statusbar-inner">
           <span class="sb-item"><i class="sb-dot"></i>Open to a Summer 2027 co-op</span>
@@ -711,6 +712,15 @@
             setTimeout(function () { window.ap1Unlock("overclock"); }, 2700);
           }
         });
+      })();
+
+      /* Side pins: drift a little slower than the page */
+      (function () {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        var rails = document.querySelectorAll(".rail"), tick = false;
+        function upd() { tick = false; var y = (-window.scrollY * 0.18).toFixed(1) + "px"; rails.forEach(function (r) { r.style.setProperty("--ry", y); }); }
+        window.addEventListener("scroll", function () { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
+        upd();
       })();
 
       /* Last updated, from the repo's latest commit */
