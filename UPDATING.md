@@ -84,3 +84,10 @@ Add to `experience: [` (or `leadership: [`), newest first.
 
 - Only true facts with real numbers. No em dashes.
 - Team results stay credited to the team.
+
+## Added Dec 19 (v10)
+
+- **Competitions**: add a row to `competitions` in `content.js` (name, kind, when, status: going / competed / award, note, links). Newest first.
+- **Hero chapters and chip labels**: `chip` in `content.js`. `chip.blocks` renames the labels on the die; `chip.chapters` holds the three hero panels (cs, both, bba). The "Now building" line at the end of the hero is built from `building` automatically.
+- **Now building diagrams**: set `fig` on a building item to one of `orderbook`, `drop`, `channel` (drawings live in `figures.js`). Leave it out for no diagram.
+- **Resumes**: `resume.pdf` is the SWE resume, `resume-business.pdf` the business one. Business view links the business one automatically. Replace the files to update (phone number removed for the public site).

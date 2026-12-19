@@ -16,6 +16,7 @@ window.SITE = {
   building: [
     {
       title: "market-sim",
+      fig: "orderbook",
       side: "both",
       show: "all tech biz",
       status: "In progress",
@@ -26,6 +27,7 @@ window.SITE = {
     },
     {
       title: "Dibs",
+      fig: "drop",
       side: "cs",
       show: "all tech",
       status: "Live",
@@ -36,13 +38,14 @@ window.SITE = {
     },
     {
       title: "ashwa.builds",
+      fig: "channel",
       side: "both",
       show: "all tech biz",
       status: "Posting from January 2027",
       what: "My build-in-public channel: hard tech, explained quickly, plus conversations with people building things.",
       mine: "",
       tags: ["Content"],
-      links: [["TikTok", "https://www.tiktok.com/@ashwa.builds"], ["X", "https://x.com/ashwabuilds"], ["Instagram", "https://www.instagram.com/ashwa.builds/"]]
+      links: [["TikTok", "https://www.tiktok.com/@ashwa.builds"], ["X", "https://x.com/ashwabuilds"], ["Instagram", "https://www.instagram.com/ashwa.builds/"], ["Email", "mailto:ashwa.builds@gmail.com"]]
     }
   ],
 
@@ -198,6 +201,51 @@ window.SITE = {
   channel: [
     ["TikTok", "https://www.tiktok.com/@ashwa.builds"],
     ["X", "https://x.com/ashwabuilds"],
-    ["Instagram", "https://www.instagram.com/ashwa.builds/"]
-  ]
+    ["Instagram", "https://www.instagram.com/ashwa.builds/"],
+    ["ashwa.builds@gmail.com", "mailto:ashwa.builds@gmail.com"]
+  ],
+
+  /* ---------- Competitions (small entries, newest first) ----------
+     status: "Going", "Competed", "Award", or anything short */
+  competitions: [
+    { name: "UofTHacks 14", kind: "Hackathon", when: "Jan 2027", side: "cs", show: "all tech", status: "Going", note: "University of Toronto." },
+    { name: "DeltaHacks 13", kind: "Hackathon", when: "Jan 2027", side: "cs", show: "all tech", status: "Going", note: "McMaster University." },
+    { name: "Greenovation 2026", kind: "Case competition", when: "Nov 2026", side: "bba", show: "all biz", status: "Competed",
+      note: "Laurier's Waterloo campus diverts 23% of its waste from landfill; Brantford diverts 72%. Our team of five pitched The Hawk Waste Games: six residences compete for six weeks, with lobby scoreboards and coaches at the bins, aiming for 33%. My role: operations and logistics lead. Didn't make finals.",
+      links: [["Team post", "https://www.linkedin.com/feed/update/urn:li:ugcPost:7527483814252785665/"]] },
+    { name: "Toronto Case Summit 2026", kind: "Case competition", when: "Nov 2026", side: "bba", show: "all biz", status: "Competed", note: "In-person case competition hosted by the Laurier Case Team with TD. Team of four. Didn't win." },
+    { name: "Cal Hacks 13.0", kind: "Hackathon", when: "Oct 2026", side: "both", show: "all tech biz", status: "Competed", note: "UC Berkeley. Built Sidecall with a team of four.", links: [["Sidecall", "#sidecall"]] },
+    { name: "Pivot Hacks 2026", kind: "Hackathon", when: "2026", side: "cs", show: "all tech", status: "Award", note: "Built UniMate with a team of four in 12 hours. Two sponsor awards.", links: [["UniMate", "#unimate"]] }
+  ],
+
+  /* ---------- The 3D chip at the top ----------
+     blocks: the label pinned to each block on the die (the layout itself is fixed).
+     chapters: the big text and numbers shown while the camera visits each cluster. */
+  chip: {
+    blocks: {
+      engine: "LLM inference engine", cube: "Balancing cube", unimate: "UniMate",
+      tracker: "Data centre deal tracker", sidecall: "Sidecall",
+      frc: "FRC sponsorship", policy: "Budget request", zebra: "Zebra Canada", sbafa: "Business association"
+    },
+    chapters: {
+      cs: {
+        kicker: "Engineering cluster · Waterloo CS",
+        title: "An LLM inference engine, from scratch.",
+        stats: [["22.3", " tok/s", "Qwen2.5-7B decode in 4-bit, using 4.09 GiB"], ["82%", "", "of llama.cpp's speed on byte-identical weights"], ["3.1x", "", "faster decode after a 4-bit GPU kernel fix"]],
+        sub: "C++20 and Apple Metal, built by directing Codex agents. Logits match Hugging Face."
+      },
+      both: {
+        kicker: "The fabric · where the two meet",
+        title: "Deal research, built like software.",
+        stats: [["40", "", "Canadian data centre projects sourced"], ["17", "", "deals mapped across 5 provinces"], ["567", "", "evidence rows, each tied to a verbatim source quote"]],
+        sub: "A schema validator and 125 tests gate one build: an offline map site, an Excel workbook and a brief."
+      },
+      bba: {
+        kicker: "Business cluster · Laurier BBA",
+        title: "Money raised, policy drafted, teams run.",
+        stats: [["$100K+", "", "raised alongside my FRC teammates"], ["$4M", "/yr", "federal budget request I drafted at an MP's office"], ["12", "", "students on the FRC business team I ran"]],
+        sub: "Plus Gen Z marketing at Zebra Canada, and a business association I founded and grew into multiple chapters."
+      }
+    }
+  }
 };

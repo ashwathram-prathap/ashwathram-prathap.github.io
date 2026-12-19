@@ -311,7 +311,8 @@ function build() {
   bp.visible = false;
 
   let view = root.dataset.lens || "all";
-  window.AP1Scene = { setView: (v) => { view = v; } };
+  let boost = 0, clock = 0;
+  window.AP1Scene = { setView: (v) => { view = v; }, overclock: () => { boost = 1; } };
 
   /* ---------- Loop ---------- */
   let W = 1, H = 1, target = 0, prog = 0, visible = true, last = 0, dprCap = 2;
@@ -339,7 +340,9 @@ function build() {
     if (!visible) return;
     const dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016;
     last = now;
-    const t = now / 1000;
+    boost *= Math.exp(-dt * 0.7);
+    clock += dt * (1 + boost * 6);
+    const t = clock;
     prog += (target - prog) * (1 - Math.exp(-dt * 7));
     const p = prog;
 
@@ -381,6 +384,7 @@ function build() {
       v += win(p, 0.7, 0.82) * (b.side === "bba" ? 1 : 0);
       v += win(p, 0.86, 1.1) * 0.45;
       v *= dimFor(b.side);
+      v = v * (1 + boost * 1.6) + boost * 0.5;
       gl.mat.uniforms.uI.value = v;
       gl.mat.uniforms.uTime.value = t;
       lit[b.side] = Math.max(lit[b.side] || 0, v);

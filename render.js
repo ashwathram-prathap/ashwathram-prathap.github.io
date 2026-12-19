@@ -10,10 +10,30 @@
   function chips(list) { return list && list.length ? '<ul class="chips" aria-label="Stack">' + list.map(function (c) { return "<li>" + esc(c) + "</li>"; }).join("") + "</ul>" : "<span></span>"; }
   function fill(sel, html) { var el = document.querySelector(sel); if (el) el.insertAdjacentHTML("beforeend", html); }
 
+  /* The 3D chip's chapters and pins */
+  if (S.chip) {
+    document.querySelectorAll("[data-chapter]").forEach(function (el) {
+      var c = S.chip.chapters && S.chip.chapters[el.dataset.chapter];
+      if (!c) return;
+      var g = el.dataset.chapter === "cs" ? "g-cs" : el.dataset.chapter === "bba" ? "g-bba" : "g-both";
+      el.innerHTML = '<p class="chap-kicker ' + g + '">' + esc(c.kicker) + '</p>' +
+        '<h2 class="chap-title' + (el.dataset.chapter === "bba" ? " serif" : "") + '">' + esc(c.title) + '</h2>' +
+        '<dl class="chap-stats">' + (c.stats || []).map(function (st) { return "<div><dt>" + esc(st[0]) + (st[1] ? "<small>" + esc(st[1]) + "</small>" : "") + "</dt><dd>" + esc(st[2]) + "</dd></div>"; }).join("") + '</dl>' +
+        (c.sub ? '<p class="chap-sub">' + esc(c.sub) + '</p>' : "");
+    });
+    document.querySelectorAll("[data-pin-label]").forEach(function (el) {
+      var t = S.chip.blocks && S.chip.blocks[el.dataset.pinLabel];
+      if (t) el.textContent = t;
+    });
+  }
+  var now = document.querySelector('[data-render="now-line"]');
+  if (now && S.building && S.building.length) now.textContent = "Now building: " + S.building.map(function (b) { return b.title; }).join(" · ");
+
   /* Now building */
   fill('[data-render="building"]', S.building.map(function (b) {
     var live = /live/i.test(b.status);
     return '<article class="nb" data-side="' + esc(b.side) + '"' + show(b.show) + '>' +
+      (b.fig ? '<canvas class="bp nb-fig" data-fig="' + esc(b.fig) + '" data-fixed="1" aria-hidden="true"></canvas>' : "") +
       '<p class="nb-status mono"><i class="' + (live ? "dot-live" : "dot-wip") + '"></i>' + esc(b.status) + '</p>' +
       '<h3>' + esc(b.title) + '</h3>' +
       '<p class="nb-what">' + esc(b.what) + '</p>' +
@@ -47,6 +67,16 @@
   }
   fill('[data-render="experience"]', rows(S.experience));
   fill('[data-render="leadership"]', rows(S.leadership));
+
+  /* Competitions */
+  if (S.competitions) fill('[data-render="competitions"]', '<ol class="comps">' + S.competitions.map(function (c) {
+    var cls = /award/i.test(c.status) ? "st-award" : /going/i.test(c.status) ? "st-going" : "st-done";
+    return '<li class="comp" data-side="' + esc(c.side) + '"' + show(c.show) + '>' +
+      '<span class="comp-when mono">' + esc(c.when) + '</span>' +
+      '<span class="comp-main"><b>' + esc(c.name) + '</b> <span class="comp-kind mono">' + esc(c.kind) + '</span>' +
+      (c.note ? '<span class="comp-note">' + esc(c.note) + '</span>' : "") + '</span>' +
+      '<span class="comp-side"><span class="comp-st ' + cls + ' mono">' + esc(c.status) + '</span>' + links(c.links) + '</span></li>';
+  }).join("") + '</ol>');
 
   /* Links */
   var soc = S.socials.map(function (l) { return '<a href="' + esc(l[1]) + '">' + esc(l[0]) + '</a>'; }).join("");

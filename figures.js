@@ -317,6 +317,72 @@
     term(g, "\u25A0 = one company screened · stress-test report", 14, h - 14, { size: 9, a: 0.55 });
   };
 
+  /* ---------- Now building ---------- */
+
+  /* market-sim: a limit order book, bids and asks around the mid, orders arriving and filling (illustrative) */
+  DRAW.orderbook = function (c, t) {
+    var o = setup(c), g = o.g, w = o.w, h = o.h, levels = 4, rowH = (h - 44) / (levels * 2), mid = 22 + levels * rowH, cx = w / 2;
+    function depth(i, side) { return 0.25 + 0.6 * Math.abs(Math.sin(i * 1.7 + side * 2.3 + t * 0.6 + Math.sin(t * 0.37 + i) * 0.8)); }
+    for (var i = 0; i < levels; i++) {
+      var ya = mid - (i + 1) * rowH, yb = mid + i * rowH;
+      var da = depth(i, 1) * (w / 2 - 54), db = depth(i, 0) * (w / 2 - 54);
+      g.fillStyle = PURP + (0.55 - i * 0.06) + ")"; g.fillRect(cx + 26, ya + 2, da, rowH - 4);
+      g.fillStyle = GOLD + (0.6 - i * 0.07) + ")"; g.fillRect(cx - 26 - db, yb + 2, db, rowH - 4);
+      text(g, (100.05 + i * 0.05).toFixed(2), cx, ya + rowH / 2, { align: "center", size: 9.5, color: PURP + "0.95)" });
+      text(g, (99.95 - i * 0.05).toFixed(2), cx, yb + rowH / 2, { align: "center", size: 9.5, color: GOLD + "1)" });
+    }
+    ink(g, 0.5); g.setLineDash([3, 4]); line(g, 12, mid, w - 12, mid); g.setLineDash([]);
+    text(g, "BID", 12, 12, { size: 9.5, color: GOLD + "1)" }); text(g, "ASK", w - 12, 12, { size: 9.5, align: "right", color: PURP + "1)" });
+    var k = (t * 0.7) % 1, side = Math.floor(t * 0.7) % 2;
+    var hitY = side ? mid + 2 : mid - rowH + 2;
+    if (k > 0.92) { g.fillStyle = "rgba(255,255,255,0.85)"; g.fillRect(side ? cx - 26 - 30 : cx + 26, hitY, 30, rowH - 4); }
+    var sx = side ? w - 12 : 12, ex = side ? cx - 26 - 15 : cx + 26 + 15;
+    packet(g, [sx + (ex - sx) * k, side ? mid + rowH / 2 : mid - rowH / 2], "rgba(255,255,255,0.95)");
+    text(g, "illustrative order flow", w / 2, h - 10, { align: "center", size: 9, a: 0.45 });
+  };
+
+  /* Dibs: one category drops at 9 PM; each answer can be claimed by one person */
+  DRAW.drop = function (c, t) {
+    var o = setup(c), g = o.g, w = o.w, h = o.h, cols = 6, rows = 3, gap = 6, top = 34;
+    var cw = (w - 24 - gap * (cols - 1)) / cols, ch = (h - top - 26 - gap * (rows - 1)) / rows;
+    var n = cols * rows, cycle = (t * 1.6) % (n + 6), claimed = Math.floor(cycle);
+    text(g, "9:00 PM ET · today's category drops", 12, 14, { size: 9.5, color: GOLD + "1)" });
+    for (var i = 0; i < n; i++) {
+      var r = Math.floor(i / cols), cI = i % cols, x = 12 + cI * (cw + gap), y = top + r * (ch + gap);
+      var order = (i * 7) % n, got = order < claimed;
+      g.strokeStyle = got ? GOLD + "0.95)" : INK + "0.35)"; g.lineWidth = 1; g.strokeRect(x, y, cw, ch);
+      if (got) { g.fillStyle = GOLD + "0.16)"; g.fillRect(x, y, cw, ch); text(g, "\u2713", x + cw / 2, y + ch / 2, { align: "center", size: 11, color: GOLD + "1)" }); }
+      else { g.fillStyle = INK + "0.12)"; g.fillRect(x + cw * 0.2, y + ch / 2 - 2, cw * 0.6, 4); }
+    }
+    text(g, "each answer: one owner, first come first served", 12, h - 10, { size: 9, a: 0.5 });
+  };
+
+  /* ashwa.builds: record, cut, post */
+  DRAW.channel = function (c, t) {
+    var o = setup(c), g = o.g, w = o.w, h = o.h, y = h * 0.42;
+    var steps = [["record", 0.14], ["cut", 0.42], ["post", 0.7]];
+    steps.forEach(function (s, i) {
+      var x = w * s[1];
+      g.beginPath(); g.arc(x, y, 16, 0, Math.PI * 2); g.strokeStyle = i === 0 ? GOLD + "0.95)" : INK + "0.7)"; g.lineWidth = 1.2; g.stroke();
+      text(g, s[0], x, y + 28, { align: "center", size: 9.5, a: 0.8 });
+      if (i < 2) arrow(g, x + 20, y, w * steps[i + 1][1] - 20, y, INK + "0.5)");
+    });
+    var px = w * 0.14, pulse = (Math.sin(t * 4) + 1) / 2;
+    g.beginPath(); g.arc(px, y, 6 + pulse * 2, 0, Math.PI * 2); g.fillStyle = "rgba(255,80,80," + (0.6 + 0.4 * pulse) + ")"; g.fill();
+    var cx = w * 0.42; g.strokeStyle = INK + "0.8)"; g.beginPath();
+    for (var k = -9; k <= 9; k++) { var hh = Math.abs(Math.sin(t * 5 + k)) * 9 + 2; g.moveTo(cx + k * 1.4, y - hh / 2); g.lineTo(cx + k * 1.4, y + hh / 2); }
+    g.stroke();
+    var outs = ["TikTok", "X", "Instagram"], ox = w * 0.88;
+    outs.forEach(function (s, i) {
+      var oy = y - 30 + i * 30;
+      g.strokeStyle = PURP + "0.6)"; line(g, w * 0.7 + 18, y, ox - 34, oy);
+      text(g, s, ox, oy, { align: "center", size: 9.5, color: PURP + "1)" });
+      var f = (t * 0.6 + i * 0.3) % 1; packet(g, [w * 0.7 + 18 + (ox - 34 - w * 0.7 - 18) * f, y + (oy - y) * f], PURP + "1)");
+    });
+    g.beginPath(); g.moveTo(w * 0.7 - 5, y - 7); g.lineTo(w * 0.7 + 7, y); g.lineTo(w * 0.7 - 5, y + 7); g.closePath(); g.fillStyle = INK + "0.9)"; g.fill();
+    text(g, "posting from January 2027", 12, h - 10, { size: 9, a: 0.5 });
+  };
+
   /* Narrow screens: the same evidence pipeline, top to bottom */
   function pipelineTall(g, w, h, t) {
     var cx = w / 2, bw = w * 0.5, bh = h * 0.13;

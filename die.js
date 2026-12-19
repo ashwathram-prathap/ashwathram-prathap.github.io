@@ -160,7 +160,9 @@
     g.font = "500 " + Math.round(S * 0.012) + "px 'Geist Mono', ui-monospace, Menlo, monospace";
     g.fillText("AP1  ·  CS × BBA  ·  WATERLOO / LAURIER", S * 0.045, S * 0.975);
     if (opts.labels) {
+      var names = (window.SITE && window.SITE.chip && window.SITE.chip.blocks) || {};
       BLOCKS.forEach(function (b) {
+        if (names[b.id]) b.label = names[b.id];
         var size = S * 0.022, maxW = b.w * S * 0.9;
         g.font = "600 " + Math.round(size) + "px Geist, Arial, sans-serif";
         while (g.measureText(b.label).width > maxW && size > S * 0.009) { size *= 0.92; g.font = "600 " + Math.round(size) + "px Geist, Arial, sans-serif"; }

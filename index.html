@@ -99,7 +99,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Tinos:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261219f">
+  <link rel="stylesheet" href="styles.css?v=20261219g">
   <link rel="modulepreload" href="vendor/three.module.min.js">
 </head>
 <body>
@@ -149,42 +149,16 @@
           <p class="chap-sub">Three engineering, two shared, four business.</p>
         </div>
 
-        <div class="chap chap-right" data-a="0.38" data-b="0.53">
-          <p class="chap-kicker g-cs">Engineering cluster · Waterloo CS</p>
-          <h2 class="chap-title">An LLM inference engine, from scratch.</h2>
-          <dl class="chap-stats">
-            <div><dt>22.3<small> tok/s</small></dt><dd>Qwen2.5-7B decode in 4-bit, using 4.09 GiB</dd></div>
-            <div><dt>82%</dt><dd>of llama.cpp's speed on byte-identical weights</dd></div>
-            <div><dt>3.1x</dt><dd>faster decode after a 4-bit GPU kernel fix</dd></div>
-          </dl>
-          <p class="chap-sub">C++20 and Apple Metal, built by directing Codex agents. Logits match Hugging Face.</p>
-        </div>
+        <div class="chap chap-right" data-a="0.38" data-b="0.53" data-chapter="cs"></div>
 
-        <div class="chap chap-right" data-a="0.57" data-b="0.67">
-          <p class="chap-kicker g-both">The fabric · where the two meet</p>
-          <h2 class="chap-title">Deal research, built like software.</h2>
-          <dl class="chap-stats">
-            <div><dt>40</dt><dd>Canadian data centre projects sourced</dd></div>
-            <div><dt>17</dt><dd>deals mapped across 5 provinces</dd></div>
-            <div><dt>567</dt><dd>evidence rows, each tied to a verbatim source quote</dd></div>
-          </dl>
-          <p class="chap-sub">A schema validator and 125 tests gate one build: an offline map site, an Excel workbook and a brief.</p>
-        </div>
+        <div class="chap chap-right" data-a="0.57" data-b="0.67" data-chapter="both"></div>
 
-        <div class="chap chap-left" data-a="0.71" data-b="0.82">
-          <p class="chap-kicker g-bba">Business cluster · Laurier BBA</p>
-          <h2 class="chap-title serif">Money raised, policy drafted, <em>teams run.</em></h2>
-          <dl class="chap-stats">
-            <div><dt>$100K+</dt><dd>raised alongside my FRC teammates</dd></div>
-            <div><dt>$4M<small>/yr</small></dt><dd>federal budget request I drafted at an MP's office</dd></div>
-            <div><dt>12</dt><dd>students on the FRC business team I ran</dd></div>
-          </dl>
-          <p class="chap-sub">Plus Gen Z marketing at Zebra Canada, and a business association I founded and grew into multiple chapters.</p>
-        </div>
+        <div class="chap chap-left" data-a="0.71" data-b="0.82" data-chapter="bba"></div>
 
         <div class="chap chap-bottom chap-outro" data-a="0.88" data-b="1.2">
           <h2 class="chap-title">Open to a Summer 2027 co-op.</h2>
           <p class="chap-sub">Software, AI, product or finance.</p>
+          <p class="chap-now mono" data-render="now-line"></p>
           <div class="actions">
             <a class="btn btn-primary" href="resume.pdf">Resume</a>
             <a class="btn" href="mailto:prathapashwathram@gmail.com">Email me</a>
@@ -194,12 +168,12 @@
         <span class="pin pin-cs" data-block="engine" data-a="0.245" data-b="0.34"><span>Engineering</span></span>
         <span class="pin pin-both" data-block="tracker" data-a="0.245" data-b="0.34"><span>Fabric</span></span>
         <span class="pin pin-bba" data-block="frc" data-a="0.245" data-b="0.34"><span>Business</span></span>
-        <span class="pin pin-cs" data-block="cube" data-a="0.4" data-b="0.53"><span>Balancing cube</span></span>
-        <span class="pin pin-cs" data-block="unimate" data-a="0.4" data-b="0.53"><span>UniMate</span></span>
-        <span class="pin pin-both" data-block="sidecall" data-a="0.585" data-b="0.67"><span>Sidecall</span></span>
-        <span class="pin pin-bba" data-block="policy" data-a="0.725" data-b="0.82"><span>Budget request</span></span>
-        <span class="pin pin-bba" data-block="zebra" data-a="0.725" data-b="0.82"><span>Zebra Canada</span></span>
-        <span class="pin pin-bba" data-block="sbafa" data-a="0.725" data-b="0.82"><span>Association</span></span>
+        <span class="pin pin-cs" data-block="cube" data-a="0.4" data-b="0.53"><span><i data-pin-label="cube">Balancing cube</i></span></span>
+        <span class="pin pin-cs" data-block="unimate" data-a="0.4" data-b="0.53"><span><i data-pin-label="unimate">UniMate</i></span></span>
+        <span class="pin pin-both" data-block="sidecall" data-a="0.585" data-b="0.67"><span><i data-pin-label="sidecall">Sidecall</i></span></span>
+        <span class="pin pin-bba" data-block="policy" data-a="0.725" data-b="0.82"><span><i data-pin-label="policy">Budget request</i></span></span>
+        <span class="pin pin-bba" data-block="zebra" data-a="0.725" data-b="0.82"><span><i data-pin-label="zebra">Zebra Canada</i></span></span>
+        <span class="pin pin-bba" data-block="sbafa" data-a="0.725" data-b="0.82"><span><i data-pin-label="sbafa">Association</i></span></span>
 
         <div class="reveal-progress" aria-hidden="true"><i></i></div>
       </div>
@@ -211,6 +185,7 @@
           <span class="sb-item"><i class="sb-dot"></i>Open to a Summer 2027 co-op</span>
           <span class="sb-item mono">Waterloo, ON · <time id="sb-time">--:--</time> ET</span>
           <span class="sb-item mono" id="sb-git" hidden></span>
+          <button type="button" class="sb-ach mono" id="ach-btn" aria-label="Achievements" aria-expanded="false"><i>◆</i> <span id="ach-count">0/6</span></button>
           <button type="button" class="sb-k mono" id="open-palette" aria-label="Open the command menu"><kbd>⌘</kbd><kbd>K</kbd></button>
         </div>
       </div>
@@ -296,6 +271,11 @@
         <div class="block-body" data-render="projects"><noscript><p>Turn on JavaScript to see project details, or read the <a href="resume.pdf">resume</a>.</p></noscript></div>
       </section>
 
+      <section class="frame ds-sec block" aria-labelledby="competitions" data-key="competitions">
+        <div class="block-head"><h2 class="ds-h" id="competitions"><span class="ds-n index">5</span><span class="t-all">Competitions</span><span class="t-cs">Test runs</span><span class="t-biz">Competitions</span></h2></div>
+        <div class="block-body" data-render="competitions"></div>
+      </section>
+
       <section class="frame ds-sec block" aria-labelledby="experience" data-key="experience">
         <div class="block-head"><h2 class="ds-h" id="experience"><span class="ds-n index">4</span><span class="t-all">Experience</span><span class="t-cs">Revision history</span><span class="t-biz">Track record</span></h2></div>
         <div class="block-body" data-render="experience"></div>
@@ -362,6 +342,13 @@
       </section>
     </div>
 
+    <div class="ach-panel" id="ach-panel" hidden>
+      <p class="mono ach-head">Achievements <span id="ach-count-2"></span></p>
+      <ul id="ach-list"></ul>
+      <p class="mono ach-foot">Saved in this browser only.</p>
+    </div>
+    <div class="ach-toast" id="ach-toast" role="status" aria-live="polite" hidden></div>
+
     <div class="dock" id="dock" role="group" aria-label="Switch how this page reads">
       <span class="dock-label mono">View as</span>
       <button type="button" class="dock-btn" data-lens="tech"><i class="dk-cs"></i>Engineer</button>
@@ -374,13 +361,13 @@
       <div class="palette-box">
         <input class="palette-in" id="palette-in" type="text" placeholder="Jump to a section, open a link, or switch mode" autocomplete="off" spellcheck="false" aria-label="Search commands">
         <ul class="palette-list" id="palette-list" role="listbox"></ul>
-        <p class="palette-foot mono">↑↓ to move · Enter to open · Esc to close</p>
+        <p class="palette-foot mono">↑↓ move · Enter open · Esc close · A / E / B switch views · ? this menu</p>
       </div>
     </div>
   </main>
 
   <footer class="frame footer">
-    <p class="mono">© 2026 Ashwathram Prathap · pronounced ush-vuth-raam pruh-thaap</p>
+    <p class="mono">© 2026 Ashwathram Prathap · pronounced ush-vuth-raam pruh-thaap <span id="last-updated" hidden></span></p>
     <div class="rings">
     <nav class="webring" aria-label="Waterloo CS webring">
       <a href="https://cs.uwatering.com/#https://ashwathram.ca?nav=prev" aria-label="Previous site in the Waterloo CS webring">←</a>
@@ -392,11 +379,11 @@
     <p class="mono foot-links" data-render="channel"></p>
   </footer>
 
-  <script src="content.js?v=20261219e"></script>
-  <script src="render.js?v=20261219e"></script>
-  <script src="die.js?v=20261219b"></script>
-  <script src="figures.js?v=20261219e" defer></script>
-  <script src="cursor.js?v=20261219f" defer></script>
+  <script src="content.js?v=20261219g"></script>
+  <script src="render.js?v=20261219g"></script>
+  <script src="die.js?v=20261219g"></script>
+  <script src="figures.js?v=20261219g" defer></script>
+  <script src="cursor.js?v=20261219g" defer></script>
   <script>
     /* The still die: shown when motion is reduced or 3D can't run */
     (function () {
@@ -407,7 +394,7 @@
       else new MutationObserver(function (m, obs) { if (r.classList.contains("ap1-static")) { paint(); obs.disconnect(); } }).observe(r, { attributes: true, attributeFilter: ["class"] });
     })();
   </script>
-  <script type="module" src="chip.js?v=20261219b" onerror="document.documentElement.classList.remove('ap1-loading');document.documentElement.classList.add('ap1-static')"></script>
+  <script type="module" src="chip.js?v=20261219g" onerror="document.documentElement.classList.remove('ap1-loading');document.documentElement.classList.add('ap1-static')"></script>
   <script nomodule>document.documentElement.classList.remove("ap1-loading"); document.documentElement.classList.add("ap1-static");</script>
   <script>
     (function () {
@@ -417,9 +404,9 @@
       /* The lens: Both worlds, Engineer (Waterloo CS) or Business (Laurier BBA).
          It filters and reorders the page, and the URL (?view=engineering / ?view=business) can be shared */
       var ORDER = {
-        all: ["building", "projects", "experience", "leadership", "skills", "activity", "education"],
-        tech: ["building", "projects", "activity", "skills", "experience", "education"],
-        biz: ["building", "experience", "leadership", "projects", "skills", "education"]
+        all: ["building", "projects", "competitions", "experience", "leadership", "skills", "activity", "education"],
+        tech: ["building", "projects", "competitions", "activity", "skills", "experience", "education"],
+        biz: ["building", "experience", "competitions", "leadership", "projects", "skills", "education"]
       };
       var NAMES = { all: "both worlds", tech: "the engineering view", biz: "the business view" };
       var main = document.getElementById("main");
@@ -448,6 +435,7 @@
         if (window.AP1Scene) window.AP1Scene.setView(lens);
         if (window.drawMeter) window.drawMeter();
         window.dispatchEvent(new Event("resize"));
+        document.querySelectorAll('a[href="resume.pdf"], a[href="resume-business.pdf"]').forEach(function (a) { a.setAttribute("href", lens === "biz" ? "resume-business.pdf" : "resume.pdf"); });
         window.dispatchEvent(new Event("ap1:view"));
         if (push) {
           var url = new URL(location.href);
@@ -527,6 +515,7 @@
           var full = c >= 1 && b >= 1;
           count.classList.toggle("full", full);
           document.querySelector(".meter").classList.toggle("full", full);
+          if (full && window.ap1Unlock) window.ap1Unlock("full");
           if (full && !done) {
             done = true;
             try { localStorage.setItem("both-worlds", "1"); } catch (e) {}
@@ -623,6 +612,98 @@
             draw(data);
           })
           .catch(function () {});
+      })();
+
+      /* ---------- Achievements: small things for exploring ---------- */
+      (function () {
+        var ACH = [
+          ["booted", "Booted", "Scrolled through the whole chip"],
+          ["dual", "Dual core", "Read the page as Engineer and as Business"],
+          ["root", "Root access", "Opened the command menu"],
+          ["full", "Both worlds", "Filled both read meters"],
+          ["handshake", "Handshake", "Reached for an email address"],
+          ["overclock", "Overclocked", "Found the secret"]
+        ];
+        var got = {};
+        try { got = JSON.parse(localStorage.getItem("ap1-ach") || "{}"); } catch (e) {}
+        var btn = document.getElementById("ach-btn"), panel = document.getElementById("ach-panel"), list = document.getElementById("ach-list"), toast = document.getElementById("ach-toast");
+        function paint() {
+          var n = ACH.filter(function (a) { return got[a[0]]; }).length;
+          document.getElementById("ach-count").textContent = n + "/" + ACH.length;
+          document.getElementById("ach-count-2").textContent = n + " of " + ACH.length;
+          list.innerHTML = "";
+          ACH.forEach(function (a) {
+            var li = document.createElement("li"), have = !!got[a[0]];
+            li.className = have ? "have" : "";
+            var b = document.createElement("b"); b.textContent = have ? a[1] : "Locked";
+            var sp = document.createElement("span"); sp.textContent = have || a[0] !== "overclock" ? a[2] : "Hint: type the chip's name anywhere";
+            li.appendChild(b); li.appendChild(sp); list.appendChild(li);
+          });
+          btn.classList.toggle("all", n === ACH.length);
+        }
+        var tt = null;
+        window.ap1Unlock = function (id) {
+          if (got[id]) return;
+          var a = ACH.find(function (x) { return x[0] === id; });
+          if (!a) return;
+          got[id] = Date.now();
+          try { localStorage.setItem("ap1-ach", JSON.stringify(got)); } catch (e) {}
+          paint();
+          toast.innerHTML = "";
+          var i = document.createElement("i"); i.textContent = "◆";
+          var b = document.createElement("b"); b.textContent = a[1];
+          var sp = document.createElement("span"); sp.textContent = a[2];
+          toast.appendChild(i); toast.appendChild(b); toast.appendChild(sp);
+          toast.hidden = false; toast.classList.remove("in"); void toast.offsetWidth; toast.classList.add("in");
+          btn.classList.remove("ping"); void btn.offsetWidth; btn.classList.add("ping");
+          clearTimeout(tt); tt = setTimeout(function () { toast.hidden = true; }, 3800);
+        };
+        btn.addEventListener("click", function () {
+          var open = panel.hidden;
+          panel.hidden = !open; btn.setAttribute("aria-expanded", String(open));
+        });
+        document.addEventListener("click", function (e) { if (!panel.hidden && !panel.contains(e.target) && e.target !== btn && !btn.contains(e.target)) { panel.hidden = true; btn.setAttribute("aria-expanded", "false"); } });
+        paint();
+        /* Booted: reached the end of the chip */
+        var reveal = document.querySelector(".reveal");
+        window.addEventListener("scroll", function () { if (reveal && reveal.getBoundingClientRect().bottom < window.innerHeight * 1.02) window.ap1Unlock("booted"); }, { passive: true });
+        /* Dual core: tried both single views */
+        var seen = {};
+        try { seen = JSON.parse(localStorage.getItem("ap1-seen") || "{}"); } catch (e) {}
+        window.addEventListener("ap1:view", function () {
+          seen[root.dataset.lens] = 1;
+          try { localStorage.setItem("ap1-seen", JSON.stringify(seen)); } catch (e) {}
+          if (seen.tech && seen.biz) window.ap1Unlock("dual");
+        });
+        /* Handshake */
+        document.addEventListener("click", function (e) { var t = e.target.closest && e.target.closest('a[href^="mailto:"], .copy'); if (t) window.ap1Unlock("handshake"); });
+        /* The secret: type ap1 */
+        var buf = "";
+        document.addEventListener("keydown", function (e) {
+          var t = e.target;
+          if (t && /^(input|textarea)$/i.test(t.tagName)) return;
+          buf = (buf + (e.key || "")).slice(-3).toLowerCase();
+          if (buf === "ap1") {
+            window.ap1Unlock("overclock");
+            if (window.AP1Scene && window.AP1Scene.overclock) window.AP1Scene.overclock();
+            root.classList.remove("oc"); void root.offsetWidth; root.classList.add("oc");
+            setTimeout(function () { root.classList.remove("oc"); }, 2600);
+          }
+        });
+      })();
+
+      /* Last updated, from the repo's latest commit */
+      (function () {
+        var el = document.getElementById("last-updated");
+        if (!el || !window.fetch) return;
+        fetch("https://api.github.com/repos/ashwathram-prathap/ashwathram-prathap.github.io/commits?per_page=1")
+          .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+          .then(function (d) {
+            var when = d && d[0] && d[0].commit && d[0].commit.committer && d[0].commit.committer.date;
+            if (!when) return;
+            el.textContent = "Updated " + new Date(when).toLocaleDateString("en-CA", { month: "short", day: "numeric", year: "numeric" });
+            el.hidden = false;
+          }).catch(function () {});
       })();
 
       /* ---------- View dock: always in reach once you're in the sheet ---------- */
@@ -757,12 +838,14 @@
             list.appendChild(li);
           });
         }
-        function show() { back = document.activeElement; box.hidden = false; input.value = ""; idx = 0; render(); input.focus(); }
+        function show() { if (window.ap1Unlock) window.ap1Unlock("root"); back = document.activeElement; box.hidden = false; input.value = ""; idx = 0; render(); input.focus(); }
         function hide() { box.hidden = true; if (back && back.focus) back.focus(); }
         function run(i) { var c = shown[i]; hide(); if (c) c[2](); }
         document.getElementById("open-palette").addEventListener("click", show);
         document.addEventListener("keydown", function (e) {
           if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); if (box.hidden) show(); else hide(); }
+          var tg = e.target;
+          if (e.key === "?" && box.hidden && !(tg && /^(input|textarea)$/i.test(tg.tagName))) { e.preventDefault(); show(); }
         });
         input.addEventListener("input", function () { idx = 0; render(); });
         input.addEventListener("keydown", function (e) {
