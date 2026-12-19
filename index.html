@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ashwathram Prathap | Waterloo CS + Laurier BBA</title>
-  <meta name="description" content="Ashwathram Prathap (Ashwath Prathap): computer science at the University of Waterloo, business at Wilfrid Laurier. Builds AI products and low-level systems, including an LLM inference engine in C++ and Apple Metal. Open to a Summer 2027 co-op.">
+  <meta name="description" content="Ashwathram Prathap (Ashwath Prathap): computer science at the University of Waterloo, business at Wilfrid Laurier. Builds Mac inference software and tools for researching Canadian data centres. Open to a Summer 2027 co-op.">
   <meta name="author" content="Ashwathram Prathap">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://ashwathram.ca/">
   <meta property="og:type" content="profile">
   <meta property="og:site_name" content="Ashwathram Prathap">
   <meta property="og:title" content="Ashwathram Prathap | Waterloo CS + Laurier BBA">
-  <meta property="og:description" content="Computer science at Waterloo, business at Laurier. Builds AI products and low-level systems.">
+  <meta property="og:description" content="Computer science at Waterloo, business at Laurier. Builds Mac inference software and tools for researching Canadian data centres.">
   <meta property="og:url" content="https://ashwathram.ca/">
-  <meta property="og:image" content="https://ashwathram.ca/og-ap1.png">
+  <meta property="og:image" content="https://ashwathram.ca/og-work.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Ashwathram Prathap, Waterloo CS + Laurier BBA">
@@ -21,8 +21,8 @@
   <meta property="profile:last_name" content="Prathap">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Ashwathram Prathap | Waterloo CS + Laurier BBA">
-  <meta name="twitter:description" content="Computer science at Waterloo, business at Laurier. Builds AI products and low-level systems.">
-  <meta name="twitter:image" content="https://ashwathram.ca/og-ap1.png">
+  <meta name="twitter:description" content="Computer science at Waterloo, business at Laurier. Builds Mac inference software and tools for researching Canadian data centres.">
+  <meta name="twitter:image" content="https://ashwathram.ca/og-work.png">
   <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable summary">
   <script type="application/ld+json">
 {
@@ -40,8 +40,8 @@
       "ashwathram-prathap"
     ],
     "url": "https://ashwathram.ca/",
-    "image": "https://ashwathram.ca/og-ap1.png",
-    "description": "Computer science student at the University of Waterloo and business student at Wilfrid Laurier University (CS + BBA double degree). Builds AI products and low-level systems, including an LLM inference engine in C++ and Apple Metal.",
+    "image": "https://ashwathram.ca/og-work.png",
+    "description": "Computer science student at the University of Waterloo and business student at Wilfrid Laurier University (CS + BBA double degree). Builds Mac inference software and tools for researching Canadian data centres.",
     "affiliation": [
       {
         "@type": "CollegeOrUniversity",
@@ -81,885 +81,158 @@
 }
   </script>
   <meta name="color-scheme" content="dark">
-  <script>
-    /* The view filter from the URL, and whether to play the 3D reveal or show the still die */
-    (function () {
-      var r = document.documentElement;
-      var v = new URLSearchParams(location.search).get("view");
-      r.dataset.lens = v === "engineering" ? "tech" : v === "business" ? "biz" : "all";
-      var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      /* Simple view: a calm page with no 3D or effects. Chosen by the visitor, or picked for older or low-power devices */
-      var pref = null;
-      try { pref = localStorage.getItem("ap1-mode"); } catch (e) {}
-      var q = new URLSearchParams(location.search).get("mode");
-      if (q === "simple" || q === "full") pref = q;
-      var n = navigator, ua = n.userAgent || "", old = false;
-      if (n.deviceMemory && n.deviceMemory < 4) old = true;
-      if (n.hardwareConcurrency && n.hardwareConcurrency < 4) old = true;
-      if (n.connection && n.connection.saveData) old = true;
-      var ios = /OS (\d+)_\d+.* like Mac OS X/.exec(ua);
-      if (ios && +ios[1] < 15) old = true;
-      var andr = /Android (\d+)/.exec(ua);
-      if (andr && +andr[1] < 9) old = true;
-      if (!(window.CSS && CSS.supports && CSS.supports("aspect-ratio", "1"))) old = true;
-      try { var tc = document.createElement("canvas"); if (!(tc.getContext("webgl2") || tc.getContext("webgl"))) old = true; } catch (e) { old = true; }
-      var simple = pref ? pref === "simple" : (old || calm);
-      if (simple) r.classList.add("simple");
-      if (simple && !pref && old) r.classList.add("simple-auto");
-      r.classList.add(simple ? "ap1-static" : "ap1-loading");
-      setTimeout(function () { if (r.classList.contains("ap1-loading")) { r.classList.remove("ap1-loading"); r.classList.add("ap1-static"); } }, 12000);
-    })();
-  </script>
-  <script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+  <meta name="theme-color" content="#0b0c0e">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <meta name="theme-color" content="#000000">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Tinos:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261219m">
-  <link rel="modulepreload" href="vendor/three.module.min.js">
+  <link rel="preload" as="font" type="font/woff2" href="assets/geist.woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=work1">
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+  <script src="content.js?v=work1" defer></script>
+  <script src="render.js?v=work1" defer></script>
+  <script src="die.js?v=work1" defer></script>
+  <script src="tour.js?v=work1" defer></script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-
-  <header class="nav">
-    <div class="frame nav-inner">
-      <a class="wordmark" href="#top"><img class="mark" src="favicon.svg" alt="" width="22" height="22"><span class="wm-name"><span class="wm-cs">Ashwathram</span><span class="wm-bba">Prathap</span></span></a>
-      <div class="lens lens-compact" role="group" aria-label="View this page as">
-        <button type="button" class="lens-btn" data-lens="all" aria-pressed="true">All</button>
-        <button type="button" class="lens-btn" data-lens="tech" aria-pressed="false">CS</button>
-        <button type="button" class="lens-btn" data-lens="biz" aria-pressed="false">BBA</button>
-      </div>
-      <p class="meter-count" id="meter-count" title="How much of each world you've read. Switch views to fill both.">CS <b data-n="cs">0</b>/<span data-t="cs">0</span> · BBA <b data-n="bba">0</b>/<span data-t="bba">0</span></p>
-      <nav class="sections" aria-label="Sections">
-        <a href="#projects">Projects</a>
-        <a href="#experience">Experience</a>
-        <a href="#leadership" data-show="all biz">Leadership</a>
-        <a href="resume.pdf">Resume</a>
+  <a class="skip" href="#projects">Skip to selected work</a>
+  <header class="masthead">
+    <div class="wrap nav">
+      <a class="mark" href="#top" aria-label="AP1, Ashwathram Prathap, back to top">
+        <img src="favicon.svg" width="38" height="38" alt=""><span>AP1</span>
+      </a>
+      <nav aria-label="Main">
+        <a href="#projects">Work</a>
+        <a class="wide" href="#experience">Experience</a>
+        <a class="wide" href="#contact">Contact</a>
+        <a class="resume" data-resume href="resume.pdf">Resume <span aria-hidden="true">↗</span></a>
+        <button id="open-menu" aria-label="⌘ K Open menu" aria-haspopup="dialog" aria-keyshortcuts="Meta+K Control+K" hidden>
+          <span class="wide" aria-hidden="true">⌘ K</span>
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M2 8h20M2 16h20" stroke="currentColor" stroke-width="1.6"/></svg>
+        </button>
       </nav>
-      <button type="button" class="mode-btn mono" id="mode-btn" aria-label="Switch between the full and simple view"><i aria-hidden="true"></i><span>Simple view</span></button>
     </div>
-    <span class="meter" aria-hidden="true"><i class="meter-cs"></i><i class="meter-bba"></i></span>
   </header>
-
-  <main id="main">
-    <section class="reveal" id="top" aria-labelledby="name">
-      <div class="reveal-pin">
-        <div class="reveal-aura" aria-hidden="true"></div>
-        <img class="reveal-poster" alt="The AP1 die: an engineering cluster (LLM inference engine, balancing cube, UniMate), a fabric in the middle (data centre deal tracker, Sidecall) and a business cluster (FRC sponsorship, federal budget request, Zebra Canada, business association)" hidden>
-        <canvas class="reveal-gl" aria-hidden="true"></canvas>
-
-        <div class="chap chap-hero" data-a="-1" data-b="0.075">
-          <h1 id="name">Ashwathram Prathap</h1>
-          <p class="chap-big">Computer science at Waterloo.<br><span class="soft">Business at Laurier.</span></p>
-          <p class="chap-lede">I build AI systems, and the business around them.</p>
+  <main id="main" class="wrap">
+    <section class="hero" id="top" aria-labelledby="name">
+      <div class="intro">
+        <p class="schools"><span>Waterloo CS</span><span>Laurier BBA</span></p>
+        <h1 id="name">Ashwathram<br>Prathap</h1>
+        <p class="bio" id="desc">I build inference software for the Mac and tools for researching Canadian data centres.</p>
+        <p class="availability"><span data-availability>Open to Summer 2027 co-op</span> <span>Waterloo, ON</span></p>
+        <div class="actions">
+          <a class="btn primary" href="#projects">View work <span aria-hidden="true">↓</span></a>
+          <a class="btn" data-email href="mailto:prathapashwathram@gmail.com">Email me <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 5 9 8 9-8"/></svg></a>
         </div>
-
-        <div class="chap chap-cue" data-a="-1" data-b="0.035"><button type="button" class="scroll-cue" id="scroll-cue"><b>Scroll down</b><small>to power the chip on</small><span aria-hidden="true"><i></i><i></i></span></button></div>
-
-        <div class="chap chap-bottom motion-only" data-a="0.11" data-b="0.215">
-          <h2 class="chap-title">What it runs.</h2>
-          <p class="chap-sub">Engineering on one side, business on the other, and the work that needs both in between.</p>
-        </div>
-
-        <div class="chap chap-bottom" data-a="0.235" data-b="0.34">
-          <h2 class="chap-title">Every block is real work.</h2>
-          <p class="chap-sub">Gold is engineering. Purple is business. White needed both.</p>
-        </div>
-
-        <div class="chap chap-right" data-a="0.38" data-b="0.53" data-chapter="cs"></div>
-
-        <div class="chap chap-right" data-a="0.57" data-b="0.67" data-chapter="both"></div>
-
-        <div class="chap chap-left" data-a="0.71" data-b="0.82" data-chapter="bba"></div>
-
-        <div class="chap chap-bottom chap-outro" data-a="0.88" data-b="1.2">
-          <h2 class="chap-title">Open to a Summer 2027 co-op.</h2>
-          <p class="chap-sub">Software, AI, product or finance.</p>
-          <p class="chap-now mono" data-render="now-line"></p>
-          <div class="actions">
-            <a class="btn btn-primary" href="resume.pdf">Resume</a>
-            <a class="btn" href="mailto:prathapashwathram@gmail.com">Email me</a>
-          </div>
-        </div>
-
-        <span class="pin pin-cs" data-block="engine" data-a="0.245" data-b="0.34"><span>Engineering</span></span>
-        <span class="pin pin-both" data-block="tracker" data-a="0.245" data-b="0.34"><span>Fabric</span></span>
-        <span class="pin pin-bba" data-block="frc" data-a="0.245" data-b="0.34"><span>Business</span></span>
-        <span class="pin pin-cs" data-block="cube" data-a="0.4" data-b="0.53"><span><i data-pin-label="cube">Balancing cube</i></span></span>
-        <span class="pin pin-cs" data-block="unimate" data-a="0.4" data-b="0.53"><span><i data-pin-label="unimate">UniMate</i></span></span>
-        <span class="pin pin-both" data-block="sidecall" data-a="0.585" data-b="0.67"><span><i data-pin-label="sidecall">Sidecall</i></span></span>
-        <span class="pin pin-bba" data-block="policy" data-a="0.725" data-b="0.82"><span><i data-pin-label="policy">Budget request</i></span></span>
-        <span class="pin pin-bba" data-block="zebra" data-a="0.725" data-b="0.82"><span><i data-pin-label="zebra">Zebra Canada</i></span></span>
-        <span class="pin pin-bba" data-block="sbafa" data-a="0.725" data-b="0.82"><span><i data-pin-label="sbafa">Association</i></span></span>
-
-        <div class="reveal-progress" aria-hidden="true"><i></i></div>
       </div>
+      <figure id="ap1" aria-label="AP1, a 3D index of my work">
+        <div class="scene">
+          <img src="assets/ap1.webp" width="1120" height="800" alt="The AP1 processor model, with gold engineering blocks, purple business blocks and shared work in the middle." fetchpriority="high">
+          <canvas hidden aria-hidden="true"></canvas>
+          <div id="flat" hidden aria-hidden="true"></div>
+        </div>
+        <figcaption>
+          <div class="tour-controls">
+            <button id="play" hidden><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 2.5 17.5 10 4 17.5Z"/></svg><span>Play 18s tour</span></button>
+            <div id="stops" role="group" aria-label="Explore the chip">
+              <a href="#engine">Engine</a><a href="#tracker">Tracker</a><a href="#frc">Robotics</a>
+            </div>
+            <button id="end" hidden>End</button>
+          </div>
+          <div class="tour-copy" hidden></div>
+        </figcaption>
+      </figure>
     </section>
 
-    <div class="sheet" id="datasheet">
-      <div class="rail rail-l" aria-hidden="true"><i></i></div><div class="rail rail-r" aria-hidden="true"><i></i></div>
-      <div class="statusbar" aria-label="Status">
-        <div class="frame statusbar-inner">
-          <span class="sb-item"><i class="sb-dot"></i>Open to a Summer 2027 co-op</span>
-          <span class="sb-item mono">Waterloo, ON · <time id="sb-time">--:--</time> ET</span>
-          <span class="sb-item mono" id="sb-git" hidden></span>
-          <button type="button" class="sb-ach mono" id="ach-btn" aria-label="Achievements" aria-expanded="false"><i>◆</i> <span id="ach-count">0/6</span></button>
-          <button type="button" class="sb-k mono" id="open-palette" aria-label="Open the command menu"><kbd>⌘</kbd><kbd>K</kbd></button>
-        </div>
-      </div>
-
-      <div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker-track"></div></div>
-
-      <header class="frame ds-head" aria-labelledby="ds-title">
-        <div class="ds-part">
-          <p class="mono ds-kicker"><span class="t-all">AP1 · Waterloo CS × Laurier BBA · Rev 2026.12</span><span class="t-cs">Blueprint · Sheet 1 of 9 · Rev 2026.12</span><span class="t-biz">Tear sheet · Laurier BBA · As of December 2026</span></p>
-          <h2 id="ds-title" class="ds-title">AP1</h2>
-          <p class="ds-name">Ashwathram Prathap</p>
-          <p class="ds-desc">Waterloo Computer Science <span class="x">×</span> <em>Laurier Business Administration</em></p>
-        </div>
-        <dl class="ds-meta mono titleblock">
-          <div><dt>Part</dt><dd>AP1 · CS × BBA</dd></div>
-          <div><dt>Drawn by</dt><dd>A. Prathap</dd></div>
-          <div><dt>Status</dt><dd><i class="sb-dot"></i>Open to a Summer 2027 co-op</dd></div>
-          <div><dt>Roles</dt><dd>Software, AI, product, finance</dd></div>
-          <div><dt>Location</dt><dd>Waterloo, Ontario</dd></div>
-          <div><dt>Docs</dt><dd><a href="resume.pdf">Resume (PDF)</a></dd></div>
-          <div><dt>Contact</dt><dd><a href="mailto:prathapashwathram@gmail.com">prathapashwathram@gmail.com</a></dd></div>
-          <div><dt>Links</dt><dd class="meta-links" data-render="socials"></dd></div>
-        </dl>
-      </header>
-
-      <div class="frame quotes-wrap" data-show="all biz">
-        <dl class="quotes" aria-label="Business metrics">
-          <div><dt>FRC SPONSORSHIP</dt><dd>$100K+</dd><span>Raised alongside teammates</span></div>
-          <div><dt>BUDGET REQUEST</dt><dd>$4M<small>/yr</small></dd><span>Federal, over five years</span></div>
-          <div><dt>DC DEALS MAPPED</dt><dd>17</dd><span>Across 5 provinces</span></div>
-          <div><dt>DC PROJECTS</dt><dd>40</dd><span>Every fact sourced</span></div>
-          <div><dt>BIZ TEAM RUN</dt><dd>12</dd><span>Students, FRC business team</span></div>
-          <div><dt>SBAFA</dt><dd>30+</dd><span>Members, multiple chapters</span></div>
-        </dl>
-      </div>
-
-      <section class="frame ds-sec intro-wrap" aria-labelledby="desc">
-        <div class="ds-cols">
-          <div>
-            <h2 class="ds-h" id="desc"><span class="ds-n">1</span><span class="t-all">About</span><span class="t-cs">Description</span><span class="t-biz">Overview</span></h2>
-            <div class="intro">
-              <p class="lede" data-show="all">Computer science at Waterloo, business at Laurier: two worlds, one person. I build AI products and low-level systems, and I've worked the business side through sponsorship, marketing and federal policy.</p>
-              <p class="lede" data-show="tech">I build low-level AI systems. My LLM inference engine, built from scratch in C++ and Apple Metal by directing Codex agents, runs Qwen2.5-7B in 4-bit at 82% of llama.cpp's speed.</p>
-              <p class="lede" data-show="biz">I study business at Laurier alongside computer science at Waterloo. I've raised sponsorship with my FRC team, drafted a $4M-a-year federal budget request, and built a sourced tracker of Canada's data centre deals.</p>
-            </div>
-            <div class="mode">
-              <p class="mono mode-q">Operating mode <span class="kbd-hint">· press <kbd>A</kbd> <kbd>E</kbd> <kbd>B</kbd></span></p>
-              <div class="lens lens-big" role="group" aria-label="View this page as">
-                <button type="button" class="lens-btn" data-lens="all" aria-pressed="true"><b>Both</b><span>Everything</span></button>
-                <button type="button" class="lens-btn" data-lens="tech" aria-pressed="false"><b>Engineer</b><span>Waterloo CS</span></button>
-                <button type="button" class="lens-btn" data-lens="biz" aria-pressed="false"><b>Business</b><span>Laurier BBA</span></button>
-              </div>
-            </div>
+    <!-- The short, stable fallback stays available until the richer data renders successfully. -->
+    <div id="datasheet">
+      <section class="section" id="projects" aria-labelledby="work-title">
+        <div class="section-top">
+          <h2 id="work-title">Selected work</h2>
+          <div id="views" aria-label="Prioritise work by audience" role="group" hidden>
+            <button data-view="all" aria-pressed="true">All</button>
+            <button data-view="tech" aria-pressed="false">Engineering</button>
+            <button data-view="biz" aria-pressed="false">Business</button>
           </div>
-          <div>
-            <h2 class="ds-h"><span class="ds-n">2</span><span class="t-all">Highlights</span><span class="t-cs">Features</span><span class="t-biz">Key figures</span></h2>
-            <ul class="features">
-              <li data-show="all tech">LLM inference engine from scratch in C++20 and Apple Metal: Qwen2.5-7B in 4-bit at <b>22.3 tok/s</b>, <b>82%</b> of llama.cpp</li>
-              <li data-show="all tech biz">Sourced tracker of Canada's data centre buildout: <b>40</b> projects, <b>17</b> deals, <b>567</b> evidence rows</li>
-              <li data-show="all biz"><b>$100K+</b> raised alongside FRC teammates; <b>$4M/yr</b> federal budget request drafted</li>
-              <li data-show="all tech"><b>Two sponsor awards</b> at Pivot Hacks 2026 (UniMate)</li>
-              <li data-show="all tech">Reaction-wheel balancing cube, porting control to an STM32 (in progress)</li>
-              <li data-show="all tech biz">English and Tamil · Taekwondo <b>3rd Dan</b></li>
-            </ul>
-          </div>
+          <span id="view-note" class="sr" role="status"></span>
         </div>
-        <p class="sr-only" id="lens-status" aria-live="polite"></p>
-        <div class="unlock" id="unlock" role="status" hidden>
-          <div class="unlock-bar"><span>CS 100%</span><span>BBA 100%</span></div>
-          <p class="unlock-title">You've read both worlds.</p>
-          <p class="unlock-text">That's the double degree. If one of them is what you're hiring for, <a href="mailto:prathapashwathram@gmail.com">email me</a>.</p>
-          <button type="button" class="unlock-close" aria-label="Close">×</button>
+        <div id="work-list">
+          <article id="tracker"><h3>Canadian Data Centre Deal Tracker</h3><p>Look up Canadian data centres and trace the numbers back to their sources.</p><a href="https://ashwathram.ca/dc-deal-tracker/site/">Open the tracker</a></article>
+          <article id="engine"><h3>LLM Inference Engine</h3><p>I directed Codex agents to build a C++20 and Apple Metal engine for running language models on my MacBook.</p></article>
+          <article id="cube"><h3>Reaction-Wheel Balancing Cube</h3><p>I wrote the Arduino control loop. My partner handled the CAD. The STM32 port is in progress.</p></article>
+          <article id="unimate"><h3>UniMate</h3><a href="https://devpost.com/software/unimate-iu6ye8">My team’s voice planner on Devpost</a></article>
+          <article id="sidecall"><h3>Sidecall</h3><a href="https://devpost.com/software/sidecall">Our payment review project on Devpost</a></article>
+          <article id="careeros"><h3>Claude Career OS</h3><a href="https://github.com/ashwathram-prathap/claude-career-os">My co-op search template on GitHub</a></article>
         </div>
       </section>
-
-      <section class="frame ds-sec block" aria-labelledby="building" data-key="building">
-        <div class="block-head"><h2 class="ds-h" id="building"><span class="ds-n index">3</span><span class="t-all">Now building</span><span class="t-cs">Active processes</span><span class="t-biz">Current ventures</span></h2></div>
-        <div class="block-body nb-grid" data-render="building"></div>
+      <section class="section split" id="experience">
+        <h2>Experience</h2>
+        <div id="roles"><p id="frc">I led our FIRST Robotics business team and directed work on autonomous driving.</p><p id="policy">I drafted a federal budget request at the Milton MP’s office.</p><p id="zebra">I analysed marketing data at Zebra Canada.</p></div>
       </section>
-
-      <section class="frame ds-sec block" aria-labelledby="projects" data-key="projects">
-        <div class="block-head"><h2 class="ds-h" id="projects"><span class="ds-n index">3</span><span class="t-all">Projects</span><span class="t-cs">Functional blocks</span><span class="t-biz">Portfolio</span></h2></div>
-        <div class="block-body" data-render="projects"><noscript><p>Turn on JavaScript to see project details, or read the <a href="resume.pdf">resume</a>.</p></noscript></div>
+      <section class="split" id="leadership">
+        <h2>Leadership</h2>
+        <div id="leaders"><p id="sbafa">I founded the Student Business &amp; Finance Association and served on the student senate.</p></div>
       </section>
-
-      <section class="frame ds-sec block" aria-labelledby="competitions" data-key="competitions">
-        <div class="block-head"><h2 class="ds-h" id="competitions"><span class="ds-n index">5</span><span class="t-all">Competitions</span><span class="t-cs">Test runs</span><span class="t-biz">Competitions</span></h2></div>
-        <div class="block-body" data-render="competitions"></div>
+      <section class="split section" id="building">
+        <h2>Now building</h2>
+        <div id="build-list"><a href="https://github.com/ashwathram-prathap/market-sim">market-sim</a> · <a href="https://dibs.here/">Dibs</a> · <a href="https://www.instagram.com/ashwa.builds/">ashwa.builds</a></div>
       </section>
-
-      <section class="frame ds-sec block" aria-labelledby="experience" data-key="experience">
-        <div class="block-head"><h2 class="ds-h" id="experience"><span class="ds-n index">4</span><span class="t-all">Experience</span><span class="t-cs">Revision history</span><span class="t-biz">Track record</span></h2></div>
-        <div class="block-body" data-render="experience"></div>
+      <section class="split section" id="competitions">
+        <h2>Competitions</h2>
+        <div id="events"><p>Our team won two sponsor awards at Pivot Hacks for <a href="#unimate">UniMate</a>. We built <a href="#sidecall">Sidecall</a> at Cal Hacks.</p></div>
       </section>
-
-      <section class="frame ds-sec block" aria-labelledby="leadership" data-key="leadership" data-show="all biz">
-        <div class="block-head"><h2 class="ds-h" id="leadership"><span class="ds-n index">5</span><span class="t-all">Leadership</span><span class="t-cs">Leadership</span><span class="t-biz">Leadership</span></h2></div>
-        <div class="block-body" data-render="leadership"></div>
+      <section class="split section" id="education">
+        <h2>Education</h2>
+        <div class="study">
+          <p>Business and computer science double degree</p>
+          <h3>University of Waterloo</h3>
+          <p>Computer Science, co-op · WARG member</p>
+          <h3>Wilfrid Laurier University</h3>
+          <p>Honours Bachelor of Business Administration</p>
+        </div>
       </section>
-
-      <section class="frame ds-sec block" aria-labelledby="skills" data-key="skills">
-        <div class="block-head"><h2 class="ds-h" id="skills"><span class="ds-n index">6</span><span class="t-all">Skills</span><span class="t-cs">Pin configuration</span><span class="t-biz">Capabilities</span></h2></div>
-        <div class="block-body">
-          <div class="pinout" aria-hidden="true"><svg id="pinout-svg" viewBox="0 0 900 520"></svg></div>
-          <dl class="facts skills" data-side="both">
-            <dt data-show="all tech">Code</dt>
-            <dd data-show="all tech"><ul class="chips"><li>Python</li><li>Java</li><li>TypeScript</li><li>Node.js</li><li>C++ (Arduino)</li><li>Apple Metal</li><li>STM32</li></ul></dd>
-            <dt>AI</dt>
-            <dd><ul class="chips"><li>Claude Code</li><li>Codex</li><li>Snowflake Cortex</li><li>ElevenLabs</li></ul></dd>
-            <dt data-show="all biz">Business</dt>
-            <dd data-show="all biz"><ul class="chips"><li>Power BI</li><li>Excel financial modelling</li></ul></dd>
-            <dt>Other</dt>
-            <dd>Google AI Professional Certificate (2026). Government of Canada Reliability Security Clearance (2025). English and Tamil.</dd>
+      <section class="split" id="skills">
+        <h2>Skills</h2>
+        <div class="skills">
+          <dl>
+            <dt>Systems</dt><dd><a href="#engine">C++20 and Apple Metal</a>, <a href="#cube">Arduino and STM32</a>, Java</dd>
+            <dt>Products</dt><dd><a href="#tracker">Python and pytest</a>, <a href="#unimate">TypeScript and Node.js</a>, Snowflake Cortex, ElevenLabs</dd>
+            <dt>Tools</dt><dd>Power BI, Excel financial modelling, Claude Code, Codex</dd>
+            <dt>Credentials</dt><dd>Google AI Professional Certificate (2026) and Government of Canada Reliability Security Clearance (2025)</dd>
           </dl>
+          <p>I speak English and Tamil. I’m a third dan in Taekwondo.</p>
         </div>
       </section>
-
-      <section class="frame ds-sec block" aria-labelledby="activity" data-key="activity" data-show="all tech">
-        <div class="block-head"><h2 class="ds-h" id="activity"><span class="ds-n index">7</span><span class="t-all">Activity</span><span class="t-cs">Typical activity</span><span class="t-biz">Activity</span></h2></div>
-        <div class="block-body">
-          <div class="heat-scroll" id="heat-scroll" hidden>
-            <div class="heat" id="heat" role="img" aria-label="GitHub contribution heatmap for the last year"></div>
+      <section class="section split" id="contact">
+        <h2>Contact</h2>
+        <div>
+          <p id="looking">I’m looking for Summer 2027 co-op roles in software, AI, product or finance.</p>
+          <div class="email-row">
+            <a id="address" data-email href="mailto:prathapashwathram@gmail.com">prathapashwathram@gmail.com</a>
+            <button id="copy" hidden>Copy email</button>
           </div>
-          <p class="mono heat-note" id="heat-note"><span id="heat-total"></span><a class="text-link" href="https://github.com/ashwathram-prathap">github.com/ashwathram-prathap</a></p>
-        </div>
-      </section>
-
-      <section class="frame ds-sec block" aria-labelledby="education" data-key="education">
-        <div class="block-head"><h2 class="ds-h" id="education"><span class="ds-n index">8</span><span class="t-all">Education</span><span class="t-cs">Package information</span><span class="t-biz">Education</span></h2></div>
-        <div class="block-body">
-          <table class="params pkg">
-            <thead><tr><th>Package</th><th>Institution</th><th>Program</th><th>Notes</th></tr></thead>
-            <tbody>
-              <tr class="edu-card" data-side="cs"><td class="mono">CS</td><td>University of Waterloo</td><td>Computer Science, co-op</td><td>Business &amp; CS Double Degree · Member, WARG</td></tr>
-              <tr class="edu-card" data-side="bba"><td class="mono">BBA</td><td>Wilfrid Laurier University</td><td>Honours Bachelor of Business Administration</td><td>Business &amp; CS Double Degree</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section class="frame ds-sec contact" aria-labelledby="contact">
-        <h2 class="ds-h" id="contact"><span class="ds-n">9</span><span class="t-all">Contact</span><span class="t-cs">Ordering information</span><span class="t-biz">Contact</span></h2>
-        <div class="order">
-          <p class="order-big">Let's talk.</p>
-          <p class="lede">Hiring for Summer 2027, building something, or just want to compare notes? Email is fastest.</p>
-          <div class="actions">
-            <a class="btn btn-primary" href="mailto:prathapashwathram@gmail.com">prathapashwathram@gmail.com</a>
-            <button class="btn copy" type="button" data-copy="prathapashwathram@gmail.com" hidden>Copy</button>
-            <a class="btn" href="resume.pdf">Resume</a>
+          <span id="copy-status" role="status"></span>
+          <div class="links" id="activity">
+            <a data-resume href="resume.pdf">Resume (PDF)</a>
+            <a href="https://github.com/ashwathram-prathap">GitHub</a>
+            <a href="https://www.linkedin.com/in/ashwathram-prathap/">LinkedIn</a>
+            <a href="https://x.com/ashwaprathap">X</a>
           </div>
-          <p class="mono order-links"><span data-render="socials"></span></p>
-          <p class="mono order-links" data-render="channel"></p>
         </div>
       </section>
-    </div>
-
-    <div class="ach-panel" id="ach-panel" hidden>
-      <p class="mono ach-head">Achievements <span id="ach-count-2"></span></p>
-      <ul id="ach-list"></ul>
-      <div class="ach-replay" id="ach-replay"></div>
-      <p class="mono ach-foot">Saved in this browser only.</p>
-    </div>
-    <div class="ach-toast" id="ach-toast" role="status" aria-live="polite" hidden></div>
-
-    <div class="dock" id="dock" role="group" aria-label="Switch how this page reads">
-      <span class="dock-label mono">View as</span>
-      <button type="button" class="dock-btn" data-lens="tech"><i class="dk-cs"></i>Engineer</button>
-      <button type="button" class="dock-btn" data-lens="all"><i class="dk-all"></i>Both</button>
-      <button type="button" class="dock-btn" data-lens="biz"><i class="dk-bba"></i>Business</button>
-      <span class="dock-tip mono" id="dock-tip" hidden>Same page, three readings. Try one.</span>
-    </div>
-
-    <div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="Command menu" hidden>
-      <div class="palette-box">
-        <input class="palette-in" id="palette-in" type="text" placeholder="Jump to a section, open a link, or switch mode" autocomplete="off" spellcheck="false" aria-label="Search commands">
-        <ul class="palette-list" id="palette-list" role="listbox"></ul>
-        <p class="palette-foot mono">↑↓ move · Enter open · Esc close · A / E / B switch views · ? this menu</p>
-      </div>
     </div>
   </main>
-
-  <footer class="frame footer">
-    <p class="mono">© 2026 Ashwathram Prathap · pronounced ush-vuth-raam pruh-thaap <span id="last-updated" hidden></span></p>
-    <div class="rings">
-    <nav class="webring" aria-label="Waterloo CS webring">
-      <a href="https://cs.uwatering.com/#https://ashwathram.ca?nav=prev" aria-label="Previous site in the Waterloo CS webring">←</a>
-      <a href="https://cs.uwatering.com/#https://ashwathram.ca" target="_blank" rel="noopener" title="Waterloo CS webring"><img class="ring-light" src="https://cs.uwatering.com/icon.black.svg" alt="CS Webring" width="24" height="24"><img class="ring-dark" src="https://cs.uwatering.com/icon.white.svg" alt="CS Webring" width="24" height="24"></a>
-      <a href="https://cs.uwatering.com/#https://ashwathram.ca?nav=next" aria-label="Next site in the Waterloo CS webring">→</a>
+  <footer class="wrap">
+    <p>Ashwathram Prathap <span>pronounced ush-vuth-raam pruh-thaap</span></p>
+    <nav aria-label="Waterloo CS webring">
+      <a href="https://cs.uwatering.com/#https://ashwathram.ca?nav=prev" aria-label="Previous webring site">←</a>
+      <a href="https://cs.uwatering.com/#https://ashwathram.ca">Waterloo CS webring</a>
+      <a href="https://cs.uwatering.com/#https://ashwathram.ca?nav=next" aria-label="Next webring site">→</a>
     </nav>
-    </div>
-    <p class="mono foot-links"><span data-render="socials"></span><a href="resume.pdf">Resume</a></p>
-    <p class="mono foot-links" data-render="channel"></p>
+    <a href="#top">Back to top ↑</a>
   </footer>
-
-  <script src="content.js?v=20261219i"></script>
-  <script src="render.js?v=20261219g"></script>
-  <script src="die.js?v=20261219g"></script>
-  <script src="figures.js?v=20261219m" defer></script>
-  <script src="fx.js?v=20261219m" defer></script>
-  <script src="cursor.js?v=20261219m" defer></script>
-  <script>
-    /* The still die: shown when motion is reduced or 3D can't run */
-    (function () {
-      var img = document.querySelector(".reveal-poster");
-      function paint() { img.src = window.AP1.drawDie(1400, { labels: true }).toDataURL("image/jpeg", 0.86); img.hidden = false; }
-      var r = document.documentElement;
-      if (r.classList.contains("ap1-static")) paint();
-      else new MutationObserver(function (m, obs) { if (r.classList.contains("ap1-static")) { paint(); obs.disconnect(); } }).observe(r, { attributes: true, attributeFilter: ["class"] });
-    })();
-  </script>
-  <script type="module" src="chip.js?v=20261219m" onerror="document.documentElement.classList.remove('ap1-loading');document.documentElement.classList.add('ap1-static')"></script>
-  <script nomodule>document.documentElement.classList.remove("ap1-loading"); document.documentElement.classList.add("ap1-static");</script>
-  <script>
-    (function () {
-      var root = document.documentElement;
-      var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-      /* The lens: Both worlds, Engineer (Waterloo CS) or Business (Laurier BBA).
-         It filters and reorders the page, and the URL (?view=engineering / ?view=business) can be shared */
-      var ORDER = {
-        all: ["building", "projects", "competitions", "experience", "leadership", "skills", "activity", "education"],
-        tech: ["building", "projects", "competitions", "activity", "skills", "experience", "education"],
-        biz: ["building", "experience", "competitions", "leadership", "projects", "skills", "education"]
-      };
-      var NAMES = { all: "both worlds", tech: "the engineering view", biz: "the business view" };
-      var main = document.getElementById("main");
-      var contact = document.querySelector(".sheet .contact");
-      var buttons = document.querySelectorAll(".lens-btn");
-      var status = document.getElementById("lens-status");
-
-      function arrange(lens) {
-        ORDER[lens].forEach(function (key) {
-          var sec = main.querySelector('.block[data-key="' + key + '"]');
-          if (sec) contact.parentNode.insertBefore(sec, contact);
-        });
-        var n = 0;
-        document.querySelectorAll(".sheet .block").forEach(function (sec) {
-          if (getComputedStyle(sec).display === "none") return;
-          n += 1;
-          var ix = sec.querySelector(".index");
-          if (ix) ix.textContent = String(n + 2);
-        });
-      }
-      function apply(lens, push) {
-        root.dataset.lens = lens;
-        buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.lens === lens)); });
-        document.querySelectorAll(".dock-btn").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.lens === lens)); });
-        arrange(lens);
-        if (window.AP1Scene) window.AP1Scene.setView(lens);
-        if (window.drawMeter) window.drawMeter();
-        window.dispatchEvent(new Event("resize"));
-        document.querySelectorAll('a[href="resume.pdf"], a[href="resume-business.pdf"]').forEach(function (a) { a.setAttribute("href", lens === "biz" ? "resume-business.pdf" : "resume.pdf"); });
-        window.dispatchEvent(new Event("ap1:view"));
-        if (push) {
-          var url = new URL(location.href);
-          if (lens === "all") url.searchParams.delete("view");
-          else url.searchParams.set("view", lens === "tech" ? "engineering" : "business");
-          history.replaceState(null, "", url);
-          status.textContent = "Showing " + NAMES[lens] + ".";
-        }
-      }
-      buttons.forEach(function (b) {
-        b.addEventListener("click", function () {
-          var lens = b.dataset.lens;
-          if (lens === root.dataset.lens) return;
-          apply(lens, true);
-          /* The hero animates itself; everything below just fades in its new content */
-          if (!calm && Element.prototype.animate) {
-            document.querySelectorAll(".sheet .block, .intro").forEach(function (el) {
-              el.animate([{ opacity: 0.25, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], { duration: 380, easing: "cubic-bezier(0.2, 0.7, 0.2, 1)" });
-            });
-          }
-        });
-      });
-      apply(root.dataset.lens || "all", false);
-
-      /* Copy email button */
-      var copy = document.querySelector(".copy");
-      if (navigator.clipboard) {
-        copy.hidden = false;
-        copy.addEventListener("click", function () {
-          navigator.clipboard.writeText(copy.dataset.copy).then(function () {
-            copy.textContent = "Copied";
-            setTimeout(function () { copy.textContent = "Copy"; }, 1600);
-          }, function () {});
-        });
-      }
-
-      /* Highlight the section you're reading in the nav */
-      if ("IntersectionObserver" in window) {
-        var links = document.querySelectorAll(".sections a[href^='#']");
-        var spy = new IntersectionObserver(function (items) {
-          items.forEach(function (item) {
-            if (!item.isIntersecting) return;
-            var id = item.target.querySelector("h2").id;
-            links.forEach(function (a) {
-              if (a.getAttribute("href") === "#" + id) a.setAttribute("aria-current", "true");
-              else a.removeAttribute("aria-current");
-            });
-          });
-        }, { rootMargin: "-45% 0px -50% 0px" });
-        document.querySelectorAll(".block").forEach(function (s) { spy.observe(s); });
-      }
-
-      /* Two-world meter: fills as the visitor actually reads CS and BBA items in the current view.
-         Gold grows from the left, purple from the right; when both are full they meet at the seam */
-      (function () {
-        var items = [].slice.call(document.querySelectorAll("main [data-side]"));
-        var seen = new Set();
-        var mcs = document.querySelector(".meter-cs"), mbba = document.querySelector(".meter-bba");
-        var count = document.getElementById("meter-count");
-        var done = false;
-        try { done = localStorage.getItem("both-worlds") === "1"; } catch (e) {}
-        function draw() {
-          var tc = 0, tb = 0, sc = 0, sb = 0;
-          items.forEach(function (el) {
-            if (el.offsetParent === null) return;
-            var s = el.dataset.side, isC = s === "cs" || s === "both", isB = s === "bba" || s === "both";
-            if (isC) { tc += 1; if (seen.has(el)) sc += 1; }
-            if (isB) { tb += 1; if (seen.has(el)) sb += 1; }
-          });
-          var c = tc ? sc / tc : 1, b = tb ? sb / tb : 1;
-          mcs.style.transform = "scaleX(" + c + ")";
-          mbba.style.transform = "scaleX(" + b + ")";
-          count.querySelector('[data-n="cs"]').textContent = sc;
-          count.querySelector('[data-t="cs"]').textContent = tc;
-          count.querySelector('[data-n="bba"]').textContent = sb;
-          count.querySelector('[data-t="bba"]').textContent = tb;
-          var full = c >= 1 && b >= 1;
-          count.classList.toggle("full", full);
-          document.querySelector(".meter").classList.toggle("full", full);
-          if (full && window.ap1Unlock) window.ap1Unlock("full");
-          if (full && !done) {
-            done = true;
-            try { localStorage.setItem("both-worlds", "1"); } catch (e) {}
-            var box = document.getElementById("unlock");
-            box.hidden = false;
-            requestAnimationFrame(function () { requestAnimationFrame(function () { box.classList.add("show"); }); });
-            box.querySelector(".unlock-close").addEventListener("click", function () { box.hidden = true; });
-            setTimeout(function () { box.classList.remove("show"); setTimeout(function () { box.hidden = true; }, 500); }, 14000);
-          }
-        }
-        window.drawMeter = draw;
-        if (!("IntersectionObserver" in window)) { items.forEach(function (el) { seen.add(el); }); draw(); return; }
-        /* Counts as read once half of it is on screen, or, for tall cards, once it fills a good part of the screen */
-        var io = new IntersectionObserver(function (entries) {
-          var changed = false;
-          entries.forEach(function (en) {
-            if (!en.isIntersecting) return;
-            var need = Math.min(en.boundingClientRect.height * 0.5, window.innerHeight * 0.3);
-            if (en.intersectionRect.height + 1 < need) return;
-            seen.add(en.target);
-            io.unobserve(en.target);
-            changed = true;
-          });
-          if (changed) draw();
-        }, { threshold: [0, 0.1, 0.25, 0.5, 0.75, 1] });
-        items.forEach(function (el) { io.observe(el); });
-        /* Reaching the very bottom counts everything above it */
-        window.addEventListener("scroll", function () {
-          if (window.innerHeight + window.scrollY < document.documentElement.scrollHeight - 4) return;
-          items.forEach(function (el) {
-            if (el.offsetParent !== null && el.getBoundingClientRect().bottom < window.innerHeight) seen.add(el);
-          });
-          draw();
-        }, { passive: true });
-        draw();
-      })();
-
-      /* Keyboard: A for both worlds, E for engineer, B for business */
-      document.addEventListener("keydown", function (e) {
-        if (e.metaKey || e.ctrlKey || e.altKey) return;
-        var t = e.target;
-        if (t && (t.isContentEditable || /^(input|textarea|select)$/i.test(t.tagName))) return;
-        var map = { a: "all", e: "tech", b: "biz" }, lens = map[e.key.toLowerCase()];
-        if (!lens) return;
-        document.querySelector('.lens-compact .lens-btn[data-lens="' + lens + '"]').click();
-      });
-
-      /* GitHub contribution heatmap, drawn from a public JSON mirror of the profile graph. Fails quietly */
-      (function () {
-        var grid = document.getElementById("heat");
-        if (!grid || !window.fetch) return;
-        var URL_ = "https://github-contributions-api.jogruber.de/v4/ashwathram-prathap?y=last";
-        var KEY = "heat-v1";
-        function draw(data) {
-          var days = data && data.contributions;
-          if (!days || !days.length) return;
-          var first = new Date(days[0].date + "T00:00:00");
-          for (var i = 0; i < first.getDay(); i++) {
-            var pad = document.createElement("span");
-            pad.className = "heat-pad";
-            grid.appendChild(pad);
-          }
-          grid.style.setProperty("--weeks", Math.ceil((first.getDay() + days.length) / 7));
-          var total = 0;
-          days.forEach(function (d) {
-            var cell = document.createElement("span");
-            var lvl = Math.max(0, Math.min(4, Number(d.level) || 0));
-            cell.className = "heat-cell l" + lvl;
-            cell.title = d.count + (d.count === 1 ? " contribution" : " contributions") + " on " + d.date;
-            total += Number(d.count) || 0;
-            grid.appendChild(cell);
-          });
-          var label = (data.total && data.total.lastYear != null ? data.total.lastYear : total) + " contributions in the last year";
-          grid.setAttribute("aria-label", "GitHub contribution heatmap: " + label);
-          document.getElementById("heat-total").textContent = label + " on ";
-          var lastDay = null;
-          days.forEach(function (d) { if (Number(d.count) > 0) lastDay = d.date; });
-          var sb = document.getElementById("sb-git");
-          if (sb && lastDay) {
-            var dd = new Date(lastDay + "T12:00:00");
-            sb.textContent = "Last commit · " + dd.toLocaleDateString("en-CA", { month: "short", day: "numeric" });
-            sb.hidden = false;
-          }
-          var wrap = document.getElementById("heat-scroll");
-          wrap.hidden = false;
-          wrap.scrollLeft = wrap.scrollWidth;
-        }
-        var cached = null;
-        try { cached = JSON.parse(sessionStorage.getItem(KEY)); } catch (e) {}
-        if (cached && Date.now() - cached.t < 3600000) { draw(cached.data); return; }
-        fetch(URL_)
-          .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-          .then(function (data) {
-            try { sessionStorage.setItem(KEY, JSON.stringify({ t: Date.now(), data: data })); } catch (e) {}
-            draw(data);
-          })
-          .catch(function () {});
-      })();
-
-      /* ---------- Achievements: small things for exploring ---------- */
-      (function () {
-        var ACH = [
-          ["booted", "Booted", "Scrolled through the whole chip"],
-          ["dual", "Dual core", "Read the page as Engineer and as Business"],
-          ["root", "Root access", "Opened the command menu"],
-          ["full", "Both worlds", "Filled both read meters"],
-          ["handshake", "Handshake", "Reached for an email address"],
-          ["overclock", "Overclocked", "Found the secret"]
-        ];
-        var got = {};
-        try { got = JSON.parse(localStorage.getItem("ap1-ach") || "{}"); } catch (e) {}
-        var btn = document.getElementById("ach-btn"), panel = document.getElementById("ach-panel"), list = document.getElementById("ach-list"), toast = document.getElementById("ach-toast");
-        function paint() {
-          var n = ACH.filter(function (a) { return got[a[0]]; }).length;
-          document.getElementById("ach-count").textContent = n + "/" + ACH.length;
-          document.getElementById("ach-count-2").textContent = n + " of " + ACH.length;
-          list.innerHTML = "";
-          ACH.forEach(function (a) {
-            var li = document.createElement("li"), have = !!got[a[0]];
-            li.className = have ? "have" : "";
-            var b = document.createElement("b"); b.textContent = have ? a[1] : "Locked";
-            var sp = document.createElement("span"); sp.textContent = have || a[0] !== "overclock" ? a[2] : "Hint: type the chip's name anywhere";
-            li.appendChild(b); li.appendChild(sp); list.appendChild(li);
-          });
-          btn.classList.toggle("all", n === ACH.length);
-          var rp = document.getElementById("ach-replay");
-          rp.innerHTML = "";
-          [["complete", "Replay: every block lit", "complete"], ["overclock", "Replay: overclock", "overclock"]].forEach(function (r) {
-            if (!got[r[0]]) return;
-            var bt = document.createElement("button"); bt.type = "button"; bt.className = "mono"; bt.textContent = r[1];
-            bt.addEventListener("click", function () {
-              panel.hidden = true; btn.setAttribute("aria-expanded", "false");
-              if (r[2] === "overclock" && window.AP1Scene && window.AP1Scene.overclock) window.AP1Scene.overclock();
-              if (window.AP1FX) window.AP1FX[r[2]](!!got.overclock);
-            });
-            rp.appendChild(bt);
-          });
-        }
-        var tt = null;
-        window.ap1Unlock = function (id) {
-          if (got[id]) return;
-          var a = ACH.find(function (x) { return x[0] === id; });
-          if (!a) return;
-          got[id] = Date.now();
-          try { localStorage.setItem("ap1-ach", JSON.stringify(got)); } catch (e) {}
-          paint();
-          toast.innerHTML = "";
-          var i = document.createElement("i"); i.textContent = "◆";
-          var b = document.createElement("b"); b.textContent = a[1];
-          var sp = document.createElement("span"); sp.textContent = a[2];
-          toast.appendChild(i); toast.appendChild(b); toast.appendChild(sp);
-          toast.hidden = false; toast.classList.remove("in"); void toast.offsetWidth; toast.classList.add("in");
-          btn.classList.remove("ping"); void btn.offsetWidth; btn.classList.add("ping");
-          clearTimeout(tt); tt = setTimeout(function () { toast.hidden = true; }, 3800);
-          var core = ACH.filter(function (x) { return x[0] !== "overclock"; }).every(function (x) { return got[x[0]]; });
-          if (core && id !== "overclock" && !got.complete) {
-            got.complete = Date.now();
-            try { localStorage.setItem("ap1-ach", JSON.stringify(got)); } catch (e) {}
-            setTimeout(function () { if (window.AP1FX) window.AP1FX.complete(!!got.overclock); }, 1200);
-            paint();
-          }
-        };
-        btn.addEventListener("click", function () {
-          var open = panel.hidden;
-          panel.hidden = !open; btn.setAttribute("aria-expanded", String(open));
-        });
-        document.addEventListener("click", function (e) { if (!panel.hidden && !panel.contains(e.target) && e.target !== btn && !btn.contains(e.target)) { panel.hidden = true; btn.setAttribute("aria-expanded", "false"); } });
-        paint();
-        /* Booted: reached the end of the chip */
-        var reveal = document.querySelector(".reveal");
-        window.addEventListener("scroll", function () { if (reveal && reveal.getBoundingClientRect().bottom < window.innerHeight * 1.02) window.ap1Unlock("booted"); }, { passive: true });
-        /* Dual core: tried both single views */
-        var seen = {};
-        try { seen = JSON.parse(localStorage.getItem("ap1-seen") || "{}"); } catch (e) {}
-        window.addEventListener("ap1:view", function () {
-          seen[root.dataset.lens] = 1;
-          try { localStorage.setItem("ap1-seen", JSON.stringify(seen)); } catch (e) {}
-          if (seen.tech && seen.biz) window.ap1Unlock("dual");
-        });
-        /* Handshake */
-        document.addEventListener("click", function (e) { var t = e.target.closest && e.target.closest('a[href^="mailto:"], .copy'); if (t) window.ap1Unlock("handshake"); });
-        /* The secret: type ap1 */
-        var buf = "";
-        document.addEventListener("keydown", function (e) {
-          var t = e.target;
-          if (t && /^(input|textarea)$/i.test(t.tagName)) return;
-          buf = (buf + (e.key || "")).slice(-3).toLowerCase();
-          if (buf === "ap1") {
-            if (window.AP1Scene && window.AP1Scene.overclock) window.AP1Scene.overclock();
-            if (window.AP1FX) window.AP1FX.overclock();
-            setTimeout(function () { window.ap1Unlock("overclock"); }, 2700);
-          }
-        });
-      })();
-
-      /* Simple / full view switch: remembered, and the page reloads into the chosen mode */
-      (function () {
-        var b = document.getElementById("mode-btn"); if (!b) return;
-        var simple = root.classList.contains("simple");
-        b.querySelector("span").textContent = simple ? "Full view" : "Simple view";
-        b.title = simple ? "Turn the 3D chip and effects back on" : "A calmer page: no 3D, no effects";
-        b.addEventListener("click", function () {
-          try { localStorage.setItem("ap1-mode", simple ? "full" : "simple"); } catch (e) {}
-          var u = new URL(location.href); u.searchParams.delete("mode"); location.replace(u.toString());
-        });
-        /* if the 3D chip is still struggling after it has lowered its own resolution, offer the simple view */
-        window.addEventListener("ap1:slow", function () {
-          if (document.getElementById("slow-note")) return;
-          var d = document.createElement("div"); d.className = "slow-note mono"; d.id = "slow-note"; d.setAttribute("role", "status");
-          var t = document.createElement("span"); t.textContent = "Running slow on this device?";
-          var y = document.createElement("button"); y.type = "button"; y.textContent = "Switch to simple view";
-          y.addEventListener("click", function () { try { localStorage.setItem("ap1-mode", "simple"); } catch (e) {} location.reload(); });
-          var x = document.createElement("button"); x.type = "button"; x.className = "x"; x.textContent = "×"; x.setAttribute("aria-label", "Dismiss");
-          x.addEventListener("click", function () { d.remove(); });
-          d.appendChild(t); d.appendChild(y); d.appendChild(x); document.body.appendChild(d);
-        });
-      })();
-
-      /* Scroll cue: tap to start, and a nudge if nobody has scrolled yet */
-      (function () {
-        var cue = document.getElementById("scroll-cue"); if (!cue) return;
-        cue.addEventListener("click", function () { window.scrollBy({ top: Math.round(window.innerHeight * 0.9), behavior: "smooth" }); });
-        var moved = false;
-        window.addEventListener("scroll", function () { if (window.scrollY > 40) moved = true; }, { passive: true });
-        setTimeout(function () { if (!moved) cue.classList.add("nudge"); }, 3500);
-      })();
-
-      /* Side pins: drift a little slower than the page */
-      (function () {
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-        var rails = document.querySelectorAll(".rail"), tick = false;
-        function upd() { tick = false; var y = (-window.scrollY * 0.18).toFixed(1) + "px"; rails.forEach(function (r) { r.style.setProperty("--ry", y); }); }
-        window.addEventListener("scroll", function () { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
-        upd();
-      })();
-
-      /* Last updated, from the repo's latest commit */
-      (function () {
-        var el = document.getElementById("last-updated");
-        if (!el || !window.fetch) return;
-        fetch("https://api.github.com/repos/ashwathram-prathap/ashwathram-prathap.github.io/commits?per_page=1")
-          .then(function (r) { if (!r.ok) throw 0; return r.json(); })
-          .then(function (d) {
-            var when = d && d[0] && d[0].commit && d[0].commit.committer && d[0].commit.committer.date;
-            if (!when) return;
-            el.textContent = "Updated " + new Date(when).toLocaleDateString("en-CA", { month: "short", day: "numeric", year: "numeric" });
-            el.hidden = false;
-          }).catch(function () {});
-      })();
-
-      /* ---------- View dock: always in reach once you're in the sheet ---------- */
-      (function () {
-        var dock = document.getElementById("dock"), sheet = document.querySelector(".sheet"), tip = document.getElementById("dock-tip");
-        if (!dock || !sheet) return;
-        dock.querySelectorAll(".dock-btn").forEach(function (b) {
-          b.setAttribute("aria-pressed", String(b.dataset.lens === root.dataset.lens));
-          b.addEventListener("click", function () {
-            var target = document.querySelector('.lens-compact .lens-btn[data-lens="' + b.dataset.lens + '"]');
-            if (target) target.click();
-            if (tip) tip.hidden = true;
-          });
-        });
-        var shown = false, tipped = false;
-        try { tipped = localStorage.getItem("dock-tip") === "1"; } catch (e) {}
-        function check() {
-          var r = sheet.getBoundingClientRect(), on = r.top < window.innerHeight * 0.55 && r.bottom > window.innerHeight * 0.4;
-          if (on !== shown) { shown = on; dock.classList.toggle("on", on); }
-          if (on && !tipped && tip) {
-            tipped = true; tip.hidden = false;
-            try { localStorage.setItem("dock-tip", "1"); } catch (e) {}
-            setTimeout(function () { tip.hidden = true; }, 6000);
-          }
-        }
-        window.addEventListener("scroll", check, { passive: true });
-        check();
-      })();
-
-      /* ---------- BBA terminal ---------- */
-      (function () {
-        var tr = document.getElementById("ticker-track");
-        if (!tr) return;
-        var Q = [["FRC", "$100K+", "raised w/ teammates"], ["BUDGET", "$4M/yr", "federal request, 5 yrs"], ["DC.DEALS", "17", "mapped"], ["DC.PROJ", "40", "sourced"],
-          ["EVIDENCE", "567", "rows, all sourced"], ["TESTS", "125", "gate the build"], ["SIDECALL", "0", "misses in 18 scenarios"], ["SBAFA", "30+", "members"],
-          ["BIZ.TEAM", "12", "students run"], ["PIVOT", "2", "sponsor awards"], ["LLM", "82%", "of llama.cpp"], ["SUMMER", "2027", "open to co-op"]];
-        var html = Q.map(function (q) { return '<span class="tk"><b>' + q[0] + '</b> <i>' + q[1] + '</i> ' + q[2] + '</span>'; }).join("");
-        tr.innerHTML = html + html;
-      })();
-      var lastLens = root.dataset.lens;
-      window.addEventListener("ap1:view", function () {
-        var now = root.dataset.lens;
-        if (!calm && (now === "biz" || lastLens === "biz") && now !== lastLens) {
-          var sheet = document.querySelector(".sheet");
-          sheet.classList.remove("wipe"); void sheet.offsetWidth; sheet.classList.add("wipe");
-        }
-        lastLens = now;
-      });
-
-      /* ---------- Datasheet details ---------- */
-
-      /* Status bar: local time in Waterloo */
-      (function () {
-        var el = document.getElementById("sb-time");
-        if (!el || !window.Intl) return;
-        var fmt = new Intl.DateTimeFormat("en-CA", { hour: "numeric", minute: "2-digit", timeZone: "America/Toronto" });
-        function tick() { el.textContent = fmt.format(new Date()); }
-        tick(); setInterval(tick, 20000);
-      })();
-
-      /* Pin configuration: skills drawn as the pins of the AP1 package */
-      (function () {
-        var svg = document.getElementById("pinout-svg");
-        if (!svg) return;
-        var L = ["Python", "Java", "TypeScript", "Node.js", "C++ (Arduino)", "Apple Metal", "STM32"];
-        var R = ["Claude Code", "Codex", "Snowflake Cortex", "ElevenLabs", "Power BI", "Excel modelling"];
-        var T = ["Google AI Cert.", "Reliability Clearance"], B = ["English", "Tamil"];
-        var x0 = 330, y0 = 130, w = 240, h = 260, out = [], n = 1;
-        function esc(t) { return t.replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
-        out.push('<rect x="' + x0 + '" y="' + y0 + '" width="' + w + '" height="' + h + '" class="pk"/>');
-        out.push('<circle cx="' + (x0 + 20) + '" cy="' + (y0 + 20) + '" r="6" class="pk-dot"/>');
-        out.push('<text x="' + (x0 + w / 2) + '" y="' + (y0 + h / 2 - 6) + '" class="pk-name">AP1</text>');
-        out.push('<text x="' + (x0 + w / 2) + '" y="' + (y0 + h / 2 + 22) + '" class="pk-sub">CS × BBA</text>');
-        function side(list, kind) {
-          list.forEach(function (label, i) {
-            var cls = kind === "L" ? "pin-cs" : /Power BI|Excel/.test(label) ? "pin-bba" : kind === "R" ? "pin-ai" : "pin-o";
-            if (kind === "L" || kind === "R") {
-              var y = y0 + (h / (list.length + 1)) * (i + 1), xa = kind === "L" ? x0 : x0 + w, xb = kind === "L" ? x0 - 46 : x0 + w + 46;
-              out.push('<line x1="' + xa + '" y1="' + y + '" x2="' + xb + '" y2="' + y + '" class="pl ' + cls + '"/>');
-              out.push('<rect x="' + (kind === "L" ? xb - 8 : xb) + '" y="' + (y - 4) + '" width="8" height="8" class="pp ' + cls + '"/>');
-              out.push('<text x="' + (kind === "L" ? xa + 10 : xa - 10) + '" y="' + (y + 4) + '" class="pn" text-anchor="' + (kind === "L" ? "start" : "end") + '">' + n + '</text>');
-              out.push('<text x="' + (kind === "L" ? xb - 16 : xb + 16) + '" y="' + (y + 5) + '" class="pt ' + cls + '" text-anchor="' + (kind === "L" ? "end" : "start") + '">' + esc(label) + '</text>');
-            } else {
-              var x = x0 + (w / (list.length + 1)) * (i + 1), ya = kind === "T" ? y0 : y0 + h, yb = kind === "T" ? y0 - 40 : y0 + h + 40;
-              out.push('<line x1="' + x + '" y1="' + ya + '" x2="' + x + '" y2="' + yb + '" class="pl ' + cls + '"/>');
-              out.push('<rect x="' + (x - 4) + '" y="' + (kind === "T" ? yb - 8 : yb) + '" width="8" height="8" class="pp ' + cls + '"/>');
-              var anchor = list.length > 1 ? (i === 0 ? "end" : "start") : "middle", dx = anchor === "end" ? 6 : anchor === "start" ? -6 : 0;
-              out.push('<text x="' + (x + dx) + '" y="' + (kind === "T" ? yb - 16 : yb + 26) + '" class="pt ' + cls + '" text-anchor="' + anchor + '">' + esc(label) + '</text>');
-            }
-            n++;
-          });
-        }
-        side(L, "L"); side(B, "B"); side(R.slice().reverse(), "R"); side(T.slice().reverse(), "T");
-        out.push('<text x="20" y="508" class="pk-cap">Code (left) · AI (right, top) · Business (right, bottom) · Credentials and languages (top, bottom)</text>');
-        svg.innerHTML = out.join("");
-      })();
-
-      /* Command menu: Cmd+K or Ctrl+K, or the button in the status bar */
-      (function () {
-        var box = document.getElementById("palette"), input = document.getElementById("palette-in"), list = document.getElementById("palette-list");
-        if (!box) return;
-        function go(sel) { return function () { var el = document.querySelector(sel); if (el) el.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" }); }; }
-        function open(url) { return function () { location.href = url; }; }
-        function mode(m) { return function () { document.querySelector('.lens-compact .lens-btn[data-lens="' + m + '"]').click(); }; }
-        var CMDS = [
-          ["Section", "Functional blocks (projects)", go("#projects")], ["Section", "Revision history (experience)", go("#experience")],
-          ["Section", "Leadership", go("#leadership")], ["Section", "Pin configuration (skills)", go("#skills")],
-          ["Section", "Package information (education)", go("#education")], ["Section", "Ordering information (contact)", go("#contact")],
-          ["Section", "Back to the chip", go("#top")],
-          ["Section", "Now building", go("#building")], ["Project", "market-sim (with Caleb Drapeau)", open("https://github.com/ashwathram-prathap/market-sim")], ["Project", "Dibs", open("https://dibs.here")], ["Link", "ashwa.builds on TikTok", open("https://www.tiktok.com/@ashwa.builds")], ["Link", "X: @ashwaprathap", open("https://x.com/ashwaprathap")],
-          ["Project", "LLM Inference Engine", go("#engine")], ["Project", "Canadian Data Centre Deal Tracker", go("#tracker")],
-          ["Project", "UniMate", go("#unimate")], ["Project", "Sidecall", go("#sidecall")], ["Project", "Reaction-Wheel Balancing Cube", go("#cube")],
-          ["Link", "Resume (PDF)", open("resume.pdf")], ["Link", "Email Ashwathram", open("mailto:prathapashwathram@gmail.com")],
-          ["Link", "GitHub", open("https://github.com/ashwathram-prathap")], ["Link", "LinkedIn", open("https://www.linkedin.com/in/ashwathram-prathap/")],
-          ["Link", "Data centre tracker demo", open("https://ashwathram.ca/dc-deal-tracker/site/")],
-          ["Mode", "Both worlds", mode("all")], ["Mode", "Engineer (Waterloo CS)", mode("tech")], ["Mode", "Business (Laurier BBA)", mode("biz")]
-        ];
-        var shown = [], idx = 0, back = null;
-        function render() {
-          var q = input.value.trim().toLowerCase();
-          shown = CMDS.filter(function (c) { return !q || (c[0] + " " + c[1]).toLowerCase().indexOf(q) > -1; });
-          idx = Math.min(idx, Math.max(0, shown.length - 1));
-          list.innerHTML = "";
-          shown.forEach(function (c, i) {
-            var li = document.createElement("li");
-            li.setAttribute("role", "option"); li.setAttribute("aria-selected", String(i === idx));
-            var k = document.createElement("span"); k.className = "mono"; k.textContent = c[0];
-            var t = document.createElement("b"); t.textContent = c[1];
-            li.appendChild(t); li.appendChild(k);
-            li.addEventListener("mousemove", function () { if (idx !== i) { idx = i; render(); } });
-            li.addEventListener("click", function () { run(i); });
-            list.appendChild(li);
-          });
-        }
-        function show() { if (window.ap1Unlock) window.ap1Unlock("root"); back = document.activeElement; box.hidden = false; input.value = ""; idx = 0; render(); input.focus(); }
-        function hide() { box.hidden = true; if (back && back.focus) back.focus(); }
-        function run(i) { var c = shown[i]; hide(); if (c) c[2](); }
-        document.getElementById("open-palette").addEventListener("click", show);
-        document.addEventListener("keydown", function (e) {
-          if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); if (box.hidden) show(); else hide(); }
-          var tg = e.target;
-          if (e.key === "?" && box.hidden && !(tg && /^(input|textarea)$/i.test(tg.tagName))) { e.preventDefault(); show(); }
-        });
-        input.addEventListener("input", function () { idx = 0; render(); });
-        input.addEventListener("keydown", function (e) {
-          if (e.key === "ArrowDown") { e.preventDefault(); idx = Math.min(shown.length - 1, idx + 1); render(); }
-          else if (e.key === "ArrowUp") { e.preventDefault(); idx = Math.max(0, idx - 1); render(); }
-          else if (e.key === "Enter") { e.preventDefault(); run(idx); }
-          else if (e.key === "Escape") { e.preventDefault(); hide(); }
-        });
-        box.addEventListener("click", function (e) { if (e.target === box) hide(); });
-      })();
-
-      /* Content rises in, once, as it scrolls into view */
-      if (!calm && "IntersectionObserver" in window) {
-        var groups = document.querySelectorAll(".block, .contact");
-        var rise = new IntersectionObserver(function (items) {
-          items.forEach(function (item) {
-            if (!item.isIntersecting) return;
-            item.target.classList.add("in");
-            rise.unobserve(item.target);
-          });
-        }, { rootMargin: "0px 0px -10% 0px" });
-        groups.forEach(function (group) {
-          group.querySelectorAll(".block-head, .fb, .revs, .pinout, .skills, .heat-scroll, .heat-note, .pkg, .order").forEach(function (el, i) {
-            el.classList.add("rise");
-            el.style.transitionDelay = Math.min(i, 5) * 70 + "ms";
-            el.addEventListener("transitionend", function () { el.style.transitionDelay = ""; }, { once: true });
-          });
-          rise.observe(group);
-        });
-      }
-
-    })();
-  </script>
+  <dialog id="menu" aria-label="Site menu">
+    <div class="search"><input id="query" type="search" aria-label="Find a page section, project or link" placeholder="Find a section, project or link" autocomplete="off"><button id="close-menu">Close</button></div>
+    <div id="commands"></div>
+    <div id="settings"><label><input type="checkbox" id="simple"> Simple view</label><span id="motion-note"></span></div>
+  </dialog>
 </body>
 </html>

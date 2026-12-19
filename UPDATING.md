@@ -1,104 +1,98 @@
-# Updating the site
+# Updating AP1
 
-Almost everything on the page comes from one file: **`content.js`**.
-Edit it, commit, and GitHub Pages publishes the change about a minute later.
+This is a static GitHub Pages site. Preview from the repository root with
+`python3 -m http.server 8080 --bind 127.0.0.1` and open <http://127.0.0.1:8080/>.
+The 3D module needs an HTTP server. No install or compilation is necessary.
+Pushing to main publishes the site. Review changes on a separate branch first.
+The process branches and PROCESS.md document earlier designs.
 
-> Editing on the `main` branch goes live. To try something first, make a branch, or ask Claude to do it and show you a preview.
+## Editing content
 
-## Quickest way (no tools needed)
+Use true, sourced facts, give team credit and avoid em dashes in public copy.
+Keep personal phone numbers and private application materials off this site.
 
-1. Open `content.js` on github.com and click the pencil icon.
-2. Copy a template below into the right list, fill it in.
-3. Keep every item's commas: each `{ ... }` is followed by a comma, except the last one in a list.
-4. Click **Commit changes**.
-
-## Add something to "Now building"
-
-Put it at the top of `building: [` so the newest shows first.
+Most edits belong in **content.js**. Edit the matching item in the list or add a
+new object. Reload the local preview. No generated page needs to be checked in.
+For example, a project can be as simple as this.
 
 ```js
 {
+  id: "stable-project-id",
   title: "Project name",
-  side: "cs",                    // "cs", "bba" or "both"
-  show: "all tech",              // views: "all", "tech" (Engineer), "biz" (Business)
-  status: "In progress",         // anything with "Live" in it gets a green dot
-  what: "One sentence on what it is.",
-  mine: "One sentence on what you did (or leave as \"\").",
-  tags: ["Python", "C++"],
-  links: [["GitHub", "https://github.com/..."]]
+  kind: "Project type or event",
+  intro: "What the project lets somebody do.",
+  role: "What I personally did.",
+  details: ["How it works", "An optional extra paragraph."],
+  links: [["View the project", "https://example.com/"]]
 },
 ```
 
-## Add a project
+- Use unique, lowercase, URL-safe IDs. Keep existing IDs stable for shared links.
+- An optional tech or biz sentence replaces the intro in that view. Every view
+  keeps the full list. The first object specifies the leading project IDs.
+  A visual key refers to a specific evidence figure in render.js. Omit it for a
+  normal text entry. Only use real evidence for a figure.
+- Experience and leadership entries take id, date, title, role and text. The
+  building list uses the same format with optional links. Competitions accept
+  date, title, text, links and an optional until date in YYYY-MM-DD for plans.
+  Expired plans disappear. Add results separately when confirmed.
+- Edit term, email, socials and resumes near the top. Replace resume.pdf for
+  All and Engineering, resume-business.pdf for Business. Review availability,
+  planned events and the channel description each term.
+- Record P001 is a dated sample from the separately hosted tracker. Refresh the
+  date, numeric fields and evidence references together using that project's
+  public tracker-data and primary source. Raw source records stay in that app.
+  Engine metrics and robotics team numbers also feed the tour.
+- Keep the evergreen, script-free summary and links in index.html accurate
+  when retiring work or changing contact details. That file also contains the
+  hero, education, skills and search metadata. Update llms.txt and sitemap.xml
+  for substantive changes. Never put private information into a fallback.
+- The active social image is og-work.png. Its source is tools/og.html. Capture
+  at 1200 by 630 after the fonts load. To invalidate preview caches, choose a new
+  filename and update all image references in index.html. Keep old URLs valid.
 
-Add to `projects: [`. Leave `fig` and `figBiz` as `""` unless Claude has drawn a figure for it.
+## The chip
+
+die.js defines the artwork, including the block coordinates. The three tour
+entries in content.js point to IDs shared by the artwork and real HTML targets.
+tour.js controls playback, preferences, flat highlights and lazy loading.
+chip.js owns the WebGL model and GPU resources. Use a browser with WebGL 2.
+
+The poster is a genuine transparent WebP render of the resting chip. After
+changing the geometry, regenerate it from the local homepage with this browser
+console snippet, using the same rest pose as tour.js.
 
 ```js
-{
-  id: "short-id", side: "cs", show: "all tech",
-  fig: "", figBiz: "", caption: "", figAlt: "",
-  meta: "~/repo-name · Hackathon or context · 2027",
-  title: "Project Name",
-  params: [
-    ["What you measured", "The number", "Under what conditions"]
-  ],
-  facts: [
-    ["What it does", "Two sentences."],
-    ["My part", "What you personally built."]
-  ],
-  stack: ["TypeScript", "React"],
-  links: [["GitHub", "https://github.com/..."], ["Devpost", "https://devpost.com/..."]]
-},
+await document.fonts.ready
+const { buildChip } = await import("./chip.js")
+const canvas = document.createElement("canvas")
+const model = buildChip(canvas, true)
+model.size(700, 500, 1.6)
+model.draw({x: -0.88, z: 0.55, zoom: 0, lift: 1, sweep: 0, weights: {}})
+const link = document.createElement("a")
+link.href = canvas.toDataURL("image/webp", 0.93)
+link.download = "ap1.webp"
+link.click()
+model.dispose()
 ```
 
-## Add a job or role
+Replace assets/ap1.webp with that file. The local Geist and Geist Mono Latin
+variable fonts are from Fontsource, with their SIL OFL licenses in assets/.
+Three.js and RoomEnvironment remain in vendor/ with the Three.js license.
 
-Add to `experience: [` (or `leadership: [`), newest first.
+## Before merging
 
-```js
-{
-  when: "2027", side: "bba", show: "all biz", tag: "BBA",
-  title: "Role, Company", org: "Team or location",
-  bullets: [
-    ["What you did, with a number.", ""],
-    ["A bullet that only shows in Business view.", "all biz"]
-  ]
-},
-```
-
-## Change links
-
-`socials` (your own accounts) and `channel` (ashwa.builds) are at the bottom of `content.js`.
-
-## Things that live elsewhere
-
-| What | Where |
-| --- | --- |
-| The 3D chip's blocks | `die.js` (ask Claude: the camera shots in `chip.js` depend on the layout) |
-| The scroll chapters over the chip | `index.html`, the `chap` blocks near the top |
-| Highlights, key figures, About text | `index.html`, the `sheet` section |
-| Resume | replace `resume.pdf` |
-| Search and preview text | the `<head>` of `index.html`, plus `llms.txt` |
-
-## Rules for this site
-
-- Only true facts with real numbers. No em dashes.
-- Team results stay credited to the team.
-
-## Added Dec 19 (v10)
-
-- **Competitions**: add a row to `competitions` in `content.js` (name, kind, when, status: going / competed / award, note, links). Newest first.
-- **Hero chapters and chip labels**: `chip` in `content.js`. `chip.blocks` renames the labels on the die; `chip.chapters` holds the three hero panels (cs, both, bba). The "Now building" line at the end of the hero is built from `building` automatically.
-- **Now building diagrams**: set `fig` on a building item to one of `orderbook`, `drop`, `channel` (drawings live in `figures.js`). Leave it out for no diagram.
-- **Resumes**: `resume.pdf` is the SWE resume, `resume-business.pdf` the business one. Business view links the business one automatically. Replace the files to update (phone number removed for the public site).
-
-## Added Dec 19 (v11)
-
-- **Achievement animations** live in `fx.js` (overclock and "every block lit"). The cursors live in `cursor.js`. Neither needs editing to add content.
-- **Hero block labels** come from `chip.blocks` in `content.js` and now sit inside each block's top-left corner.
-
-## Link preview image (og-ap1.png)
-The picture that shows when the link is shared. Source: `tools/og.html` (1200 x 630). If you change it, save it under a new file name and update the `og-ap1.png` lines in `index.html`, because iMessage, LinkedIn and X cache previews by URL.
-
-## Simple view
-Older or low-power devices (fewer than 4 CPU cores, under 4 GB memory, Data Saver on, iOS below 15, Android below 9, no WebGL) and people with reduced motion get a calm page: still chip image, no cursors, effects or achievements. Anyone can switch with the "Simple view" / "Full view" button in the top bar (remembered on that device). Links can force it: `?mode=simple` or `?mode=full`. If the 3D chip still runs slowly after lowering its own resolution, the page offers the simple view.
+1. Open at desktop and phone widths, including 320px. Check Work, Experience,
+   Contact, all links, copy feedback and visible focus. Test the menu with Tab,
+   Shift+Tab, arrows, Enter, Escape and Cmd/Ctrl+K.
+2. Switch All, Business and Engineering. Check the order and every PDF link.
+   Test /?view=business#engine and /?view=engineering#leadership. Confirm that
+   browser history, direct reload and the sticky header preserve destinations.
+3. Play one tour. Check lid lift, Engine, Tracker, Robotics, Pause, Resume,
+   Replay, End, Escape, selecting a stop and scrolling away. The page must
+   stay still when the tour runs and the tour must wait for explicit replay.
+4. Test /?mode=simple, /?mode=full, OS reduced motion, disabled JavaScript,
+   blocked WebGL and print. Switch Simple view from the menu. Under reduced
+   motion or Simple view, the index works manually without loading Three.js.
+5. Check that CAL-3's two power measures, the benchmark context, team credit
+   and full degree names remain readable at narrow widths and large text sizes.

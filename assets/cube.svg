@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 412 210" fill="none">
+  <title>Reaction wheels on three perpendicular faces</title>
+  <defs>
+    <g id="wheel" stroke-linejoin="round">
+      <circle r=".39" stroke-width=".046" stroke-opacity=".36"/>
+      <circle r=".375"/><circle r=".414"/><circle r=".105"/><circle r=".04"/>
+      <path id="spoke" d="M-.05-.09 -.068-.37 M.05-.09 .068-.37"/>
+      <use href="#spoke" transform="rotate(60)"/><use href="#spoke" transform="rotate(120)"/>
+      <use href="#spoke" transform="rotate(180)"/><use href="#spoke" transform="rotate(240)"/>
+      <use href="#spoke" transform="rotate(300)"/>
+    </g>
+  </defs>
+  <g stroke="#707883" stroke-dasharray="3 4"><path d="M206 7v191M122 151l168-98M122 53l168 98"/></g>
+  <g stroke="#d2d5de" stroke-linejoin="round" stroke-width="1.5">
+    <path d="M206 5 290 53V151L206 200 122 151V53Z M122 53 206 102 290 53 M206 102V200"/>
+  </g>
+  <g stroke-width=".012">
+    <use href="#wheel" transform="matrix(84 -48 84 49 206 53)" stroke="#e6ba5d"/>
+    <use href="#wheel" transform="matrix(84 49 0 98 164 126.5)" stroke="#e6ba5d"/>
+    <use href="#wheel" transform="matrix(84 -49 0 98 248 126.5)" stroke="#c1a9fe"/>
+  </g>
+  <g stroke="#a7adba"><path d="M77 89H36V62l5 5m-5-5-5 5m5 22 13 14M331 155h40v-29l5 5m-5-5-5 5m5 24-15 13M178 201h56"/></g>
+  <g fill="#e6ba5d"><circle cx="206" cy="200" r="3"/><circle cx="206" cy="53" r="2"/></g>
+</svg>
