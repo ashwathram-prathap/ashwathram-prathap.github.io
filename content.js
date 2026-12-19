@@ -43,8 +43,8 @@ window.SITE = {
       show: "all tech biz",
       status: "Posting from January 2027",
       what: "My build-in-public channel: hard tech, explained quickly, plus conversations with people building things.",
-      mine: "",
-      tags: ["Content"],
+      mine: "Experimenting with running it from one large Claude project that scripts, edits and posts, with Claude connected directly to DaVinci Resolve and the other apps I use.",
+      tags: ["Content", "Claude", "DaVinci Resolve"],
       links: [["TikTok", "https://www.tiktok.com/@ashwa.builds"], ["X", "https://x.com/ashwabuilds"], ["Instagram", "https://www.instagram.com/ashwa.builds/"], ["Email", "mailto:ashwa.builds@gmail.com"]]
     }
   ],
@@ -87,6 +87,25 @@ window.SITE = {
       facts: [["Build", "One build outputs an offline map site, an Excel workbook and a brief."]],
       stack: ["Python", "pytest", "JavaScript", "Codex"],
       links: [["Live demo", "https://ashwathram.ca/dc-deal-tracker/site/"]]
+    },
+    {
+      id: "careeros", side: "both", show: "all tech biz",
+      fig: "os", figBiz: "", caption: "CAREER.OS · one source of truth",
+      figAlt: "Diagram: working chats write dated update files, a daily merge folds them into one state file, which refreshes a dashboard every chat reads first",
+      meta: "~/claude-career-os · Open source · 2026",
+      title: "claude-career-os",
+      note: "The system I run my own co-op search on, published as a template.",
+      params: [
+        ["Custom skills", "9", "Applications, resume, outreach, posts and more"],
+        ["Scheduled tasks", "7", "All read-only toward the outside world"],
+        ["Sources of truth", "1", "Every chat reads the same dashboard first"]
+      ],
+      facts: [
+        ["What it is", "A career operating system built on a single Claude Project: applications, networking, competitions, interview prep, resume and website, run as chats, skills and scheduled tasks that share one source of truth."],
+        ["Rules", "Statuses only move up with evidence (a confirmation email or sent-folder entry). Claude drafts; I send, submit and post. Nothing goes out without a human."]
+      ],
+      stack: ["Claude", "MCP connectors", "Markdown"],
+      links: [["GitHub", "https://github.com/ashwathram-prathap/claude-career-os"]]
     },
     {
       id: "unimate", side: "cs", show: "all tech",
@@ -213,7 +232,8 @@ window.SITE = {
     { name: "Greenovation 2026", kind: "Case competition", when: "Nov 2026", side: "bba", show: "all biz", status: "Competed",
       note: "Laurier's Waterloo campus diverts 23% of its waste from landfill; Brantford diverts 72%. Our team of five pitched The Hawk Waste Games: six residences compete for six weeks, with lobby scoreboards and coaches at the bins, aiming for 33%. My role: operations and logistics lead. Didn't make finals.",
       links: [["Team post", "https://www.linkedin.com/feed/update/urn:li:ugcPost:7527483814252785665/"]] },
-    { name: "Toronto Case Summit 2026", kind: "Case competition", when: "Nov 2026", side: "bba", show: "all biz", status: "Competed", note: "In-person case competition hosted by the Laurier Case Team with TD. Team of four. Didn't win." },
+    { name: "Toronto Case Summit 2026", kind: "Case competition", side: "bba", show: "all biz", status: "Competed", when: "Nov 18, 2026", note: "64 teams, 237 competitors. The case: help a fictional North American bank win early-career customers with AI and digital banking, with AWS behind the technology. Our team of four proposed an AI banking assistant that automates routine money tasks, like moving part of each paycheque into investments, plus a rewards program toward a first home, measured by daily KPIs. Hosted by the Laurier Case Team, sponsored by TD, judged by AWS and TD. Didn't win.",
+      links: [["Team post", "https://www.linkedin.com/feed/update/urn:li:activity:7527205402782982145/"]] },
     { name: "Cal Hacks 13.0", kind: "Hackathon", when: "Oct 2026", side: "both", show: "all tech biz", status: "Competed", note: "UC Berkeley. Built Sidecall with a team of four.", links: [["Sidecall", "#sidecall"]] },
     { name: "Pivot Hacks 2026", kind: "Hackathon", when: "2026", side: "cs", show: "all tech", status: "Award", note: "Built UniMate with a team of four in 12 hours. Two sponsor awards.", links: [["UniMate", "#unimate"]] }
   ],

@@ -91,3 +91,8 @@ Add to `experience: [` (or `leadership: [`), newest first.
 - **Hero chapters and chip labels**: `chip` in `content.js`. `chip.blocks` renames the labels on the die; `chip.chapters` holds the three hero panels (cs, both, bba). The "Now building" line at the end of the hero is built from `building` automatically.
 - **Now building diagrams**: set `fig` on a building item to one of `orderbook`, `drop`, `channel` (drawings live in `figures.js`). Leave it out for no diagram.
 - **Resumes**: `resume.pdf` is the SWE resume, `resume-business.pdf` the business one. Business view links the business one automatically. Replace the files to update (phone number removed for the public site).
+
+## Added Dec 19 (v11)
+
+- **Achievement animations** live in `fx.js` (overclock and "every block lit"). The cursors live in `cursor.js`. Neither needs editing to add content.
+- **Hero block labels** come from `chip.blocks` in `content.js` and now sit inside each block's top-left corner.

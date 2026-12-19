@@ -279,7 +279,7 @@ function build() {
   const chaps = [...stage.querySelectorAll(".chap")].map((el) => ({ el, a: +el.dataset.a, b: +el.dataset.b }));
   const pins = [...stage.querySelectorAll(".pin")].map((el) => {
     const b = AP1.BLOCKS.find((x) => x.id === el.dataset.block);
-    return { el, a: +el.dataset.a, b: +el.dataset.b, pos: toWorld(b.u + b.w / 2, b.v) };
+    return { el, a: +el.dataset.a, b: +el.dataset.b, pos: toWorld(b.u, b.v), pos2: toWorld(b.u + b.w, b.v), tag: el.firstElementChild };
   });
 
   /* At the end of the scroll the chip strips down to its own blueprint linework */
@@ -429,7 +429,11 @@ function build() {
       pn.el.style.opacity = o.toFixed(3);
       if (o > 0.01) {
         tmp.copy(pn.pos); chip.localToWorld(tmp); tmp.project(camera);
-        pn.el.style.transform = `translate(${((tmp.x + 1) / 2 * W).toFixed(1)}px, ${((1 - tmp.y) / 2 * H).toFixed(1)}px)`;
+        const x1 = (tmp.x + 1) / 2 * W, y1 = (1 - tmp.y) / 2 * H;
+        tmp.copy(pn.pos2); chip.localToWorld(tmp); tmp.project(camera);
+        const x2 = (tmp.x + 1) / 2 * W;
+        pn.el.style.transform = `translate(${x1.toFixed(1)}px, ${y1.toFixed(1)}px)`;
+        pn.tag.style.maxWidth = Math.max(72, x2 - x1 - 12).toFixed(0) + "px";
       }
     });
     const shadeR = win(p, 0.37, 0.53) + win(p, 0.56, 0.67), shadeL = win(p, 0.7, 0.82);

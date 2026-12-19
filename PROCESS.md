@@ -16,3 +16,4 @@ On GitHub, switch to the branch; locally, run `git checkout process/<version>` a
 | `v8-mixed` | Both view mixes the two (shared projects carry both graphics), a view dock, Now building, all content moved to `content.js` | Added a cursor per view |
 | `v9-cursors` | Engineer: CAD reticle with live coordinates and snapping brackets; Business: a trailing ring that labels links; Both: a split dot chased by both | Current |
 | v10 | Both view as a gradient, competitions, Now building diagrams, achievements, hero driven by content.js, per-view resumes, print layout | `process/v10-gamified` |
+| v11 | Career OS project, hero labels inside blocks, compact hero panels, canvas cursors (dimension lines, sparkline, orbiting cores), overclock and completion animations | `process/v11-overclock` |

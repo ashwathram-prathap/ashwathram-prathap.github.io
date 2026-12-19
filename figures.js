@@ -317,6 +317,39 @@
     term(g, "\u25A0 = one company screened · stress-test report", 14, h - 14, { size: 9, a: 0.55 });
   };
 
+  /* claude-career-os: chats -> update files -> daily merge -> state -> dashboard -> chats */
+  DRAW.os = function (c, t) {
+    var o = setup(c), g = o.g, w = o.w, h = o.h;
+    var chats = ["Applications", "Outreach", "Resume", "Interview prep"];
+    var lx = 14, cw = Math.min(118, w * 0.27), ch = 22, gap = (h - 40 - chats.length * ch) / (chats.length - 1);
+    var ux = w * 0.40, uy = h / 2, sx = w * 0.62, dx = w * 0.84;
+    chats.forEach(function (n, i) {
+      var y = 18 + i * (ch + gap);
+      ink(g, 0.6); g.strokeRect(lx, y, cw, ch);
+      text(g, n, lx + 8, y + ch / 2, { size: 9.5, a: 0.85 });
+      g.strokeStyle = INK + "0.3)"; line(g, lx + cw, y + ch / 2, ux - 26, uy);
+      var f = (t * 0.35 + i * 0.25) % 1;
+      packet(g, [lx + cw + (ux - 26 - lx - cw) * f, y + ch / 2 + (uy - y - ch / 2) * f], GOLD + "0.95)");
+    });
+    /* stacked update files */
+    for (var k = 2; k >= 0; k--) { g.fillStyle = "rgba(6,9,16,1)"; g.fillRect(ux - 24 + k * 4, uy - 18 - k * 4, 40, 36); ink(g, 0.7); g.strokeRect(ux - 24 + k * 4, uy - 18 - k * 4, 40, 36); }
+    text(g, "updates/", ux, uy + 32, { align: "center", size: 9, a: 0.7 });
+    arrow(g, ux + 26, uy, sx - 24, uy, INK + "0.6)");
+    text(g, "daily merge", (ux + sx) / 2, uy - 10, { align: "center", size: 8.5, color: GOLD + "1)" });
+    g.strokeStyle = PURP + "0.95)"; g.lineWidth = 1.3; g.strokeRect(sx - 22, uy - 22, 44, 44); g.lineWidth = 1;
+    text(g, "01", sx, uy, { align: "center", size: 12, color: PURP + "1)" });
+    text(g, "state", sx, uy + 32, { align: "center", size: 9, a: 0.7 });
+    arrow(g, sx + 24, uy, dx - 26, uy, INK + "0.6)");
+    ink(g, 0.85); g.strokeRect(dx - 24, uy - 22, 48, 44);
+    for (var r = 0; r < 4; r++) { g.fillStyle = (r === 0 ? GOLD + "0.8)" : INK + "0.35)"); g.fillRect(dx - 17, uy - 14 + r * 8, r === 0 ? 34 : 22 + ((r * 7) % 12), 3); }
+    text(g, "00 dashboard", dx, uy + 32, { align: "center", size: 9, a: 0.7 });
+    /* read-first loop back to the chats */
+    g.strokeStyle = INK + "0.35)"; g.setLineDash([3, 4]);
+    g.beginPath(); g.moveTo(dx, uy + 42); g.lineTo(dx, h - 8); g.lineTo(lx + cw / 2, h - 8); g.lineTo(lx + cw / 2, h - 16); g.stroke(); g.setLineDash([]);
+    text(g, "read first", (dx + lx + cw) / 2, h - 16, { align: "center", size: 8.5, a: 0.6 });
+    var q = (t * 0.25) % 1; packet(g, [dx + (lx + cw / 2 - dx) * q, h - 8], PURP + "1)");
+  };
+
   /* ---------- Now building ---------- */
 
   /* market-sim: a limit order book, bids and asks around the mid, orders arriving and filling (illustrative) */

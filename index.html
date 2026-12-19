@@ -99,7 +99,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Tinos:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261219g">
+  <link rel="stylesheet" href="styles.css?v=20261219h">
   <link rel="modulepreload" href="vendor/three.module.min.js">
 </head>
 <body>
@@ -107,7 +107,7 @@
 
   <header class="nav">
     <div class="frame nav-inner">
-      <a class="wordmark" href="#top"><img class="mark" src="favicon.svg" alt="" width="22" height="22"><span class="wm-cs">Ashwathram</span><span class="wm-bba">Prathap</span></a>
+      <a class="wordmark" href="#top"><img class="mark" src="favicon.svg" alt="" width="22" height="22"><span class="wm-name"><span class="wm-cs">Ashwathram</span><span class="wm-bba">Prathap</span></span></a>
       <div class="lens lens-compact" role="group" aria-label="View this page as">
         <button type="button" class="lens-btn" data-lens="all" aria-pressed="true">All</button>
         <button type="button" class="lens-btn" data-lens="tech" aria-pressed="false">CS</button>
@@ -345,6 +345,7 @@
     <div class="ach-panel" id="ach-panel" hidden>
       <p class="mono ach-head">Achievements <span id="ach-count-2"></span></p>
       <ul id="ach-list"></ul>
+      <div class="ach-replay" id="ach-replay"></div>
       <p class="mono ach-foot">Saved in this browser only.</p>
     </div>
     <div class="ach-toast" id="ach-toast" role="status" aria-live="polite" hidden></div>
@@ -379,11 +380,12 @@
     <p class="mono foot-links" data-render="channel"></p>
   </footer>
 
-  <script src="content.js?v=20261219g"></script>
+  <script src="content.js?v=20261219h"></script>
   <script src="render.js?v=20261219g"></script>
   <script src="die.js?v=20261219g"></script>
-  <script src="figures.js?v=20261219g" defer></script>
-  <script src="cursor.js?v=20261219g" defer></script>
+  <script src="figures.js?v=20261219h" defer></script>
+  <script src="fx.js?v=20261219h" defer></script>
+  <script src="cursor.js?v=20261219h" defer></script>
   <script>
     /* The still die: shown when motion is reduced or 3D can't run */
     (function () {
@@ -394,7 +396,7 @@
       else new MutationObserver(function (m, obs) { if (r.classList.contains("ap1-static")) { paint(); obs.disconnect(); } }).observe(r, { attributes: true, attributeFilter: ["class"] });
     })();
   </script>
-  <script type="module" src="chip.js?v=20261219g" onerror="document.documentElement.classList.remove('ap1-loading');document.documentElement.classList.add('ap1-static')"></script>
+  <script type="module" src="chip.js?v=20261219h" onerror="document.documentElement.classList.remove('ap1-loading');document.documentElement.classList.add('ap1-static')"></script>
   <script nomodule>document.documentElement.classList.remove("ap1-loading"); document.documentElement.classList.add("ap1-static");</script>
   <script>
     (function () {
@@ -640,6 +642,18 @@
             li.appendChild(b); li.appendChild(sp); list.appendChild(li);
           });
           btn.classList.toggle("all", n === ACH.length);
+          var rp = document.getElementById("ach-replay");
+          rp.innerHTML = "";
+          [["complete", "Replay: every block lit", "complete"], ["overclock", "Replay: overclock", "overclock"]].forEach(function (r) {
+            if (!got[r[0]]) return;
+            var bt = document.createElement("button"); bt.type = "button"; bt.className = "mono"; bt.textContent = r[1];
+            bt.addEventListener("click", function () {
+              panel.hidden = true; btn.setAttribute("aria-expanded", "false");
+              if (r[2] === "overclock" && window.AP1Scene && window.AP1Scene.overclock) window.AP1Scene.overclock();
+              if (window.AP1FX) window.AP1FX[r[2]](!!got.overclock);
+            });
+            rp.appendChild(bt);
+          });
         }
         var tt = null;
         window.ap1Unlock = function (id) {
@@ -657,6 +671,13 @@
           toast.hidden = false; toast.classList.remove("in"); void toast.offsetWidth; toast.classList.add("in");
           btn.classList.remove("ping"); void btn.offsetWidth; btn.classList.add("ping");
           clearTimeout(tt); tt = setTimeout(function () { toast.hidden = true; }, 3800);
+          var core = ACH.filter(function (x) { return x[0] !== "overclock"; }).every(function (x) { return got[x[0]]; });
+          if (core && id !== "overclock" && !got.complete) {
+            got.complete = Date.now();
+            try { localStorage.setItem("ap1-ach", JSON.stringify(got)); } catch (e) {}
+            setTimeout(function () { if (window.AP1FX) window.AP1FX.complete(!!got.overclock); }, 1200);
+            paint();
+          }
         };
         btn.addEventListener("click", function () {
           var open = panel.hidden;
@@ -684,10 +705,9 @@
           if (t && /^(input|textarea)$/i.test(t.tagName)) return;
           buf = (buf + (e.key || "")).slice(-3).toLowerCase();
           if (buf === "ap1") {
-            window.ap1Unlock("overclock");
             if (window.AP1Scene && window.AP1Scene.overclock) window.AP1Scene.overclock();
-            root.classList.remove("oc"); void root.offsetWidth; root.classList.add("oc");
-            setTimeout(function () { root.classList.remove("oc"); }, 2600);
+            if (window.AP1FX) window.AP1FX.overclock();
+            setTimeout(function () { window.ap1Unlock("overclock"); }, 2700);
           }
         });
       })();
