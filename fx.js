@@ -27,7 +27,7 @@
       if (running !== id) return;
       var t = (now - t0) / 1000;
       g.clearRect(0, 0, W, H);
-      if (t > dur) { cv.classList.remove("on"); return; }
+      if (t > dur) { cv.classList.remove("on"); cv.classList.remove("soft"); return; }
       draw(t, dur);
       requestAnimationFrame(f);
     }
@@ -79,52 +79,92 @@
     });
   }
 
+  function io(x) { x = Math.max(0, Math.min(1, x)); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+
   function complete(secretFound) {
-    var paths = [];
-    function route(side, i, n) {
-      var y0 = H * (0.18 + 0.64 * (i + 0.5) / n), x0 = side < 0 ? 0 : W;
-      var cx = W / 2 + side * 64, cy = H / 2 - 40 + (i - (n - 1) / 2) * (80 / n);
-      var mid = W / 2 + side * (120 + (i % 3) * 50 + Math.random() * 60);
-      return [[x0, y0], [mid, y0], [mid, cy], [cx, cy]];
-    }
-    for (var i = 0; i < 6; i++) { paths.push({ p: route(-1, i, 6), c: "229,180,43", d: i * 0.08 }); paths.push({ p: route(1, i, 6), c: "160,128,240", d: 0.04 + i * 0.08 }); }
-    paths.forEach(function (q) { var L = 0; for (var k = 1; k < q.p.length; k++) L += Math.abs(q.p[k][0] - q.p[k - 1][0]) + Math.abs(q.p[k][1] - q.p[k - 1][1]); q.L = L; });
-    if (window.AP1Cursor) setTimeout(function () { window.AP1Cursor.burst(W / 2, H / 2); }, 1500);
-    play(4.4, function (t, dur) {
-      var a = env(t, 0, dur, 0.2, 0.7);
-      g.fillStyle = "rgba(3,4,8," + (0.88 * a) + ")"; g.fillRect(0, 0, W, H);
-      paths.forEach(function (q) {
-        var k = ease((t - q.d) / 1.2), want = k * q.L, run = 0;
-        g.strokeStyle = "rgba(" + q.c + "," + a + ")"; g.lineWidth = 1.6; g.beginPath(); g.moveTo(q.p[0][0], q.p[0][1]);
-        var hx = q.p[0][0], hy = q.p[0][1];
-        for (var s = 1; s < q.p.length; s++) {
-          var A = q.p[s - 1], B = q.p[s], seg = Math.abs(B[0] - A[0]) + Math.abs(B[1] - A[1]);
-          if (run + seg >= want) { var f = seg ? (want - run) / seg : 0; hx = A[0] + (B[0] - A[0]) * f; hy = A[1] + (B[1] - A[1]) * f; g.lineTo(hx, hy); break; }
-          g.lineTo(B[0], B[1]); hx = B[0]; hy = B[1]; run += seg;
-        }
-        g.stroke(); g.lineWidth = 1;
-        g.fillStyle = "rgba(255,255,255," + a + ")"; g.fillRect(hx - 2, hy - 2, 4, 4);
-      });
-      /* the die */
-      var lit = ease((t - 1.3) / 0.5), s = 128;
-      g.strokeStyle = "rgba(196,214,245," + a + ")"; g.lineWidth = 1.5;
-      g.strokeRect(W / 2 - s / 2, H / 2 - 40 - s / 2, s, s); g.lineWidth = 1;
-      if (lit > 0) {
-        g.save(); g.beginPath(); g.rect(W / 2 - s / 2, H / 2 - 40 - s / 2, s, s); g.clip();
-        g.fillStyle = "rgba(229,180,43," + (0.85 * lit * a) + ")";
-        g.beginPath(); g.moveTo(W / 2 - s / 2, H / 2 - 40 - s / 2); g.lineTo(W / 2 + s / 2, H / 2 - 40 - s / 2); g.lineTo(W / 2 - s / 2, H / 2 - 40 + s / 2); g.fill();
-        g.fillStyle = "rgba(139,103,224," + (0.85 * lit * a) + ")";
-        g.beginPath(); g.moveTo(W / 2 + s / 2, H / 2 - 40 - s / 2); g.lineTo(W / 2 + s / 2, H / 2 - 40 + s / 2); g.lineTo(W / 2 - s / 2, H / 2 - 40 + s / 2); g.fill();
-        g.restore();
-        g.shadowColor = "rgba(229,180,43,0.8)"; g.shadowBlur = 40 * lit;
-        g.strokeStyle = "rgba(255,255,255," + (lit * a) + ")"; g.strokeRect(W / 2 - s / 2, H / 2 - 40 - s / 2, s, s); g.shadowBlur = 0;
+    if (calm) return;
+    canvas();
+    var S = Math.round(Math.min(150, Math.min(W, H) * 0.22));   /* die size */
+    var cx = W / 2, cy = H / 2 - S * 0.35, L = cx - S / 2, T = cy - S / 2;
+    var N = 5, paths = [];
+    /* Non-crossing fan-in: entries are spread down the screen edge, pins evenly down the die edge,
+       and the outer traces bend closer to the die than the inner ones, so no line crosses another. */
+    for (var side = -1; side <= 1; side += 2) {
+      for (var i = 0; i < N; i++) {
+        var ey = H * 0.16 + (H * 0.68) * (i / (N - 1));
+        var py = T + S * (0.18 + 0.64 * (i / (N - 1)));
+        var bend = Math.abs(i - (N - 1) / 2);
+        var edgeX = side < 0 ? L : L + S;
+        var bx = edgeX + side * (34 + ((N - 1) / 2 - bend) * 26);
+        var x0 = side < 0 ? 0 : W;
+        var pts = [[x0, ey], [bx, ey], [bx, py], [edgeX, py]];
+        var len = 0;
+        for (var k = 1; k < pts.length; k++) len += Math.abs(pts[k][0] - pts[k - 1][0]) + Math.abs(pts[k][1] - pts[k - 1][1]);
+        paths.push({ p: pts, len: len, c: side < 0 ? "229,180,43" : "160,128,240", d: bend * 0.12 });
       }
-      var ta = env(t, 1.6, dur, 0.4, 0.7);
-      g.textAlign = "center"; g.textBaseline = "middle";
-      g.font = "600 " + Math.min(38, W * 0.07) + "px " + (getComputedStyle(document.body).fontFamily);
-      g.fillStyle = "rgba(255,255,255," + ta + ")"; g.fillText("Every block lit.", W / 2, H / 2 + 70);
-      g.font = "12px " + MONO; g.fillStyle = "rgba(196,214,245," + (0.8 * ta) + ")";
-      g.fillText(secretFound ? "You've seen the whole site, secret included." : "You've seen the whole site. One secret left.", W / 2, H / 2 + 104);
+    }
+    function head(q, want) {
+      var run = 0, A, B, seg, f;
+      g.beginPath(); g.moveTo(q.p[0][0], q.p[0][1]);
+      for (var s = 1; s < q.p.length; s++) {
+        A = q.p[s - 1]; B = q.p[s]; seg = Math.abs(B[0] - A[0]) + Math.abs(B[1] - A[1]);
+        if (run + seg >= want) { f = seg ? (want - run) / seg : 0; var hx = A[0] + (B[0] - A[0]) * f, hy = A[1] + (B[1] - A[1]) * f; g.lineTo(hx, hy); return [hx, hy]; }
+        g.lineTo(B[0], B[1]); run += seg;
+      }
+      return q.p[q.p.length - 1];
+    }
+    cv.classList.add("soft");
+    var landed = false;
+    play(4.6, function (t, dur) {
+      var a = io(Math.min(t / 0.45, (dur - t) / 0.6));
+      g.fillStyle = "rgba(3,4,8," + (0.82 * a) + ")"; g.fillRect(0, 0, W, H);
+      if (dur - t < 0.65) cv.classList.remove("soft");
+      /* traces */
+      paths.forEach(function (q) {
+        var k = io((t - 0.2 - q.d) / 1.15), hp;
+        if (k <= 0) return;
+        g.lineCap = "round"; g.lineJoin = "round";
+        g.strokeStyle = "rgba(" + q.c + "," + (0.18 * a) + ")"; g.lineWidth = 5; hp = head(q, k * q.len); g.stroke();
+        g.strokeStyle = "rgba(" + q.c + "," + (0.95 * a) + ")"; g.lineWidth = 1.5; head(q, k * q.len); g.stroke();
+        if (k < 1) {
+          var gl = g.createRadialGradient(hp[0], hp[1], 0, hp[0], hp[1], 10);
+          gl.addColorStop(0, "rgba(255,255,255," + a + ")"); gl.addColorStop(1, "rgba(" + q.c + ",0)");
+          g.fillStyle = gl; g.fillRect(hp[0] - 10, hp[1] - 10, 20, 20);
+        }
+      });
+      g.lineWidth = 1;
+      /* die: outline draws in, then a diagonal wipe fills it, then one pulse */
+      var o = io((t - 0.35) / 0.6);
+      g.strokeStyle = "rgba(196,214,245," + (0.9 * a * o) + ")"; g.lineWidth = 1.5;
+      g.beginPath(); g.roundRect ? g.roundRect(L, T, S, S, 6) : g.rect(L, T, S, S); g.stroke(); g.lineWidth = 1;
+      var fill = io((t - 1.25) / 0.55);
+      if (fill > 0) {
+        if (!landed) { landed = true; if (window.AP1Cursor) window.AP1Cursor.burst(cx, cy); }
+        g.save(); g.beginPath(); g.roundRect ? g.roundRect(L, T, S, S, 6) : g.rect(L, T, S, S); g.clip();
+        var reach = fill * 2 * S;
+        g.beginPath(); g.moveTo(L, T); g.lineTo(L + Math.min(reach, S), T); g.lineTo(L, T + Math.min(reach, S)); g.closePath();
+        g.fillStyle = "rgba(229,180,43," + (0.9 * a) + ")"; g.fill();
+        g.beginPath(); g.moveTo(L + S, T + S); g.lineTo(L + S - Math.min(reach, S), T + S); g.lineTo(L + S, T + S - Math.min(reach, S)); g.closePath();
+        g.fillStyle = "rgba(139,103,224," + (0.9 * a) + ")"; g.fill();
+        g.fillStyle = "rgba(255,255,255," + (0.9 * a * fill) + ")"; g.font = "600 " + Math.round(S * 0.16) + "px " + MONO;
+        g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("AP1", cx, cy);
+        g.restore();
+        var pulse = Math.max(0, 1 - Math.abs(t - 1.85) / 0.45);
+        if (pulse > 0) {
+          g.strokeStyle = "rgba(255,255,255," + (0.5 * pulse * a) + ")";
+          var grow = (1 - pulse) * 26;
+          g.beginPath(); g.roundRect ? g.roundRect(L - grow, T - grow, S + grow * 2, S + grow * 2, 6 + grow) : g.rect(L - grow, T - grow, S + grow * 2, S + grow * 2); g.stroke();
+        }
+      }
+      /* text rises in under the die */
+      var ta = io((t - 1.75) / 0.5) * a, rise = (1 - io((t - 1.75) / 0.5)) * 14;
+      if (ta > 0) {
+        g.textAlign = "center"; g.textBaseline = "middle";
+        g.font = "700 " + Math.round(Math.min(40, W * 0.075)) + "px " + getComputedStyle(document.body).fontFamily;
+        g.fillStyle = "rgba(255,255,255," + ta + ")"; g.fillText("Every block lit.", cx, T + S + 56 + rise);
+        g.font = "13px " + MONO; g.fillStyle = "rgba(196,214,245," + (0.8 * ta) + ")";
+        g.fillText(secretFound ? "You've seen the whole site, secret included." : "You've seen the whole site. One secret left.", cx, T + S + 90 + rise);
+      }
     });
   }
 

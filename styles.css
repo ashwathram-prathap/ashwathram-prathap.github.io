@@ -658,6 +658,8 @@ kbd { font-family: var(--mono); font-size: 0.68rem; padding: 0.05rem 0.35rem; bo
 /* The secret: a brief overclock flash */
 .fx-cv { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 150; pointer-events: none; display: none; }
 .fx-cv.on { display: block; }
+.fx-cv { transition: backdrop-filter 0.5s ease, -webkit-backdrop-filter 0.5s ease; }
+.fx-cv.soft { -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 .oc .sheet, .oc .reveal-pin { animation: ocShake 0.5s 0.2s steps(6) 2; }
 @keyframes ocShake { 0%, 100% { transform: none; } 20% { transform: translate(1px, -1px); } 40% { transform: translate(-2px, 1px); } 60% { transform: translate(2px, 0); } 80% { transform: translate(-1px, 1px); } }
 @media (prefers-reduced-motion: reduce) { .oc .sheet, .oc .reveal-pin { animation: none; } }
