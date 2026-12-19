@@ -95,7 +95,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Tinos:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261219c">
+  <link rel="stylesheet" href="styles.css?v=20261219d">
   <link rel="modulepreload" href="vendor/three.module.min.js">
 </head>
 <body>
@@ -212,12 +212,14 @@
 
       <header class="frame ds-head" aria-labelledby="ds-title">
         <div class="ds-part">
-          <p class="mono ds-kicker">Datasheet · Rev 2026.12</p>
+          <p class="mono ds-kicker">Blueprint · Sheet 1 of 9 · Rev 2026.12</p>
           <h2 id="ds-title" class="ds-title">AP1</h2>
           <p class="ds-name">Ashwathram Prathap</p>
           <p class="ds-desc">Waterloo Computer Science <span class="x">×</span> <em>Laurier Business Administration</em></p>
         </div>
-        <dl class="ds-meta mono">
+        <dl class="ds-meta mono titleblock">
+          <div><dt>Part</dt><dd>AP1 · CS × BBA</dd></div>
+          <div><dt>Drawn by</dt><dd>A. Prathap</dd></div>
           <div><dt>Status</dt><dd><i class="sb-dot"></i>Open to a Summer 2027 co-op</dd></div>
           <div><dt>Roles</dt><dd>Software, AI, product, finance</dd></div>
           <div><dt>Location</dt><dd>Waterloo, Ontario</dd></div>
@@ -271,7 +273,7 @@
         <div class="block-body">
 
           <article class="fb project" data-side="cs" data-show="all tech" id="engine">
-            <figure class="fig"><canvas class="ascii" data-shape="chip" data-glyphs="22.3 82 3.1 4.09" aria-hidden="true"></canvas><figcaption class="mono">Figure 3.1 · ENGINE.GPU</figcaption></figure>
+            <figure class="fig"><canvas class="bp" data-fig="engine" role="img" aria-label="Diagram of the inference path as a stack: BPE tokenizer, grouped-query attention, KV cache and 4-bit Apple Metal kernels, with tokens rising through it"></canvas><figcaption class="mono">Fig. 3.1 · ENGINE.GPU · inference path</figcaption></figure>
             <div class="fb-body">
               <header class="project-head">
                 <p class="mono fb-id"><span class="side-tag">CS</span> 3.1 · ~/llm-engine · Built with Codex · 2026</p>
@@ -295,7 +297,7 @@
           </article>
 
           <article class="fb project project-bridge" data-side="both" data-show="all tech biz" id="tracker">
-            <figure class="fig"><canvas class="ascii" data-shape="globe" data-glyphs="40 17 567 53 125" aria-hidden="true"></canvas><figcaption class="mono">Figure 3.2 · DC.TRACKER</figcaption></figure>
+            <figure class="fig"><canvas class="bp" data-fig="pipeline" role="img" aria-label="Diagram: 53 source pages become 567 evidence rows, pass a schema validator and 125 tests, and build an offline map site, an Excel workbook and a brief"></canvas><figcaption class="mono">Fig. 3.2 · DC.TRACKER · evidence pipeline</figcaption></figure>
             <div class="fb-body">
               <header class="project-head">
                 <p class="mono fb-id"><span class="side-tag">CS × BBA</span> 3.2 · Built with Codex · 2026</p>
@@ -320,7 +322,7 @@
           </article>
 
           <article class="fb project" data-side="cs" data-show="all tech" id="unimate">
-            <figure class="fig"><canvas class="ascii" data-shape="wave" data-glyphs="28 4 6" aria-hidden="true"></canvas><figcaption class="mono">Figure 3.3 · UNIMATE.NPU</figcaption></figure>
+            <figure class="fig"><canvas class="bp" data-fig="voice" role="img" aria-label="Diagram: a voice waveform becomes a list of tasks and constraints, ranked into Now, Next and Can wait"></canvas><figcaption class="mono">Fig. 3.3 · UNIMATE.NPU · voice to plan</figcaption></figure>
             <div class="fb-body">
               <header class="project-head">
                 <p class="mono fb-id"><span class="side-tag">CS</span> 3.3 · ~/unimate · Pivot Hacks 2026 · Team of 4 · 12 hours</p>
@@ -345,7 +347,7 @@
           </article>
 
           <article class="fb project" data-side="both" data-show="all tech biz" id="sidecall">
-            <figure class="fig"><canvas class="ascii" data-shape="ring" data-glyphs="304 303 18 0" aria-hidden="true"></canvas><figcaption class="mono">Figure 3.4 · SIDECALL.SEC</figcaption></figure>
+            <figure class="fig"><canvas class="bp" data-fig="graph" role="img" aria-label="Diagram: a breached vendor login linked to portfolio companies; the sister companies that share it are flagged and their payments held until a controller verifies"></canvas><figcaption class="mono">Fig. 3.4 · SIDECALL.SEC · breach graph</figcaption></figure>
             <div class="fb-body">
               <header class="project-head">
                 <p class="mono fb-id"><span class="side-tag">CS × BBA</span> 3.4 · Cal Hacks 13.0 · UC Berkeley · Team of 4 · 2026</p>
@@ -367,7 +369,7 @@
           </article>
 
           <article class="fb project fb-plain" data-side="cs" data-show="all tech" id="cube">
-            <figure class="fig"><canvas class="ascii" data-shape="gyro" data-glyphs="500 200 3" aria-hidden="true"></canvas><figcaption class="mono">Figure 3.5 · CUBE.IMU</figcaption></figure>
+            <figure class="fig"><canvas class="bp" data-fig="cube" role="img" aria-label="Wireframe of a cube balancing on one corner with three reaction wheels, an IMU and an STM32F411"></canvas><figcaption class="mono">Fig. 3.5 · CUBE.IMU · balancing on a corner</figcaption></figure>
             <div class="fb-body">
               <header class="project-head">
                 <p class="mono fb-id"><span class="side-tag">CS</span> 3.5 · ~/balancing-cube · With a partner · <span class="wip">In progress</span></p>
@@ -543,7 +545,7 @@
   </footer>
 
   <script src="die.js?v=20261219b"></script>
-  <script src="ascii.js?v=20261219c" defer></script>
+  <script src="figures.js?v=20261219d" defer></script>
   <script>
     /* The still die: shown when motion is reduced or 3D can't run */
     (function () {
@@ -594,6 +596,7 @@
         if (window.AP1Scene) window.AP1Scene.setView(lens);
         if (window.drawMeter) window.drawMeter();
         window.dispatchEvent(new Event("resize"));
+        window.dispatchEvent(new Event("ap1:view"));
         if (push) {
           var url = new URL(location.href);
           if (lens === "all") url.searchParams.delete("view");

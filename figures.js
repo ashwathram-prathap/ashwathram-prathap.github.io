@@ -1,0 +1,309 @@
+/* Blueprint figures: one technical drawing per project, showing how it works.
+   Plain Canvas 2D line work; animates only while on screen, and holds still for reduced motion. */
+(function () {
+  "use strict";
+  var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var INK = "rgba(196,214,245,", GOLD = "rgba(229,180,43,", PURP = "rgba(160,128,240,";
+
+  function setup(c) {
+    var w = c.clientWidth || 400, h = c.clientHeight || 320, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    if (c.width !== Math.round(w * dpr)) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); }
+    var g = c.getContext("2d");
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.clearRect(0, 0, w, h);
+    g.lineJoin = "round"; g.lineCap = "round";
+    return { g: g, w: w, h: h, s: Math.min(w / 480, h / 384) };
+  }
+  function ink(g, a, wd) { g.strokeStyle = INK + a + ")"; g.lineWidth = wd || 1; }
+  function text(g, s, x, y, o) {
+    o = o || {};
+    g.font = (o.weight || 500) + " " + (o.size || 11) + "px 'Geist Mono', ui-monospace, Menlo, monospace";
+    g.fillStyle = o.color || INK + (o.a || 0.9) + ")";
+    g.textAlign = o.align || "left"; g.textBaseline = o.base || "middle";
+    g.fillText(s, x, y);
+  }
+  function line(g, x1, y1, x2, y2) { g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); }
+  function arrow(g, x1, y1, x2, y2, col) {
+    g.strokeStyle = col; line(g, x1, y1, x2, y2);
+    var a = Math.atan2(y2 - y1, x2 - x1), k = 6;
+    g.beginPath(); g.moveTo(x2, y2); g.lineTo(x2 - k * Math.cos(a - 0.45), y2 - k * Math.sin(a - 0.45));
+    g.moveTo(x2, y2); g.lineTo(x2 - k * Math.cos(a + 0.45), y2 - k * Math.sin(a + 0.45)); g.stroke();
+  }
+  function box(g, x, y, w, h, label, o) {
+    o = o || {};
+    if (label) {
+      g.font = "500 " + (o.size || 10.5) + "px 'Geist Mono', ui-monospace, Menlo, monospace";
+      var need = Math.max.apply(null, label.split("\n").map(function (l) { return g.measureText(l).width; })) + 14;
+      if (need > w && o.grow !== false) { x -= o.anchor === "right" ? need - w : 0; w = need; }
+    }
+    g.strokeStyle = o.stroke || INK + "0.8)"; g.lineWidth = o.lw || 1; g.strokeRect(x, y, w, h);
+    if (o.fill) { g.fillStyle = o.fill; g.fillRect(x, y, w, h); }
+    if (label) {
+      var lines = label.split("\n");
+      lines.forEach(function (l, i) { text(g, l, x + w / 2, y + h / 2 + (i - (lines.length - 1) / 2) * 13, { align: "center", size: o.size || 10.5, color: o.color }); });
+    }
+  }
+  function leader(g, x1, y1, x2, y2, label, side, col) {
+    g.font = "500 10.5px 'Geist Mono', ui-monospace, Menlo, monospace";
+    var tw = g.measureText(label).width, W = g.canvas.width / (g.getTransform ? g.getTransform().a : 1);
+    if (side !== "left" && x2 + 19 + tw > W - 8) x2 = W - 8 - 19 - tw;
+    g.strokeStyle = col || INK + "0.55)"; g.lineWidth = 1;
+    g.beginPath(); g.arc(x1, y1, 2, 0, Math.PI * 2); g.fillStyle = col || INK + "0.9)"; g.fill();
+    line(g, x1, y1, x2, y2);
+    var x3 = x2 + (side === "left" ? -14 : 14); line(g, x2, y2, x3, y2);
+    text(g, label, x3 + (side === "left" ? -5 : 5), y2, { align: side === "left" ? "right" : "left", size: 10.5, color: col });
+  }
+  /* a dot travelling along a polyline, t in 0..1 */
+  function travel(pts, t) {
+    var L = 0, seg = [];
+    for (var i = 1; i < pts.length; i++) { var d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); seg.push(d); L += d; }
+    var r = t * L;
+    for (i = 0; i < seg.length; i++) {
+      if (r <= seg[i]) { var k = r / seg[i]; return [pts[i][0] + (pts[i + 1][0] - pts[i][0]) * k, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * k]; }
+      r -= seg[i];
+    }
+    return pts[pts.length - 1];
+  }
+  function packet(g, p, col) { g.fillStyle = col; g.fillRect(p[0] - 2.5, p[1] - 2.5, 5, 5); }
+
+  /* 3D helpers */
+  function rot(p, ax, ay, az) {
+    var x = p[0], y = p[1], z = p[2], c, s, t;
+    c = Math.cos(az); s = Math.sin(az); t = x * c - y * s; y = x * s + y * c; x = t;
+    c = Math.cos(ay); s = Math.sin(ay); t = x * c + z * s; z = -x * s + z * c; x = t;
+    c = Math.cos(ax); s = Math.sin(ax); t = y * c - z * s; z = y * s + z * c; y = t;
+    return [x, y, z];
+  }
+  function proj(p, cx, cy, sc) { var k = 5 / (5 - p[2]); return [cx + p[0] * sc * k, cy - p[1] * sc * k, p[2]]; }
+
+  var DRAW = {
+    /* LLM engine: the inference path as an exploded stack, tokens rising through it */
+    engine: function (c, t) {
+      var o = setup(c), g = o.g, w = o.w, h = o.h, sc = Math.min(w * 0.62, h) * 0.3;
+      var cx = w * 0.3, cy = h * 0.53, ay = -0.55 + Math.sin(t * 0.25) * 0.18, ax = 0.52;
+      var layers = [
+        { y: -1.05, label: "BPE tokenizer", col: INK },
+        { y: -0.35, label: "Grouped-query attention", col: INK },
+        { y: 0.35, label: "KV cache", col: INK },
+        { y: 1.05, label: "4-bit kernels · Apple Metal", col: GOLD }
+      ];
+      var anchors = [];
+      layers.forEach(function (L, li) {
+        var s = 0.78, corners = [[-s, L.y, -s], [s, L.y, -s], [s, L.y, s], [-s, L.y, s]].map(function (p) { return proj(rot(p, ax, ay, 0), cx, cy, sc); });
+        g.beginPath(); corners.forEach(function (p, i) { if (i) g.lineTo(p[0], p[1]); else g.moveTo(p[0], p[1]); }); g.closePath();
+        g.fillStyle = li === 3 ? "rgba(229,180,43,0.06)" : "rgba(196,214,245,0.035)"; g.fill();
+        g.strokeStyle = L.col + (li === 3 ? "0.95)" : "0.8)"); g.lineWidth = 1.2; g.stroke();
+        ink(g, 0.16);
+        for (var k = 1; k < 6; k++) {
+          var f = -s + k * (2 * s / 6);
+          var a = proj(rot([f, L.y, -s], ax, ay, 0), cx, cy, sc), b = proj(rot([f, L.y, s], ax, ay, 0), cx, cy, sc); line(g, a[0], a[1], b[0], b[1]);
+          a = proj(rot([-s, L.y, f], ax, ay, 0), cx, cy, sc); b = proj(rot([s, L.y, f], ax, ay, 0), cx, cy, sc); line(g, a[0], a[1], b[0], b[1]);
+        }
+        var right = corners.reduce(function (m, p) { return p[0] > m[0] ? p : m; }, corners[0]);
+        anchors.push([right[0], right[1], L.label, L.col]);
+      });
+      /* vertical guide and rising tokens */
+      g.setLineDash([3, 4]); ink(g, 0.35);
+      var bot = proj(rot([0, -1.4, 0], ax, ay, 0), cx, cy, sc), top = proj(rot([0, 1.5, 0], ax, ay, 0), cx, cy, sc);
+      line(g, bot[0], bot[1], top[0], top[1]); g.setLineDash([]);
+      for (var i = 0; i < 5; i++) {
+        var f = ((t * 0.22 + i / 5) % 1), p = proj(rot([0, -1.5 + f * 3.05, 0], ax, ay, 0), cx, cy, sc);
+        packet(g, p, f > 0.82 ? GOLD + "1)" : INK + "0.95)");
+      }
+      text(g, "tokens in", bot[0] + 8, bot[1] + 4, { size: 10, a: 0.6 });
+      text(g, "logits out · match Hugging Face", Math.max(14, top[0] - 40), Math.max(16, top[1] - 12), { size: 10, color: GOLD + "1)" });
+      var lx = w - 18;
+      anchors.forEach(function (A, k) {
+        var ty = h * 0.72 - k * (h * 0.15);
+        leader(g, A[0], A[1], Math.max(A[0] + 20, w * 0.58), ty, A[2], "right", A[3] + "0.9)");
+      });
+      text(g, "Qwen2.5-7B · 4-bit · 22.3 tok/s · 4.09 GiB", 14, h - 16, { size: 10, a: 0.55 });
+    },
+
+    /* Data centre tracker: sources become evidence, pass the gate, ship three outputs */
+    pipeline: function (c, t) {
+      var o = setup(c), g = o.g, w = o.w, h = o.h;
+      if (w < 460) return pipelineTall(g, w, h, t);
+      var y = h * 0.5, bw = w * 0.17, bh = h * 0.3;
+      var x1 = w * 0.04, x2 = w * 0.27, x3 = w * 0.5, x4 = w * 0.74;
+      /* source pages */
+      for (var i = 4; i >= 0; i--) box(g, x1 + i * 4, y - bh / 2 - i * 4, bw * 0.8, bh, i === 0 ? "53\nsource pages" : "", { fill: "rgba(6,9,16,1)", stroke: INK + (0.35 + (4 - i) * 0.12) + ")" });
+      /* evidence rows */
+      box(g, x2, y - bh / 2, bw, bh, "", {});
+      var rows = 9, filled = Math.floor(((t * 0.35) % 1) * (rows + 3));
+      for (i = 0; i < rows; i++) {
+        g.fillStyle = i < filled ? INK + "0.55)" : INK + "0.12)";
+        g.fillRect(x2 + 8, y - bh / 2 + 10 + i * (bh - 24) / rows, bw - 16, Math.max(2, (bh - 24) / rows - 4));
+      }
+      text(g, "567 evidence rows", x2 + bw / 2, y + bh / 2 + 14, { align: "center", size: 10.5 });
+      /* the gate */
+      box(g, x3, y - bh / 2, bw, bh, "schema\nvalidator\n+ 125 tests", { stroke: GOLD + "0.95)", color: GOLD + "1)", grow: false, size: 10 });
+      /* outputs */
+      var outs = ["offline map site", "Excel workbook", "brief"], oy = [y - bh * 0.85, y, y + bh * 0.85];
+      outs.forEach(function (s, k) { box(g, x4, oy[k] - 16, w * 0.15, 32, s, { size: 10 }); });
+      ink(g, 0.6);
+      arrow(g, x1 + bw * 0.8 + 18, y, x2 - 4, y, INK + "0.6)");
+      arrow(g, x2 + bw + 4, y, x3 - 4, y, INK + "0.6)");
+      var paths = [];
+      outs.forEach(function (s, k) {
+        var pts = [[x3 + bw + 4, y], [x3 + bw + 16, y], [x3 + bw + 16, oy[k]], [x4 - 4, oy[k]]];
+        g.strokeStyle = INK + "0.6)"; g.beginPath(); pts.forEach(function (p, j) { if (j) g.lineTo(p[0], p[1]); else g.moveTo(p[0], p[1]); }); g.stroke();
+        arrow(g, x4 - 14, oy[k], x4 - 4, oy[k], INK + "0.6)");
+        paths.push(pts);
+      });
+      var main = [[x1 + bw * 0.8 + 18, y], [x3 + bw + 16, y]];
+      for (i = 0; i < 3; i++) {
+        var f = (t * 0.3 + i / 3) % 1;
+        if (f < 0.6) packet(g, travel(main, f / 0.6), INK + "0.95)");
+        else packet(g, travel(paths[i], (f - 0.6) / 0.4), GOLD + "1)");
+      }
+      text(g, "40 projects · 17 deals · 5 provinces", 14, 18, { size: 10, a: 0.55 });
+      text(g, "every fact tied to a verbatim source quote", 14, h - 16, { size: 10, a: 0.55 });
+    },
+
+    /* (pipelineTall is defined below, for narrow screens) */
+
+    /* UniMate: talk through your day, get one thing to do now */
+    voice: function (c, t) {
+      var o = setup(c), g = o.g, w = o.w, h = o.h;
+      var x0 = w * 0.05, wy = h * 0.3, ww = w * 0.38;
+      ink(g, 0.9, 1.3); g.beginPath();
+      for (var x = 0; x <= ww; x += 2) {
+        var u = x / ww, env = Math.sin(u * Math.PI) * (0.55 + 0.45 * Math.sin(t * 1.7 + u * 5));
+        var yy = wy + Math.sin(u * 46 + t * 6) * env * h * 0.11;
+        if (x) g.lineTo(x0 + x, yy); else g.moveTo(x0 + x, yy);
+      }
+      g.stroke();
+      text(g, "voice: talk through your day", x0, 16, { size: w < 460 ? 9.5 : 10.5, a: 0.7 });
+      /* extracted tasks */
+      var tx = w * 0.08, ty = h * 0.52, tw = w * 0.3;
+      text(g, "tasks + constraints", tx, ty - 14, { size: 10.5, a: 0.7 });
+      var widths = [0.9, 0.62, 0.78, 0.5, 0.7];
+      widths.forEach(function (k, i) { g.fillStyle = INK + (0.18 + 0.1 * ((Math.sin(t * 2 + i) + 1) / 2)) + ")"; g.fillRect(tx, ty + i * 16, tw * k, 8); });
+      arrow(g, x0 + ww / 2, wy + h * 0.13, x0 + ww / 2, ty - 26, INK + "0.6)");
+      /* ranked lanes */
+      var lx = w * 0.56, lw = w * 0.38, lanes = [["Now", GOLD], ["Next", INK], ["Can wait", INK]];
+      arrow(g, tx + tw + 12, ty + 30, lx - 8, h * 0.3, INK + "0.6)");
+      text(g, w < 460 ? "ranked · 6+ constraints" : "ranked across 6+ constraints", lx + lw, h * 0.2 - 12, { size: w < 460 ? 9.5 : 10.5, a: 0.7, align: "right" });
+      lanes.forEach(function (L, i) {
+        var ly = h * 0.2 + i * h * 0.22, hot = i === 0;
+        box(g, lx, ly, lw, h * 0.17, "", { stroke: L[1] + (hot ? "0.95)" : "0.5)"), lw: hot ? 1.4 : 1 });
+        text(g, L[0], lx + 10, ly + 14, { size: 11, weight: 600, color: L[1] + (hot ? "1)" : "0.85)") });
+        g.fillStyle = L[1] + (hot ? "0.5)" : "0.22)");
+        g.fillRect(lx + 10, ly + h * 0.17 - 16, lw * (hot ? 0.6 : 0.45 - i * 0.08), 6);
+      });
+      text(g, "plan time 28 s → 4 s (team)", 14, h - 16, { size: 10, a: 0.55 });
+    },
+
+    /* Sidecall: one breached vendor login, the sister companies it touches, payments held */
+    graph: function (c, t) {
+      var o = setup(c), g = o.g, w = o.w, h = o.h, cx = w * 0.42, cy = h * 0.52, R = Math.min(w, h) * 0.34;
+      var N = 10, flagged = [0, 3, 7];
+      var nodes = [];
+      for (var i = 0; i < N; i++) { var a = -Math.PI / 2 + i / N * Math.PI * 2; nodes.push([cx + Math.cos(a) * R, cy + Math.sin(a) * R]); }
+      nodes.forEach(function (p, i) {
+        var f = flagged.indexOf(i) > -1;
+        g.strokeStyle = f ? PURP + "0.85)" : INK + "0.16)"; g.lineWidth = f ? 1.3 : 1;
+        g.setLineDash(f ? [] : [2, 4]); line(g, cx, cy, p[0], p[1]); g.setLineDash([]);
+        if (f) { var q = (t * 0.45 + i * 0.13) % 1; packet(g, [cx + (p[0] - cx) * q, cy + (p[1] - cy) * q], PURP + "1)"); }
+        g.beginPath(); g.arc(p[0], p[1], 7, 0, Math.PI * 2); g.fillStyle = "rgba(6,9,16,1)"; g.fill();
+        g.strokeStyle = f ? GOLD + "1)" : INK + "0.6)"; g.lineWidth = f ? 1.5 : 1; g.stroke();
+        if (f) text(g, "HOLD", p[0] + (p[0] > cx ? 12 : -12), p[1] - 10, { size: 9, weight: 600, align: p[0] > cx ? "left" : "right", color: GOLD + "1)" });
+      });
+      var pulse = (Math.sin(t * 3) + 1) / 2;
+      g.beginPath(); g.arc(cx, cy, 16 + pulse * 6, 0, Math.PI * 2); g.strokeStyle = PURP + (0.25 + 0.3 * (1 - pulse)) + ")"; g.stroke();
+      g.beginPath(); g.arc(cx, cy, 11, 0, Math.PI * 2); g.fillStyle = "rgba(160,128,240,0.25)"; g.fill(); g.strokeStyle = PURP + "1)"; g.lineWidth = 1.5; g.stroke();
+      leader(g, cx + 8, cy + 8, cx + R * 0.55, cy + R * 0.95 + 8, "breached vendor login", "right", PURP + "1)");
+      var bx = w * 0.8, by = h * 0.2;
+      box(g, bx - w * 0.09, by, w * 0.18, 44, "controller\nverifies", { stroke: GOLD + "0.95)", color: GOLD + "1)" });
+      g.setLineDash([3, 4]); arrow(g, nodes[3][0] + 10, nodes[3][1], bx - w * 0.09 - 4, by + 30, GOLD + "0.6)"); g.setLineDash([]);
+      text(g, "portfolio companies · sister cos. flagged", 14, 18, { size: 10, a: 0.55 });
+      text(g, "18 scenarios · 0 misses · 0 false holds", 14, h - 16, { size: 10, a: 0.55 });
+    },
+
+    /* Balancing cube: on its corner, three reaction wheels */
+    cube: function (c, t) {
+      var o = setup(c), g = o.g, w = o.w, h = o.h, sc = Math.min(w, h) * 0.2, cx = w * 0.34, cy = h * 0.5;
+      /* stand the cube on a corner: tilt the (1,1,1) diagonal upright, then spin slowly and wobble */
+      var spin = t * 0.35, wob = Math.sin(t * 1.3) * 0.05;
+      function P(v) {
+        var p = rot(v, 0, Math.PI / 4, 0); p = rot(p, -Math.atan(1 / Math.SQRT2), 0, 0);
+        p = rot(p, 0.28 + wob, spin, wob * 0.6);
+        return proj(p, cx, cy, sc);
+      }
+      var V = [[-1, -1, -1], [1, -1, -1], [1, 1, -1], [-1, 1, -1], [-1, -1, 1], [1, -1, 1], [1, 1, 1], [-1, 1, 1]].map(P);
+      var E = [[0, 1], [1, 2], [2, 3], [3, 0], [4, 5], [5, 6], [6, 7], [7, 4], [0, 4], [1, 5], [2, 6], [3, 7]];
+      E.forEach(function (e) { var a = V[e[0]], b = V[e[1]], back = (a[2] + b[2]) / 2 < -0.4; ink(g, back ? 0.25 : 0.9, back ? 1 : 1.3); if (back) g.setLineDash([3, 4]); line(g, a[0], a[1], b[0], b[1]); g.setLineDash([]); });
+      /* wheels on the three faces that meet at the top corner (+x, +y, +z) */
+      var faces = [[0, [1, 0, 0]], [1, [0, 1, 0]], [2, [0, 0, 1]]];
+      var anchors = [];
+      faces.forEach(function (F, fi) {
+        var axis = F[1], pts = [];
+        for (var k = 0; k <= 48; k++) {
+          var a = k / 48 * Math.PI * 2, r = 0.62, u = Math.cos(a) * r, v = Math.sin(a) * r;
+          var p = axis[0] ? [1.001, u, v] : axis[1] ? [u, 1.001, v] : [u, v, 1.001];
+          pts.push(P(p));
+        }
+        g.strokeStyle = GOLD + "0.9)"; g.lineWidth = 1.3; g.beginPath(); pts.forEach(function (p, i) { if (i) g.lineTo(p[0], p[1]); else g.moveTo(p[0], p[1]); }); g.stroke();
+        for (var s = 0; s < 3; s++) {
+          var a2 = t * (3 + fi) + s * Math.PI * 2 / 3, u2 = Math.cos(a2) * 0.62, v2 = Math.sin(a2) * 0.62;
+          var q = axis[0] ? [1.001, u2, v2] : axis[1] ? [u2, 1.001, v2] : [u2, v2, 1.001];
+          var c0 = P(axis[0] ? [1.001, 0, 0] : axis[1] ? [0, 1.001, 0] : [0, 0, 1.001]), q1 = P(q);
+          g.strokeStyle = GOLD + "0.6)"; g.lineWidth = 1; line(g, c0[0], c0[1], q1[0], q1[1]);
+        }
+        anchors.push(pts[12]);
+      });
+      /* contact point and ground */
+      var bottom = V.reduce(function (m, p) { return p[1] > m[1] ? p : m; }, V[0]);
+      ink(g, 0.5); line(g, w * 0.08, bottom[1] + 1, w * 0.72, bottom[1] + 1);
+      for (var i = 0; i < 14; i++) line(g, w * 0.08 + i * (w * 0.64 / 14), bottom[1] + 1, w * 0.08 + i * (w * 0.64 / 14) - 6, bottom[1] + 8);
+      g.beginPath(); g.arc(bottom[0], bottom[1], 3, 0, Math.PI * 2); g.fillStyle = GOLD + "1)"; g.fill();
+      var center = P([0, 0, 0]);
+      var lx = w * 0.66;
+      leader(g, anchors[0][0], anchors[0][1], lx, h * 0.2, "reaction wheel ×3", "right", GOLD + "1)");
+      leader(g, center[0], center[1], lx, h * 0.38, "IMU · quaternion attitude", "right");
+      leader(g, center[0] + 6, center[1] + 14, lx, h * 0.56, "STM32F411", "right");
+      leader(g, bottom[0], bottom[1], lx, h * 0.74, "balances on one corner", "right");
+      text(g, "500 Hz attitude filter · 200 Hz state feedback", 14, 18, { size: 10, a: 0.55 });
+      text(g, "step toward a scratch-built UAV", 14, h - 16, { size: 10, a: 0.55 });
+    }
+  };
+
+  /* Narrow screens: the same evidence pipeline, top to bottom */
+  function pipelineTall(g, w, h, t) {
+    var cx = w / 2, bw = w * 0.5, bh = h * 0.13;
+    var ys = [h * 0.12, h * 0.34, h * 0.56];
+    box(g, cx - bw / 2, ys[0], bw, bh, "53 source pages", { size: 10 });
+    box(g, cx - bw / 2, ys[1], bw, bh, "567 evidence rows", { size: 10 });
+    box(g, cx - bw / 2, ys[2], bw, bh, "validator + 125 tests", { size: 10, stroke: GOLD + "0.95)", color: GOLD + "1)" });
+    arrow(g, cx, ys[0] + bh + 3, cx, ys[1] - 3, INK + "0.6)");
+    arrow(g, cx, ys[1] + bh + 3, cx, ys[2] - 3, INK + "0.6)");
+    var outs = ["map site", "Excel", "brief"], ow = (w - 40) / 3, oy = h * 0.8;
+    outs.forEach(function (s, k) {
+      var ox = 14 + k * (ow + 6);
+      box(g, ox, oy, ow, 30, s, { size: 10, grow: false });
+      g.strokeStyle = INK + "0.6)"; g.beginPath(); g.moveTo(cx, ys[2] + bh + 3); g.lineTo(cx, oy - 12); g.lineTo(ox + ow / 2, oy - 12); g.stroke();
+      arrow(g, ox + ow / 2, oy - 12, ox + ow / 2, oy - 3, INK + "0.6)");
+    });
+    var f = (t * 0.3) % 1;
+    packet(g, [cx, ys[0] + bh + (oy - ys[0] - bh) * f], f > 0.8 ? GOLD + "1)" : INK + "0.95)");
+    text(g, "40 projects · 17 deals", 14, 16, { size: 10, a: 0.55 });
+  }
+
+  var figs = [];
+  function boot() {
+    document.querySelectorAll("canvas.bp").forEach(function (c) { if (DRAW[c.dataset.fig]) figs.push({ c: c, fn: DRAW[c.dataset.fig], on: false }); });
+    if (!figs.length) return;
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (items) { items.forEach(function (it) { figs.forEach(function (f) { if (f.c === it.target) f.on = it.isIntersecting; }); }); }, { rootMargin: "80px" });
+      figs.forEach(function (f) { io.observe(f.c); });
+    } else figs.forEach(function (f) { f.on = true; });
+    function drawAll(now) { figs.forEach(function (f) { if ((f.on || calm) && f.c.offsetParent !== null) f.fn(f.c, calm ? 2 : now / 1000); }); }
+    window.addEventListener("resize", function () { drawAll(performance.now()); });
+    window.addEventListener("ap1:view", function () { setTimeout(function () { drawAll(performance.now()); }, 30); });
+    if (calm) { drawAll(0); return; }
+    var last = 0;
+    (function loop(now) { if (now - last > 33) { last = now; drawAll(now); } requestAnimationFrame(loop); })(0);
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(boot); else boot();
+})();
