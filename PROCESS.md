@@ -1,9 +1,9 @@
 # How this site got built
 
-Every iteration of the December 2026 redesign is kept as a git tag, so you can check out any version and see where it went next.
-Run `git checkout <tag>` and open `index.html`, or browse the tag on GitHub.
+Every iteration of the December 2026 redesign is kept as a branch named `process/<version>`, so you can open any version and see where it went next.
+On GitHub, switch to the branch; locally, run `git checkout process/<version>` and open `index.html`.
 
-| Tag | What it was | What changed next, and why |
+| Branch `process/...` | What it was | What changed next, and why |
 | --- | --- | --- |
 | `v0-two-worlds` | The previous site: Waterloo CS and Laurier BBA as two halves of one hero, with a view filter and a read meter | Wanted advanced graphics and something nobody else had |
 | `v1-xray-lens` | A WebGL contour map; the cursor is a lens showing the CS side under the business side | Too close to an existing site's cursor-reveal; scrapped |
