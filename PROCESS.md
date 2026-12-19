@@ -13,4 +13,5 @@ On GitHub, switch to the branch; locally, run `git checkout process/<version>` a
 | `v5-ap1-blueprint` | Dark engineering blueprint; each project gets an animated technical drawing of how it works; the chip ends as its own linework | Kept as the Engineer view |
 | `v6-bba-terminal` | Business view as a trading terminal | Hard on the eyes and still looked like the engineering side |
 | `v7-tear-sheet` | Business view as an evening tear sheet (navy, serif, tabular figures); new chip logo; plainer copy | Both view still leaned engineering |
-| `v8-mixed` | Both view mixes the two (shared projects carry both graphics), a view dock, Now building, all content moved to `content.js` | Current |
+| `v8-mixed` | Both view mixes the two (shared projects carry both graphics), a view dock, Now building, all content moved to `content.js` | Added a cursor per view |
+| `v9-cursors` | Engineer: CAD reticle with live coordinates and snapping brackets; Business: a trailing ring that labels links; Both: a split dot chased by both | Current |

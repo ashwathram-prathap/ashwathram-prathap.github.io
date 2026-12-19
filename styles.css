@@ -595,3 +595,49 @@ kbd { font-family: var(--mono); font-size: 0.68rem; padding: 0.05rem 0.35rem; bo
 @media (prefers-reduced-motion: reduce) {
   .reveal-aura, .scroll-cue span, .wip::before { animation: none; }
 }
+
+/* ---------- Cursors, one per view (mouse and trackpad only) ---------- */
+.cur-on, .cur-on * { cursor: none !important; }
+.cur-on input, .cur-on textarea { cursor: text !important; }
+.cur { position: fixed; inset: 0; z-index: 200; pointer-events: none; opacity: 0; transition: opacity 0.25s; }
+.cur.show { opacity: 1; }
+.cur > * { position: fixed; left: 0; top: 0; display: block; will-change: transform; }
+.cur-dot, .cur-cross, .cur-a, .cur-b, .cur-box, .cur-xy, .cur-label { opacity: 0; transition: opacity 0.25s, width 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), height 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), margin 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), background 0.3s, border-color 0.3s, border-radius 0.35s; }
+.cur-box b { position: absolute; width: 10px; height: 10px; border: 0 solid currentColor; }
+.cur-box b:nth-child(1) { left: 0; top: 0; border-width: 1.5px 0 0 1.5px; }
+.cur-box b:nth-child(2) { right: 0; top: 0; border-width: 1.5px 1.5px 0 0; }
+.cur-box b:nth-child(3) { left: 0; bottom: 0; border-width: 0 0 1.5px 1.5px; }
+.cur-box b:nth-child(4) { right: 0; bottom: 0; border-width: 0 1.5px 1.5px 0; }
+.cur-xy, .cur-label { font-family: var(--mono); font-size: 10px; white-space: nowrap; }
+
+/* Engineer: CAD reticle, live coordinates, selection brackets */
+.cur[data-mode="tech"] .cur-dot { opacity: 1; width: 4px; height: 4px; margin: -2px 0 0 -2px; background: #C4D6F5; }
+.cur[data-mode="tech"] .cur-cross { opacity: 1; }
+.cur[data-mode="tech"] .cur-h { width: 34px; height: 1px; margin: 0 0 0 -17px; background: linear-gradient(90deg, #C4D6F5 0 12px, transparent 12px 22px, #C4D6F5 22px); }
+.cur[data-mode="tech"] .cur-v { width: 1px; height: 34px; margin: -17px 0 0 0; background: linear-gradient(180deg, #C4D6F5 0 12px, transparent 12px 22px, #C4D6F5 22px); }
+.cur[data-mode="tech"] .cur-xy { opacity: 0.85; color: #8FA6CC; }
+.cur[data-mode="tech"] .cur-box { color: #E5B42B; }
+.cur[data-mode="tech"].hot .cur-box { opacity: 1; }
+.cur[data-mode="tech"].hot .cur-cross { opacity: 0.25; }
+.cur[data-mode="tech"].down .cur-dot { background: #E5B42B; }
+
+/* Business: trailing ring that grows and labels links */
+.cur[data-mode="biz"] .cur-dot { opacity: 1; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: #F1ECE2; }
+.cur[data-mode="biz"] .cur-b { opacity: 1; width: 38px; height: 38px; margin: -19px 0 0 -19px; border-radius: 50%; border: 1px solid rgba(185, 162, 238, 0.75); }
+.cur[data-mode="biz"].hot .cur-b { width: 76px; height: 76px; margin: -38px 0 0 -38px; background: rgba(241, 236, 226, 0.92); border-color: transparent; }
+.cur[data-mode="biz"].hot .cur-dot { opacity: 0; }
+.cur[data-mode="biz"] .cur-label { color: #0B1224; font-family: var(--sans); font-size: 11px; font-weight: 600; }
+.cur[data-mode="biz"].hot .cur-label { opacity: 1; }
+.cur[data-mode="biz"].down .cur-b { width: 28px; height: 28px; margin: -14px 0 0 -14px; }
+
+/* Both: split dot chased by a quick gold square and a slow purple ring */
+.cur[data-mode="all"] .cur-dot { opacity: 1; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 1px; background: linear-gradient(135deg, #E5B42B 50%, #8B67E0 50%); }
+.cur[data-mode="all"] .cur-a { opacity: 1; width: 22px; height: 22px; margin: -11px 0 0 -11px; border: 1px solid rgba(229, 180, 43, 0.85); border-radius: 3px; }
+.cur[data-mode="all"] .cur-b { opacity: 1; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; border: 1px solid rgba(139, 103, 224, 0.7); }
+.cur[data-mode="all"] .cur-box { color: #E5B42B; }
+.cur[data-mode="all"].hot .cur-box { opacity: 1; }
+.cur[data-mode="all"].hot .cur-a { opacity: 0; }
+.cur[data-mode="all"].hot .cur-b { width: 10px; height: 10px; margin: -5px 0 0 -5px; background: #8B67E0; border-color: #8B67E0; }
+.cur[data-mode="all"] .cur-label { margin: 12px 0 0 12px; padding: 3px 7px; border-radius: 4px; background: #8B67E0; color: #fff; font-family: var(--sans); font-size: 11px; font-weight: 600; }
+.cur[data-mode="all"].hot .cur-label { opacity: 1; }
+.cur[data-mode="all"].down .cur-a { width: 14px; height: 14px; margin: -7px 0 0 -7px; }
