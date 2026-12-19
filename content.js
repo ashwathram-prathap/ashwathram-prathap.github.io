@@ -43,8 +43,8 @@ window.SITE = {
       show: "all tech biz",
       status: "Posting from January 2027",
       what: "My build-in-public channel: hard tech, explained quickly, plus conversations with people building things.",
-      mine: "Experimenting with running it from one large Claude project that scripts, edits and posts, with Claude connected directly to DaVinci Resolve and the other apps I use.",
-      tags: ["Content", "Claude", "DaVinci Resolve"],
+      mine: "Testing an AI edit pipeline: Whisper and FFmpeg prep the footage, Claude cuts, grades and captions on the DaVinci Resolve timeline through a Lua bridge I set up, and I review every edit. A research loop turns reference reels into my next script and shot list.",
+      tags: ["Claude", "DaVinci Resolve", "Lua", "Whisper", "FFmpeg"],
       links: [["TikTok", "https://www.tiktok.com/@ashwa.builds"], ["X", "https://x.com/ashwabuilds"], ["Instagram", "https://www.instagram.com/ashwa.builds/"], ["Email", "mailto:ashwa.builds@gmail.com"]]
     }
   ],

@@ -390,30 +390,38 @@
     text(g, "each answer: one owner, first come first served", 12, h - 10, { size: 9, a: 0.5 });
   };
 
-  /* ashwa.builds: record, cut, post */
+  /* ashwa.builds: capture, prep, edit (Claude <-> Resolve over a Lua bridge), review, post; plus the research loop */
   DRAW.channel = function (c, t) {
-    var o = setup(c), g = o.g, w = o.w, h = o.h, y = h * 0.42;
-    var steps = [["record", 0.14], ["cut", 0.42], ["post", 0.7]];
-    steps.forEach(function (s, i) {
-      var x = w * s[1];
-      g.beginPath(); g.arc(x, y, 16, 0, Math.PI * 2); g.strokeStyle = i === 0 ? GOLD + "0.95)" : INK + "0.7)"; g.lineWidth = 1.2; g.stroke();
-      text(g, s[0], x, y + 28, { align: "center", size: 9.5, a: 0.8 });
-      if (i < 2) arrow(g, x + 20, y, w * steps[i + 1][1] - 20, y, INK + "0.5)");
+    var o = setup(c), g = o.g, w = o.w, h = o.h, y = h * 0.46;
+    var st = [["capture", "DSLR · mic"], ["prep", "Whisper · FFmpeg"], ["edit", "Claude ⇄ Resolve"], ["review", "me · Canva"], ["post", "Instagram"]];
+    var n = st.length, pad = 14, bw = Math.min(78, (w - pad * 2) / n - 10), gap = (w - pad * 2 - bw * n) / (n - 1), bh = 30;
+    var xs = st.map(function (_, i) { return pad + i * (bw + gap); });
+    var active = Math.floor(t * 0.6) % n;
+    st.forEach(function (s, i) {
+      var x = xs[i], col = i === 2 ? GOLD : (i === 4 ? PURP : INK);
+      g.strokeStyle = col + (i === active ? "1)" : "0.6)"); g.lineWidth = i === active ? 1.6 : 1; g.strokeRect(x, y - bh / 2, bw, bh); g.lineWidth = 1;
+      if (i === active) { g.fillStyle = col + "0.12)"; g.fillRect(x, y - bh / 2, bw, bh); }
+      text(g, s[0], x + bw / 2, y, { align: "center", size: 9.5, color: col + "1)" });
+      if (i < n - 1) arrow(g, x + bw + 2, y, xs[i + 1] - 2, y, INK + "0.45)");
     });
-    var px = w * 0.14, pulse = (Math.sin(t * 4) + 1) / 2;
-    g.beginPath(); g.arc(px, y, 6 + pulse * 2, 0, Math.PI * 2); g.fillStyle = "rgba(255,80,80," + (0.6 + 0.4 * pulse) + ")"; g.fill();
-    var cx = w * 0.42; g.strokeStyle = INK + "0.8)"; g.beginPath();
-    for (var k = -9; k <= 9; k++) { var hh = Math.abs(Math.sin(t * 5 + k)) * 9 + 2; g.moveTo(cx + k * 1.4, y - hh / 2); g.lineTo(cx + k * 1.4, y + hh / 2); }
-    g.stroke();
-    var outs = ["TikTok", "X", "Instagram"], ox = w * 0.88;
-    outs.forEach(function (s, i) {
-      var oy = y - 30 + i * 30;
-      g.strokeStyle = PURP + "0.6)"; line(g, w * 0.7 + 18, y, ox - 34, oy);
-      text(g, s, ox, oy, { align: "center", size: 9.5, color: PURP + "1)" });
-      var f = (t * 0.6 + i * 0.3) % 1; packet(g, [w * 0.7 + 18 + (ox - 34 - w * 0.7 - 18) * f, y + (oy - y) * f], PURP + "1)");
-    });
-    g.beginPath(); g.moveTo(w * 0.7 - 5, y - 7); g.lineTo(w * 0.7 + 7, y); g.lineTo(w * 0.7 - 5, y + 7); g.closePath(); g.fillStyle = INK + "0.9)"; g.fill();
-    text(g, "posting from January 2027", 12, h - 10, { size: 9, a: 0.5 });
+    /* the active stage's tools, one at a time so nothing collides */
+    var ax = Math.max(pad + 50, Math.min(w - pad - 50, xs[active] + bw / 2));
+    text(g, st[active][1], ax, y - bh / 2 - 12, { align: "center", size: 9, color: (active === 2 ? GOLD : active === 4 ? PURP : INK) + "1)" });
+    /* the bridge: packets bounce between Claude and Resolve inside the edit box */
+    var ex = xs[2], q = (Math.sin(t * 3) + 1) / 2;
+    packet(g, [ex + 8 + q * (bw - 16), y - bh / 2 + 5], GOLD + "1)");
+    /* moving footage */
+    var f = (t * 0.6) % 1, seg = Math.floor(f * (n - 1)), k = f * (n - 1) - seg;
+    packet(g, [xs[seg] + bw + 2 + (xs[seg + 1] - xs[seg] - bw - 4) * k, y], "rgba(255,255,255,0.95)");
+    /* research loop (testing): reference reels -> breakdown -> script and shot list -> capture */
+    var ly = h - 22;
+    g.strokeStyle = PURP + "0.55)"; g.setLineDash([3, 4]);
+    g.beginPath(); g.moveTo(xs[4] + bw / 2, y + bh / 2 + 4); g.lineTo(xs[4] + bw / 2, ly); g.lineTo(xs[0] + bw / 2, ly); g.lineTo(xs[0] + bw / 2, y + bh / 2 + 4); g.stroke(); g.setLineDash([]);
+    g.fillStyle = "rgba(6,9,16,1)"; var lab = "research loop · reference reels → breakdown → script + shot list";
+    g.font = "8.5px " + (window.getComputedStyle(document.documentElement).getPropertyValue("--mono") || "monospace");
+    var tw = Math.min(g.measureText(lab).width + 10, w - 40); g.fillRect(w / 2 - tw / 2, ly - 6, tw, 12);
+    text(g, w < 420 ? "research loop (testing)" : lab, w / 2, ly, { align: "center", size: 8.5, color: PURP + "1)" });
+    var r = (t * 0.2) % 1; packet(g, [xs[4] + bw / 2 + (xs[0] - xs[4]) * r, ly], PURP + "1)");
   };
 
   /* Narrow screens: the same evidence pipeline, top to bottom */
