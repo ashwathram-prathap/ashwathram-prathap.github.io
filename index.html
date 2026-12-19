@@ -246,8 +246,9 @@
         <span class="index">01</span>
         <h2 id="projects">Projects</h2>
       </div>
-      <div class="block-body">
-        <article class="project" data-side="cs" data-show="all tech">
+      <div class="block-body bento">
+        <article class="project tile t-wide" data-side="cs" data-show="all tech" data-block="engine">
+          <p class="tile-stat"><b>82%</b><span>of llama.cpp's decode speed, on an engine I built from scratch</span></p>
           <header class="project-head">
             <h3><span class="path">~/llm-engine</span>LLM Inference Engine</h3>
             <p class="mono"><span class="side-tag">CS</span> Built with Codex · 2026</p>
@@ -265,7 +266,53 @@
           </footer>
         </article>
 
-        <article class="project project-bridge" data-side="both" data-show="all tech biz">
+        
+
+        <article class="project tile" data-side="cs" data-show="all tech" data-block="cube">
+          <p class="tile-stat"><b>4 days</b><span>to build the first prototype</span></p>
+          <header class="project-head">
+            <h3><span class="path">~/balancing-cube</span>Reaction-Wheel Balancing Cube</h3>
+            <p class="mono"><span class="side-tag">CS</span> With a partner · <span class="wip">In Progress</span></p>
+          </header>
+          <dl class="facts">
+            <dt>What it does</dt>
+            <dd>A cube that balances on its corner using three reaction wheels, as a first step toward building a UAV from scratch.</dd>
+            <dt>My part</dt>
+            <dd>I wrote the original Arduino control code (IMU reads, quaternion orientation math, PID loop); my partner did the CAD.</dd>
+            <dt>Status</dt>
+            <dd>First prototype built in 4 days. Now porting the control to an STM32F411 with a hardware-timed loop (a 500 Hz attitude filter and a 200 Hz state-feedback controller) while redesigning the flywheel and brackets and learning PCB design.</dd>
+          </dl>
+          <footer class="project-foot">
+            <ul class="chips" aria-label="Stack">
+              <li>Arduino C++</li><li>STM32</li><li>IMU</li>
+            </ul>
+          </footer>
+        </article>
+
+        <article class="project tile" data-side="cs" data-show="all tech" data-block="unimate">
+          <p class="tile-stat"><b>28s → 4s</b><span>plan time, after the team's 4 forced pivots</span></p>
+          <header class="project-head">
+            <h3><span class="path">~/unimate</span>UniMate</h3>
+            <p class="mono"><span class="side-tag">CS</span> Pivot Hacks 2026 · Team of 4 · 12 hours</p>
+          </header>
+          <dl class="facts">
+            <dt>What it does</dt>
+            <dd>A voice-first planner for overloaded students, shipped as a mobile app and Chrome extension. You talk through your day; it pulls out tasks and constraints, ranks them across 6+ student constraints with a deterministic fallback, and tells you the one thing to do now, what's next and what can wait. The team pushed through 4 forced pivots and cut plan time from 28 s to 4 s.</dd>
+            <dt>My part</dt>
+            <dd>Co-led the team of 4 and built the whole Chrome extension.</dd>
+            <dt>Recognition</dt>
+            <dd>Two sponsor awards at Pivot Hacks 2026: Best Use of Snowflake and Best Use of Backboard.io</dd>
+          </dl>
+          <footer class="project-foot">
+            <ul class="chips" aria-label="Stack">
+              <li>TypeScript</li><li>Node.js</li><li>Snowflake Cortex</li><li>ElevenLabs</li>
+            </ul>
+            <a class="text-link mono" href="https://devpost.com/software/unimate-iu6ye8">Devpost</a>
+          </footer>
+        </article>
+
+        <article class="project project-bridge tile t-wide" data-side="both" data-show="all tech biz" data-block="tracker">
+          <p class="tile-stat"><b>567</b><span>evidence rows, every one matched to its source</span></p>
           <header class="project-head">
             <h3>Canadian Data Centre Deal Tracker</h3>
             <p class="mono"><span class="side-tag">CS × BBA</span> Built with Codex · 2026</p>
@@ -287,48 +334,8 @@
           </footer>
         </article>
 
-        <article class="project" data-side="cs" data-show="all tech">
-          <header class="project-head">
-            <h3><span class="path">~/balancing-cube</span>Reaction-Wheel Balancing Cube</h3>
-            <p class="mono"><span class="side-tag">CS</span> With a partner · <span class="wip">In Progress</span></p>
-          </header>
-          <dl class="facts">
-            <dt>What it does</dt>
-            <dd>A cube that balances on its corner using three reaction wheels, as a first step toward building a UAV from scratch.</dd>
-            <dt>My part</dt>
-            <dd>I wrote the original Arduino control code (IMU reads, quaternion orientation math, PID loop); my partner did the CAD.</dd>
-            <dt>Status</dt>
-            <dd>First prototype built in 4 days. Now porting the control to an STM32F411 with a hardware-timed loop (a 500 Hz attitude filter and a 200 Hz state-feedback controller) while redesigning the flywheel and brackets and learning PCB design.</dd>
-          </dl>
-          <footer class="project-foot">
-            <ul class="chips" aria-label="Stack">
-              <li>Arduino C++</li><li>STM32</li><li>IMU</li>
-            </ul>
-          </footer>
-        </article>
-
-        <article class="project" data-side="cs" data-show="all tech">
-          <header class="project-head">
-            <h3><span class="path">~/unimate</span>UniMate</h3>
-            <p class="mono"><span class="side-tag">CS</span> Pivot Hacks 2026 · Team of 4 · 12 hours</p>
-          </header>
-          <dl class="facts">
-            <dt>What it does</dt>
-            <dd>A voice-first planner for overloaded students, shipped as a mobile app and Chrome extension. You talk through your day; it pulls out tasks and constraints, ranks them across 6+ student constraints with a deterministic fallback, and tells you the one thing to do now, what's next and what can wait. The team pushed through 4 forced pivots and cut plan time from 28 s to 4 s.</dd>
-            <dt>My part</dt>
-            <dd>Co-led the team of 4 and built the whole Chrome extension.</dd>
-            <dt>Recognition</dt>
-            <dd>Two sponsor awards at Pivot Hacks 2026: Best Use of Snowflake and Best Use of Backboard.io</dd>
-          </dl>
-          <footer class="project-foot">
-            <ul class="chips" aria-label="Stack">
-              <li>TypeScript</li><li>Node.js</li><li>Snowflake Cortex</li><li>ElevenLabs</li>
-            </ul>
-            <a class="text-link mono" href="https://devpost.com/software/unimate-iu6ye8">Devpost</a>
-          </footer>
-        </article>
-
-        <article class="project" data-side="both" data-show="all tech biz">
+        <article class="project tile t-full" data-side="both" data-show="all tech biz" data-block="sidecall">
+          <p class="tile-stat"><b>0 misses</b><span>and 0 false holds across 18 test scenarios</span></p>
           <header class="project-head">
             <h3>Sidecall</h3>
             <p class="mono"><span class="side-tag">CS × BBA</span> Cal Hacks 13.0 · UC Berkeley · Team of 4 · 2026</p>
@@ -354,7 +361,7 @@
         <span class="index">02</span>
         <h2 id="experience">Experience</h2>
       </div>
-      <div class="block-body">
+      <div class="block-body timeline"><span class="tl-fill" aria-hidden="true"></span>
         <article class="row" data-side="both" data-show="all tech biz">
           <header>
             <h3>Team Lead &amp; Business Lead, FIRST Robotics Competition</h3>
@@ -410,7 +417,7 @@
         <span class="index">03</span>
         <h2 id="leadership">Leadership</h2>
       </div>
-      <div class="block-body">
+      <div class="block-body timeline"><span class="tl-fill" aria-hidden="true"></span>
         <article class="row" data-side="bba">
           <header>
             <h3>Founder &amp; President, Student Business &amp; Finance Association</h3>
@@ -442,6 +449,7 @@
         <h2 id="skills">Skills</h2>
       </div>
       <div class="block-body">
+        <div class="marquee" aria-hidden="true"></div>
         <dl class="facts skills">
           <dt data-show="all tech">Code</dt>
           <dd data-show="all tech"><ul class="chips"><li>Python</li><li>Java</li><li>TypeScript</li><li>Node.js</li><li>C++ (Arduino)</li><li>Apple Metal</li><li>STM32</li></ul></dd>
@@ -481,7 +489,7 @@
           <h3>University of Waterloo</h3>
           <p class="org">Business &amp; CS Double Degree · Member, WARG</p>
         </article>
-        <span class="edu-join" aria-hidden="true">×</span>
+        <span class="edu-join" aria-hidden="true"><i></i><b>×</b><i></i></span>
         <article class="edu-card" data-side="bba">
           <p class="mono">Business Administration</p>
           <h3>Wilfrid Laurier University</h3>
@@ -571,6 +579,7 @@
         arrange(lens);
         if (window.AP1Scene) window.AP1Scene.setView(lens);
         if (window.drawMeter) window.drawMeter();
+        window.dispatchEvent(new Event("resize"));
         if (push) {
           var url = new URL(location.href);
           if (lens === "all") url.searchParams.delete("view");
@@ -737,6 +746,98 @@
             draw(data);
           })
           .catch(function () {});
+      })();
+
+      /* ---------- Spec sheet effects ---------- */
+
+      /* Each project tile shows its own block, cut from the AP1 die */
+      (function () {
+        if (!window.AP1) return;
+        var die = window.AP1.drawDie(2048);
+        document.querySelectorAll(".tile[data-block]").forEach(function (tile) {
+          var b = window.AP1.BLOCKS.find(function (x) { return x.id === tile.dataset.block; });
+          if (!b) return;
+          var art = document.createElement("div");
+          art.className = "tile-art";
+          art.setAttribute("aria-hidden", "true");
+          var c = document.createElement("canvas");
+          var pad = 0.012, sx = (b.u - pad) * 2048, sy = (b.v - pad) * 2048, sw = (b.w + pad * 2) * 2048, sh = (b.h + pad * 2) * 2048;
+          c.width = Math.round(sw); c.height = Math.round(sh);
+          c.getContext("2d").drawImage(die, sx, sy, sw, sh, 0, 0, c.width, c.height);
+          art.appendChild(c);
+          tile.insertBefore(art, tile.firstChild);
+        });
+      })();
+
+      /* Tiles lean toward the cursor */
+      if (!calm && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+        document.querySelectorAll(".tile").forEach(function (tile) {
+          tile.addEventListener("pointermove", function (e) {
+            var r = tile.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+            tile.style.transform = "perspective(1200px) rotateX(" + (-y * 5).toFixed(2) + "deg) rotateY(" + (x * 6).toFixed(2) + "deg) translateZ(0)";
+          });
+          tile.addEventListener("pointerleave", function () { tile.style.transform = ""; });
+        });
+      }
+
+      /* The intro lights up word by word as it scrolls through the screen */
+      var words = [];
+      document.querySelectorAll(".intro .lede").forEach(function (p) {
+        var parts = p.textContent.split(/(\s+)/);
+        p.textContent = "";
+        parts.forEach(function (w) {
+          if (/^\s+$/.test(w)) { p.appendChild(document.createTextNode(w)); return; }
+          var sp = document.createElement("span"); sp.className = "w"; sp.textContent = w; p.appendChild(sp);
+        });
+        p.classList.add("words");
+      });
+      function lightWords() {
+        document.querySelectorAll(".intro .lede.words").forEach(function (p) {
+          if (p.offsetParent === null) return;
+          var r = p.getBoundingClientRect(), vh = window.innerHeight;
+          var k = calm ? 1 : Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height + vh * 0.35)));
+          var ws = p.querySelectorAll(".w"), n = Math.round(k * ws.length);
+          ws.forEach(function (w, i) { w.classList.toggle("lit", i < n); });
+        });
+      }
+
+      /* Timelines fill as you read down them */
+      function fillTimelines() {
+        document.querySelectorAll(".timeline").forEach(function (tl) {
+          var r = tl.getBoundingClientRect(), vh = window.innerHeight;
+          var k = calm ? 1 : Math.min(1, Math.max(0, (vh * 0.6 - r.top) / r.height));
+          tl.querySelector(".tl-fill").style.transform = "scaleY(" + k.toFixed(4) + ")";
+          tl.querySelectorAll(".row").forEach(function (row) {
+            row.classList.toggle("on", row.getBoundingClientRect().top < vh * 0.6 || calm);
+          });
+        });
+      }
+      var ticking = false;
+      function onScroll() {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(function () { ticking = false; lightWords(); fillTimelines(); });
+      }
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", onScroll);
+      onScroll();
+
+      /* Skills marquee: two rows drifting in opposite directions */
+      (function () {
+        var m = document.querySelector(".marquee");
+        if (!m) return;
+        var items = [].map.call(document.querySelectorAll(".skills .chips li"), function (li) { return li.textContent; });
+        var half = Math.ceil(items.length / 2);
+        [items.slice(0, half), items.slice(half)].forEach(function (list, i) {
+          var row = document.createElement("div");
+          row.className = "mq-row" + (i ? " rev" : "");
+          var track = document.createElement("div");
+          track.className = "mq-track";
+          var html = list.map(function (t) { return "<span>" + t.replace(/[&<>]/g, "") + "</span>"; }).join("");
+          track.innerHTML = html + html + html + html;
+          row.appendChild(track);
+          m.appendChild(row);
+        });
       })();
 
       /* Cards: a soft light follows the cursor */
