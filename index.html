@@ -76,31 +76,27 @@
   }
 }
   </script>
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="dark">
   <script>
-    /* Apply the saved theme and the requested view before paint so nothing flashes */
-    try {
-      var saved = localStorage.getItem("theme");
-      if (saved === "light" || saved === "dark") document.documentElement.dataset.theme = saved;
-    } catch (e) {}
+    /* The view filter from the URL, and whether to play the 3D reveal or show the still die */
     (function () {
+      var r = document.documentElement;
       var v = new URLSearchParams(location.search).get("view");
-      document.documentElement.dataset.lens = v === "engineering" ? "tech" : v === "business" ? "biz" : "all";
+      r.dataset.lens = v === "engineering" ? "tech" : v === "business" ? "biz" : "all";
+      var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      r.classList.add(calm ? "ap1-static" : "ap1-loading");
+      setTimeout(function () { if (r.classList.contains("ap1-loading")) { r.classList.remove("ap1-loading"); r.classList.add("ap1-static"); } }, 12000);
     })();
-    /* Hold the intro animation until the fonts have arrived, so a first visit sees it play properly */
-    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      document.documentElement.classList.add("booting");
-      setTimeout(function () { document.documentElement.classList.remove("booting"); }, 2500);
-    }
   </script>
+  <script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <meta name="theme-color" content="#F7F5F0" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0B0B0D" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#000000">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Tinos:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261204a">
+  <link rel="stylesheet" href="styles.css?v=20261219b">
+  <link rel="modulepreload" href="vendor/three.module.min.js">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -120,46 +116,91 @@
         <a href="#leadership" data-show="all biz">Leadership</a>
         <a href="resume.pdf">Resume</a>
       </nav>
-      <button class="icon-btn theme-toggle" type="button" aria-label="Switch to dark mode">
-        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
-      </button>
     </div>
     <span class="meter" aria-hidden="true"><i class="meter-cs"></i><i class="meter-bba"></i></span>
   </header>
 
   <main id="main">
-    <section class="frame hero" id="top" aria-labelledby="name">
-      <h1 id="name" class="sr-only">Ashwathram Prathap</h1>
-      <div class="worlds">
-        <div class="world world-cs">
-          <div class="world-inner">
-            <p class="world-label">University of Waterloo <span>Computer Science</span></p>
-            <p class="world-name" aria-hidden="true">Ashwathram<span class="caret"></span></p>
-            <div class="term" role="group" aria-label="LLM inference engine benchmark">
-              <p class="term-c">// Qwen2.5-7B, 4-bit</p>
-              <p><span>decode</span><b>22.3 tok/s</b></p>
-              <p><span>memory</span><b>4.09 GiB</b></p>
-              <p><span>vs llama.cpp</span><b>82%</b></p>
-              <p><span>4-bit kernel fix</span><b>3.1x faster</b></p>
-            </div>
-          </div>
-        </div>
-        <div class="world world-bba">
-          <div class="world-inner">
-            <p class="world-label">Wilfrid Laurier University <span>Business Administration</span></p>
-            <p class="world-name" aria-hidden="true">Prathap</p>
-            <dl class="ledger" aria-label="Business highlights">
-              <div><dt>Data centre deals mapped</dt><dd>17</dd></div>
-              <div><dt>Data centre projects sourced</dt><dd>40</dd></div>
-              <div><dt>Federal budget request drafted</dt><dd>$4M/yr</dd></div>
-              <div><dt>Raised alongside FRC teammates</dt><dd>$100K+</dd></div>
-            </dl>
-          </div>
-        </div>
-        <div class="seam"><button type="button" class="seam-btn" aria-label="Flip the view between both worlds, engineering and business" title="Click to flip worlds">CS <i>×</i> BBA</button></div>
-      </div>
+    <section class="reveal" id="top" aria-labelledby="name">
+      <div class="reveal-pin">
+        <div class="reveal-aura" aria-hidden="true"></div>
+        <img class="reveal-poster" alt="The AP1 die: an engineering cluster (LLM inference engine, balancing cube, UniMate), a fabric in the middle (data centre deal tracker, Sidecall) and a business cluster (FRC sponsorship, federal budget request, Zebra Canada, business association)" hidden>
+        <canvas class="reveal-gl" aria-hidden="true"></canvas>
 
+        <div class="chap chap-hero" data-a="-1" data-b="0.075">
+          <h1 id="name">Ashwathram Prathap</h1>
+          <p class="chap-big"><span class="g-cs">Waterloo CS.</span> <span class="g-bba">Laurier BBA.</span><br>One chip.</p>
+        </div>
+
+        <div class="chap chap-cue" data-a="-1" data-b="0.035" aria-hidden="true"><p class="scroll-cue"><span></span>Scroll to open it up</p></div>
+
+        <div class="chap chap-bottom motion-only" data-a="0.11" data-b="0.215">
+          <h2 class="chap-title">Lift the lid.</h2>
+          <p class="chap-sub">Under it: an engineering cluster, a business cluster, and a fabric where the two meet.</p>
+        </div>
+
+        <div class="chap chap-bottom" data-a="0.235" data-b="0.34">
+          <h2 class="chap-title">Two degrees. <span class="g-both">One die.</span></h2>
+          <p class="chap-sub">Every block is something I've built or run.</p>
+        </div>
+
+        <div class="chap chap-right" data-a="0.38" data-b="0.53">
+          <p class="chap-kicker g-cs">Engineering cluster · Waterloo CS</p>
+          <h2 class="chap-title">An LLM inference engine, from scratch.</h2>
+          <dl class="chap-stats">
+            <div><dt>22.3<small> tok/s</small></dt><dd>Qwen2.5-7B decode in 4-bit, using 4.09 GiB</dd></div>
+            <div><dt>82%</dt><dd>of llama.cpp's speed on byte-identical weights</dd></div>
+            <div><dt>3.1x</dt><dd>faster decode after a 4-bit GPU kernel fix</dd></div>
+          </dl>
+          <p class="chap-sub">C++20 and Apple Metal, built by directing Codex agents. Logits match Hugging Face.</p>
+        </div>
+
+        <div class="chap chap-right" data-a="0.57" data-b="0.67">
+          <p class="chap-kicker g-both">The fabric · where the two meet</p>
+          <h2 class="chap-title">Deal research, built like software.</h2>
+          <dl class="chap-stats">
+            <div><dt>40</dt><dd>Canadian data centre projects sourced</dd></div>
+            <div><dt>17</dt><dd>deals mapped across 5 provinces</dd></div>
+            <div><dt>567</dt><dd>evidence rows, each tied to a verbatim source quote</dd></div>
+          </dl>
+          <p class="chap-sub">A schema validator and 125 tests gate one build: an offline map site, an Excel workbook and a brief.</p>
+        </div>
+
+        <div class="chap chap-left" data-a="0.71" data-b="0.82">
+          <p class="chap-kicker g-bba">Business cluster · Laurier BBA</p>
+          <h2 class="chap-title serif">The business side, <em>shipped.</em></h2>
+          <dl class="chap-stats">
+            <div><dt>$100K+</dt><dd>raised alongside my FRC teammates</dd></div>
+            <div><dt>$4M<small>/yr</small></dt><dd>federal budget request I drafted at an MP's office</dd></div>
+            <div><dt>12</dt><dd>students on the FRC business team I ran</dd></div>
+          </dl>
+          <p class="chap-sub">Plus Gen Z marketing at Zebra Canada, and a business association I founded and grew into multiple chapters.</p>
+        </div>
+
+        <div class="chap chap-bottom chap-outro" data-a="0.88" data-b="1.2">
+          <h2 class="chap-title">Open to a Summer 2027 co-op.</h2>
+          <p class="chap-sub">Software, AI, product or finance.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="resume.pdf">Resume</a>
+            <a class="btn" href="mailto:prathapashwathram@gmail.com">Email me</a>
+          </div>
+        </div>
+
+        <span class="pin pin-cs" data-block="engine" data-a="0.245" data-b="0.34"><span>Engineering</span></span>
+        <span class="pin pin-both" data-block="tracker" data-a="0.245" data-b="0.34"><span>Fabric</span></span>
+        <span class="pin pin-bba" data-block="frc" data-a="0.245" data-b="0.34"><span>Business</span></span>
+        <span class="pin pin-cs" data-block="cube" data-a="0.4" data-b="0.53"><span>Balancing cube</span></span>
+        <span class="pin pin-cs" data-block="unimate" data-a="0.4" data-b="0.53"><span>UniMate</span></span>
+        <span class="pin pin-both" data-block="sidecall" data-a="0.585" data-b="0.67"><span>Sidecall</span></span>
+        <span class="pin pin-bba" data-block="policy" data-a="0.725" data-b="0.82"><span>Budget request</span></span>
+        <span class="pin pin-bba" data-block="zebra" data-a="0.725" data-b="0.82"><span>Zebra Canada</span></span>
+        <span class="pin pin-bba" data-block="sbafa" data-a="0.725" data-b="0.82"><span>Association</span></span>
+
+        <div class="reveal-progress" aria-hidden="true"><i></i></div>
+      </div>
+    </section>
+
+    <section class="frame intro-wrap" aria-label="Introduction">
       <div class="intro">
         <div class="intro-main">
           <p class="status">Open to a Summer 2027 co-op in software, AI, product or finance.</p>
@@ -199,15 +240,6 @@
       </div>
     </section>
 
-    <dl class="frame stats" aria-label="Highlights">
-      <div data-show="all tech" data-side="cs"><dt>82%</dt><dd>Of llama.cpp's decode speed on my from-scratch LLM engine (Qwen2.5-7B, 4-bit)</dd></div>
-      <div data-show="tech" data-side="cs"><dt>3.1x</dt><dd>Faster decode after a 4-bit GPU kernel fix (29 to 97 GB/s)</dd></div>
-      <div data-show="all biz" data-side="bba"><dt>$4M/yr</dt><dd>Sought over five years in a federal budget request I drafted</dd></div>
-      <div data-show="biz" data-side="bba"><dt>$100K+</dt><dd>Raised alongside teammates for my FRC team</dd></div>
-      <div data-show="biz" data-side="bba"><dt>17</dt><dd>Data centre deals mapped, each backed by a source quote</dd></div>
-      <div data-show="all tech" data-side="both"><dt>2</dt><dd>Sponsor awards at Pivot Hacks 2026</dd></div>
-      <div data-show="all tech biz" data-side="both"><dt>3rd Dan</dt><dd>Taekwondo black belt and former instructor</dd></div>
-    </dl>
 
     <section class="frame block" aria-labelledby="projects" data-key="projects">
       <div class="block-head">
@@ -489,28 +521,23 @@
     </p>
   </footer>
 
+  <script src="die.js?v=20261219b"></script>
+  <script>
+    /* The still die: shown when motion is reduced or 3D can't run */
+    (function () {
+      var img = document.querySelector(".reveal-poster");
+      function paint() { img.src = window.AP1.drawDie(1400, { labels: true }).toDataURL("image/jpeg", 0.86); img.hidden = false; }
+      var r = document.documentElement;
+      if (r.classList.contains("ap1-static")) paint();
+      else new MutationObserver(function (m, obs) { if (r.classList.contains("ap1-static")) { paint(); obs.disconnect(); } }).observe(r, { attributes: true, attributeFilter: ["class"] });
+    })();
+  </script>
+  <script type="module" src="chip.js?v=20261219b" onerror="document.documentElement.classList.remove('ap1-loading');document.documentElement.classList.add('ap1-static')"></script>
+  <script nomodule>document.documentElement.classList.remove("ap1-loading"); document.documentElement.classList.add("ap1-static");</script>
   <script>
     (function () {
       var root = document.documentElement;
       var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-      /* Light and dark mode: follows the device until the visitor picks one */
-      var toggle = document.querySelector(".theme-toggle");
-      var systemDark = window.matchMedia("(prefers-color-scheme: dark)");
-      function isDark() {
-        return root.dataset.theme ? root.dataset.theme === "dark" : systemDark.matches;
-      }
-      function syncToggle() {
-        toggle.setAttribute("aria-label", isDark() ? "Switch to light mode" : "Switch to dark mode");
-      }
-      toggle.addEventListener("click", function () {
-        var next = isDark() ? "light" : "dark";
-        root.dataset.theme = next;
-        try { localStorage.setItem("theme", next); } catch (e) {}
-        syncToggle();
-      });
-      systemDark.addEventListener("change", syncToggle);
-      syncToggle();
 
       /* The lens: Both worlds, Engineer (Waterloo CS) or Business (Laurier BBA).
          It filters and reorders the page, and the URL (?view=engineering / ?view=business) can be shared */
@@ -542,6 +569,7 @@
         root.dataset.lens = lens;
         buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.lens === lens)); });
         arrange(lens);
+        if (window.AP1Scene) window.AP1Scene.setView(lens);
         if (window.drawMeter) window.drawMeter();
         if (push) {
           var url = new URL(location.href);
@@ -558,24 +586,13 @@
           apply(lens, true);
           /* The hero animates itself; everything below just fades in its new content */
           if (!calm && Element.prototype.animate) {
-            document.querySelectorAll("main > .stats, main > .block, main > .contact, .intro").forEach(function (el) {
+            document.querySelectorAll("main > .block, main > .contact, .intro").forEach(function (el) {
               el.animate([{ opacity: 0.25, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], { duration: 380, easing: "cubic-bezier(0.2, 0.7, 0.2, 1)" });
             });
           }
         });
       });
       apply(root.dataset.lens || "all", false);
-
-      /* The seam leans toward the pointer, a little */
-      var worlds = document.querySelector(".worlds");
-      if (!calm && window.matchMedia("(hover: hover) and (min-width: 901px)").matches) {
-        worlds.addEventListener("pointermove", function (e) {
-          var r = worlds.getBoundingClientRect();
-          var x = (e.clientX - r.left) / r.width - 0.5;
-          worlds.style.setProperty("--seam-nudge", (x * 8).toFixed(2));
-        });
-        worlds.addEventListener("pointerleave", function () { worlds.style.setProperty("--seam-nudge", "0"); });
-      }
 
       /* Copy email button */
       var copy = document.querySelector(".copy");
@@ -679,49 +696,6 @@
         document.querySelector('.lens-compact .lens-btn[data-lens="' + lens + '"]').click();
       });
 
-      /* The seam badge flips worlds: both, then engineering, then business */
-      document.querySelector(".seam-btn").addEventListener("click", function () {
-        var next = { all: "tech", tech: "biz", biz: "all" }[root.dataset.lens] || "all";
-        document.querySelector('.lens-compact .lens-btn[data-lens="' + next + '"]').click();
-      });
-
-      /* Release the intro once the key fonts are loaded, or after 1.2 s at most */
-      var introReady = new Promise(function (resolve) {
-        if (!root.classList.contains("booting")) { resolve(); return; }
-        var done = false;
-        function go() {
-          if (done) return;
-          done = true;
-          requestAnimationFrame(function () { root.classList.remove("booting"); resolve(); });
-        }
-        setTimeout(go, 1200);
-        if (document.fonts && document.fonts.load) {
-          Promise.all([
-            document.fonts.load('700 100px "Geist"'),
-            document.fonts.load('500 16px "Geist Mono"'),
-            document.fonts.load('italic 400 100px "Tinos"')
-          ]).then(go, go);
-        } else { go(); }
-      });
-
-      /* Hero numbers count up once, like a tally */
-      if (!calm) introReady.then(function () {
-        document.querySelectorAll(".ledger dd, .term b").forEach(function (el, i) {
-          var txt = el.textContent, m = txt.match(/[\d.]+/);
-          if (!m) return;
-          var end = parseFloat(m[0]), dec = (m[0].split(".")[1] || "").length;
-          var t0 = null, delay = 500 + i * 120;
-          function step(t) {
-            if (t0 === null) t0 = t;
-            var k = Math.min(1, Math.max(0, (t - t0 - delay) / 900));
-            var e = 1 - Math.pow(1 - k, 3);
-            el.textContent = txt.replace(m[0], (end * e).toFixed(dec));
-            if (k < 1) requestAnimationFrame(step); else el.textContent = txt;
-          }
-          requestAnimationFrame(step);
-        });
-      });
-
       /* GitHub contribution heatmap, drawn from a public JSON mirror of the profile graph. Fails quietly */
       (function () {
         var grid = document.getElementById("heat");
@@ -765,9 +739,20 @@
           .catch(function () {});
       })();
 
+      /* Cards: a soft light follows the cursor */
+      if (!calm && window.matchMedia("(hover: hover)").matches) {
+        document.querySelectorAll(".project, .row, .edu-card").forEach(function (card) {
+          card.addEventListener("pointermove", function (e) {
+            var r = card.getBoundingClientRect();
+            card.style.setProperty("--mx", (e.clientX - r.left) + "px");
+            card.style.setProperty("--my", (e.clientY - r.top) + "px");
+          });
+        });
+      }
+
       /* Content rises in, once, as it scrolls into view */
       if (!calm && "IntersectionObserver" in window) {
-        var groups = document.querySelectorAll(".stats, .block, .contact");
+        var groups = document.querySelectorAll(".block, .contact");
         var rise = new IntersectionObserver(function (items) {
           items.forEach(function (item) {
             if (!item.isIntersecting) return;
@@ -776,7 +761,7 @@
           });
         }, { rootMargin: "0px 0px -10% 0px" });
         groups.forEach(function (group) {
-          group.querySelectorAll(".stats > div, .block-head, .project, .row, .skills, .heat-scroll, .heat-note, .edu-card, .contact > *").forEach(function (el, i) {
+          group.querySelectorAll(".block-head, .project, .row, .skills, .heat-scroll, .heat-note, .edu-card, .contact > *").forEach(function (el, i) {
             el.classList.add("rise");
             el.style.transitionDelay = Math.min(i, 5) * 70 + "ms";
             el.addEventListener("transitionend", function () { el.style.transitionDelay = ""; }, { once: true });
