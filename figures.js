@@ -271,50 +271,50 @@
   };
 
   /* ---------- BBA terminal charts (amber on black) ---------- */
-  var AMB = "rgba(255,176,0,", GRN = "rgba(60,220,120,";
+  var AMB = "rgba(241,236,226,", GRN = "rgba(95,212,154,", LAV = "rgba(185,162,238,";
   function term(g, s, x, y, o) { o = o || {}; o.color = o.color || AMB + (o.a || 1) + ")"; text(g, s, x, y, o); }
 
   /* Data centre tracker as deal flow: sources narrow down to deals */
   BIZ.funnel = function (c, t) {
     var o = setup(c), g = o.g, w = o.w, h = o.h;
-    var stages = [["SOURCE PAGES", 53], ["EVIDENCE ROWS", 567], ["PROJECTS", 40], ["DEALS", 17]];
+    var stages = [["Source pages", 53], ["Evidence rows", 567], ["Projects", 40], ["Deals", 17]];
     var top = 40, rowH = (h - 90) / stages.length, max = 567;
-    term(g, "DEAL FLOW  ·  CANADIAN DATA CENTRES", 14, 18, { size: 10, a: 0.7 });
+    term(g, "Deal flow · Canadian data centres", 14, 18, { size: 10, a: 0.7 });
     stages.forEach(function (s, i) {
       var y = top + i * rowH, bw = Math.max(10, (Math.log(s[1] + 1) / Math.log(max + 1)) * (w - 190));
       var grow = Math.min(1, Math.max(0, (t * 0.5 - i * 0.15) % 2.2));
-      g.fillStyle = AMB + "0.14)"; g.fillRect(150, y + 6, w - 190, rowH - 16);
-      g.fillStyle = i === 3 ? AMB + "1)" : AMB + (0.45 + i * 0.12) + ")"; g.fillRect(150, y + 6, bw * (calm ? 1 : grow), rowH - 16);
+      g.fillStyle = AMB + "0.06)"; g.fillRect(150, y + 6, w - 190, rowH - 16);
+      g.fillStyle = i === 3 ? LAV + "1)" : LAV + (0.3 + i * 0.12) + ")"; g.fillRect(150, y + 6, bw * (calm ? 1 : grow), rowH - 16);
       term(g, s[0], 14, y + rowH / 2 - 2, { size: 10, a: 0.85 });
       term(g, String(s[1]), 150 + bw * (calm ? 1 : grow) + 8, y + rowH / 2 - 2, { size: 12, weight: 600 });
     });
-    term(g, "LOG SCALE · 5 PROVINCES · 125 TESTS PASS", 14, h - 18, { size: 10, a: 0.6 });
-    term(g, "\u25B2 ALL SOURCED", w - 14, 18, { size: 10, align: "right", color: GRN + "1)" });
+    term(g, "Log scale · 5 provinces · 125 tests pass", 14, h - 18, { size: 10, a: 0.6 });
+    term(g, "All sourced", w - 14, 18, { size: 10, align: "right", color: GRN + "1)" });
   };
 
   /* Sidecall as a risk screen */
   BIZ.screen = function (c, t) {
     var o = setup(c), g = o.g, w = o.w, h = o.h;
-    term(g, "BREACH RISK SCREEN  ·  PE PORTFOLIO", 14, 18, { size: 10, a: 0.7 });
+    term(g, "Breach risk screen · PE portfolio", 14, 18, { size: 10, a: 0.7 });
     var cols = Math.floor((w - 28) / 14), rows = Math.floor((h - 120) / 14), n = 0, total = Math.min(303, cols * rows);
     var scan = (t * 60) % (total + 40);
     for (var r = 0; r < rows; r++) for (var cI = 0; cI < cols; cI++) {
       if (n >= total) break;
       var x = 14 + cI * 14, y = 38 + r * 14, seen = calm || n < scan;
-      g.fillStyle = seen ? AMB + "0.8)" : AMB + "0.12)";
+      g.fillStyle = seen ? LAV + "0.75)" : AMB + "0.08)";
       g.fillRect(x, y, 10, 10);
       n++;
     }
     var y0 = h - 70;
-    g.strokeStyle = AMB + "0.4)"; g.beginPath(); g.moveTo(14, y0); g.lineTo(w - 14, y0); g.stroke();
-    var stats = [["COS", "303"], ["PMTS HELD", "304"], ["LATENCY", "~1.4s"], ["MISSES", "0"], ["FALSE HOLDS", "0"]];
+    g.strokeStyle = AMB + "0.3)"; g.beginPath(); g.moveTo(14, y0); g.lineTo(w - 14, y0); g.stroke();
+    var stats = [["Companies", "303"], ["Payments held", "304"], ["Time", "~1.4 s"], ["Misses", "0"], ["False holds", "0"]];
     var cw = (w - 28) / stats.length;
     stats.forEach(function (s, i) {
       term(g, s[0], 14 + i * cw, y0 + 18, { size: 9, a: 0.6 });
-      term(g, s[1], 14 + i * cw, y0 + 38, { size: 14, weight: 600, color: (s[0] === "MISSES" || s[0] === "FALSE HOLDS") ? GRN + "1)" : undefined });
+      term(g, s[1], 14 + i * cw, y0 + 38, { size: 14, weight: 600, color: (s[0] === "Misses" || s[0] === "False holds") ? GRN + "1)" : undefined });
     });
-    term(g, "18 SCENARIOS", w - 14, 18, { size: 10, align: "right", color: GRN + "1)" });
-    term(g, "\u25A0 = COMPANY SCREENED · STRESS-TEST REPORT", 14, h - 14, { size: 9, a: 0.55 });
+    term(g, "18 scenarios", w - 14, 18, { size: 10, align: "right", color: GRN + "1)" });
+    term(g, "\u25A0 = one company screened · stress-test report", 14, h - 14, { size: 9, a: 0.55 });
   };
 
   /* Narrow screens: the same evidence pipeline, top to bottom */
