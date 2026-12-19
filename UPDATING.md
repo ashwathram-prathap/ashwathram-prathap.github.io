@@ -96,3 +96,6 @@ Add to `experience: [` (or `leadership: [`), newest first.
 
 - **Achievement animations** live in `fx.js` (overclock and "every block lit"). The cursors live in `cursor.js`. Neither needs editing to add content.
 - **Hero block labels** come from `chip.blocks` in `content.js` and now sit inside each block's top-left corner.
+
+## Link preview image (og-ap1.png)
+The picture that shows when the link is shared. Source: `tools/og.html` (1200 x 630). If you change it, save it under a new file name and update the `og-ap1.png` lines in `index.html`, because iMessage, LinkedIn and X cache previews by URL.

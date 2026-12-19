@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<!-- Source for og.png (the link preview image). Render at 1200x630: see UPDATING.md. -->
+<html><head><meta charset="utf-8">
+<style>
+  html,body{margin:0;width:1200px;height:630px;overflow:hidden;background:#05070C;font-family:Inter,"Helvetica Neue",Arial,sans-serif;color:#F2F4F8}
+  .bg{position:absolute;inset:0;background:
+    radial-gradient(600px 420px at 78% 50%,rgba(229,180,43,.16),transparent 70%),
+    radial-gradient(520px 420px at 96% 90%,rgba(139,103,224,.22),transparent 70%),
+    linear-gradient(rgba(140,170,230,.07) 1px,transparent 1px) 0 0/30px 30px,
+    linear-gradient(90deg,rgba(140,170,230,.07) 1px,transparent 1px) 0 0/30px 30px}
+  .chip{position:absolute;right:70px;top:65px;width:500px;height:500px;border-radius:22px;background:#0E1016;box-shadow:0 0 0 1px rgba(196,214,245,.25),0 40px 80px rgba(0,0,0,.6),0 0 120px rgba(229,180,43,.18);padding:30px;box-sizing:border-box}
+  .chip canvas{width:440px;height:440px;display:block;border-radius:6px}
+  .pins{position:absolute;inset:-14px;pointer-events:none}
+  .pins i{position:absolute;background:#B9C4D6;border-radius:2px}
+  .txt{position:absolute;left:72px;top:0;bottom:0;width:560px;display:flex;flex-direction:column;justify-content:center}
+  .k{font:500 17px/1 "JetBrains Mono",ui-monospace,Menlo,monospace;color:#8FA6CC;letter-spacing:.02em}
+  .k b{color:#E5B42B;font-weight:600}
+  h1{margin:22px 0 0;font-size:84px;line-height:.98;font-weight:700;letter-spacing:-.045em}
+  h1 em{display:block;font-family:Georgia,"Times New Roman",serif;font-weight:400;font-style:italic;letter-spacing:-.02em;color:#C4B0F5}
+  p{margin:28px 0 0;font-size:21px;line-height:1.35;color:#C9D2E3;white-space:nowrap}
+  .u{position:absolute;left:72px;bottom:46px;font:500 17px/1 "JetBrains Mono",ui-monospace,Menlo,monospace;color:#8C93A3}
+  .u b{color:#F2F4F8}
+</style></head><body>
+<div class="bg"></div>
+<div class="txt">
+  <div class="k"><b>AP1</b> · Waterloo CS × Laurier BBA</div>
+  <h1>Ashwathram<em>Prathap</em></h1>
+  <p>I build AI systems, and the business around them.</p>
+</div>
+<div class="u"><b>ashwathram.ca</b> · open to a Summer 2027 co-op</div>
+<div class="chip"><div class="pins" id="pins"></div><canvas id="die" width="880" height="880"></canvas></div>
+<script src="../die.js"></script>
+<script>
+  var src = AP1.drawDie(880, { labels: false });
+  var c = document.getElementById("die"), g = c.getContext("2d");
+  g.drawImage(src.canvas || src, 0, 0, 880, 880);
+  var P = document.getElementById("pins");
+  for (var s = 0; s < 4; s++) for (var i = 0; i < 14; i++) {
+    var e = document.createElement("i"), o = 60 + i * 28;
+    if (s === 0) e.style.cssText = "left:" + o + "px;top:0;width:10px;height:10px";
+    if (s === 1) e.style.cssText = "left:" + o + "px;bottom:0;width:10px;height:10px";
+    if (s === 2) e.style.cssText = "top:" + o + "px;left:0;width:10px;height:10px";
+    if (s === 3) e.style.cssText = "top:" + o + "px;right:0;width:10px;height:10px";
+    P.appendChild(e);
+  }
+  document.title = "ready";
+</script>
+</body></html>
