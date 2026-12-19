@@ -9,6 +9,7 @@
 (function () {
   "use strict";
   if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  if (document.documentElement.classList.contains("simple")) return;
   var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var root = document.documentElement;
 

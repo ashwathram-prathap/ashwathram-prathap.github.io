@@ -99,3 +99,6 @@ Add to `experience: [` (or `leadership: [`), newest first.
 
 ## Link preview image (og-ap1.png)
 The picture that shows when the link is shared. Source: `tools/og.html` (1200 x 630). If you change it, save it under a new file name and update the `og-ap1.png` lines in `index.html`, because iMessage, LinkedIn and X cache previews by URL.
+
+## Simple view
+Older or low-power devices (fewer than 4 CPU cores, under 4 GB memory, Data Saver on, iOS below 15, Android below 9, no WebGL) and people with reduced motion get a calm page: still chip image, no cursors, effects or achievements. Anyone can switch with the "Simple view" / "Full view" button in the top bar (remembered on that device). Links can force it: `?mode=simple` or `?mode=full`. If the 3D chip still runs slowly after lowering its own resolution, the page offers the simple view.

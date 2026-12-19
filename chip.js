@@ -311,7 +311,7 @@ function build() {
   bp.visible = false;
 
   let view = root.dataset.lens || "all";
-  let boost = 0, clock = 0;
+  let boost = 0, clock = 0, slowSent = false;
   window.AP1Scene = { setView: (v) => { view = v; }, overclock: () => { boost = 1; } };
 
   /* ---------- Loop ---------- */
@@ -444,6 +444,7 @@ function build() {
 
     /* Keep it smooth on slower machines by rendering fewer pixels */
     if (dt > 0.028) slowFrames++; else slowFrames = Math.max(0, slowFrames - 1);
+    if (slowFrames > 90 && dprCap <= 1 && !slowSent) { slowSent = true; window.dispatchEvent(new Event("ap1:slow")); }
     if (slowFrames > 40 && dprCap > 1) { dprCap = Math.max(1, dprCap - 0.5); renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, dprCap)); renderer.setSize(W, H, false); slowFrames = 0; }
 
     if (root.classList.contains("ap1-loading")) root.classList.remove("ap1-loading");

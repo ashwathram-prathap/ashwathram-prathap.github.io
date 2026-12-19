@@ -4,7 +4,7 @@
                 that lights up, when every achievement except the secret is unlocked. */
 (function () {
   "use strict";
-  var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("simple");
   var root = document.documentElement;
   var cv = null, g = null, W = 0, H = 0, running = null;
   var MONO = (getComputedStyle(root).getPropertyValue("--mono") || "ui-monospace, monospace").trim();

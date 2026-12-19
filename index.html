@@ -88,7 +88,25 @@
       var v = new URLSearchParams(location.search).get("view");
       r.dataset.lens = v === "engineering" ? "tech" : v === "business" ? "biz" : "all";
       var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      r.classList.add(calm ? "ap1-static" : "ap1-loading");
+      /* Simple view: a calm page with no 3D or effects. Chosen by the visitor, or picked for older or low-power devices */
+      var pref = null;
+      try { pref = localStorage.getItem("ap1-mode"); } catch (e) {}
+      var q = new URLSearchParams(location.search).get("mode");
+      if (q === "simple" || q === "full") pref = q;
+      var n = navigator, ua = n.userAgent || "", old = false;
+      if (n.deviceMemory && n.deviceMemory < 4) old = true;
+      if (n.hardwareConcurrency && n.hardwareConcurrency < 4) old = true;
+      if (n.connection && n.connection.saveData) old = true;
+      var ios = /OS (\d+)_\d+.* like Mac OS X/.exec(ua);
+      if (ios && +ios[1] < 15) old = true;
+      var andr = /Android (\d+)/.exec(ua);
+      if (andr && +andr[1] < 9) old = true;
+      if (!(window.CSS && CSS.supports && CSS.supports("aspect-ratio", "1"))) old = true;
+      try { var tc = document.createElement("canvas"); if (!(tc.getContext("webgl2") || tc.getContext("webgl"))) old = true; } catch (e) { old = true; }
+      var simple = pref ? pref === "simple" : (old || calm);
+      if (simple) r.classList.add("simple");
+      if (simple && !pref && old) r.classList.add("simple-auto");
+      r.classList.add(simple ? "ap1-static" : "ap1-loading");
       setTimeout(function () { if (r.classList.contains("ap1-loading")) { r.classList.remove("ap1-loading"); r.classList.add("ap1-static"); } }, 12000);
     })();
   </script>
@@ -99,7 +117,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Tinos:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261219l">
+  <link rel="stylesheet" href="styles.css?v=20261219m">
   <link rel="modulepreload" href="vendor/three.module.min.js">
 </head>
 <body>
@@ -120,6 +138,7 @@
         <a href="#leadership" data-show="all biz">Leadership</a>
         <a href="resume.pdf">Resume</a>
       </nav>
+      <button type="button" class="mode-btn mono" id="mode-btn" aria-label="Switch between the full and simple view"><i aria-hidden="true"></i><span>Simple view</span></button>
     </div>
     <span class="meter" aria-hidden="true"><i class="meter-cs"></i><i class="meter-bba"></i></span>
   </header>
@@ -137,7 +156,7 @@
           <p class="chap-lede">I build AI systems, and the business around them.</p>
         </div>
 
-        <div class="chap chap-cue" data-a="-1" data-b="0.035" aria-hidden="true"><p class="scroll-cue"><span></span>Scroll to open it up</p></div>
+        <div class="chap chap-cue" data-a="-1" data-b="0.035"><button type="button" class="scroll-cue" id="scroll-cue"><b>Scroll down</b><small>to power the chip on</small><span aria-hidden="true"><i></i><i></i></span></button></div>
 
         <div class="chap chap-bottom motion-only" data-a="0.11" data-b="0.215">
           <h2 class="chap-title">What it runs.</h2>
@@ -384,9 +403,9 @@
   <script src="content.js?v=20261219i"></script>
   <script src="render.js?v=20261219g"></script>
   <script src="die.js?v=20261219g"></script>
-  <script src="figures.js?v=20261219i" defer></script>
-  <script src="fx.js?v=20261219k" defer></script>
-  <script src="cursor.js?v=20261219h" defer></script>
+  <script src="figures.js?v=20261219m" defer></script>
+  <script src="fx.js?v=20261219m" defer></script>
+  <script src="cursor.js?v=20261219m" defer></script>
   <script>
     /* The still die: shown when motion is reduced or 3D can't run */
     (function () {
@@ -397,7 +416,7 @@
       else new MutationObserver(function (m, obs) { if (r.classList.contains("ap1-static")) { paint(); obs.disconnect(); } }).observe(r, { attributes: true, attributeFilter: ["class"] });
     })();
   </script>
-  <script type="module" src="chip.js?v=20261219h" onerror="document.documentElement.classList.remove('ap1-loading');document.documentElement.classList.add('ap1-static')"></script>
+  <script type="module" src="chip.js?v=20261219m" onerror="document.documentElement.classList.remove('ap1-loading');document.documentElement.classList.add('ap1-static')"></script>
   <script nomodule>document.documentElement.classList.remove("ap1-loading"); document.documentElement.classList.add("ap1-static");</script>
   <script>
     (function () {
@@ -712,6 +731,38 @@
             setTimeout(function () { window.ap1Unlock("overclock"); }, 2700);
           }
         });
+      })();
+
+      /* Simple / full view switch: remembered, and the page reloads into the chosen mode */
+      (function () {
+        var b = document.getElementById("mode-btn"); if (!b) return;
+        var simple = root.classList.contains("simple");
+        b.querySelector("span").textContent = simple ? "Full view" : "Simple view";
+        b.title = simple ? "Turn the 3D chip and effects back on" : "A calmer page: no 3D, no effects";
+        b.addEventListener("click", function () {
+          try { localStorage.setItem("ap1-mode", simple ? "full" : "simple"); } catch (e) {}
+          var u = new URL(location.href); u.searchParams.delete("mode"); location.replace(u.toString());
+        });
+        /* if the 3D chip is still struggling after it has lowered its own resolution, offer the simple view */
+        window.addEventListener("ap1:slow", function () {
+          if (document.getElementById("slow-note")) return;
+          var d = document.createElement("div"); d.className = "slow-note mono"; d.id = "slow-note"; d.setAttribute("role", "status");
+          var t = document.createElement("span"); t.textContent = "Running slow on this device?";
+          var y = document.createElement("button"); y.type = "button"; y.textContent = "Switch to simple view";
+          y.addEventListener("click", function () { try { localStorage.setItem("ap1-mode", "simple"); } catch (e) {} location.reload(); });
+          var x = document.createElement("button"); x.type = "button"; x.className = "x"; x.textContent = "×"; x.setAttribute("aria-label", "Dismiss");
+          x.addEventListener("click", function () { d.remove(); });
+          d.appendChild(t); d.appendChild(y); d.appendChild(x); document.body.appendChild(d);
+        });
+      })();
+
+      /* Scroll cue: tap to start, and a nudge if nobody has scrolled yet */
+      (function () {
+        var cue = document.getElementById("scroll-cue"); if (!cue) return;
+        cue.addEventListener("click", function () { window.scrollBy({ top: Math.round(window.innerHeight * 0.9), behavior: "smooth" }); });
+        var moved = false;
+        window.addEventListener("scroll", function () { if (window.scrollY > 40) moved = true; }, { passive: true });
+        setTimeout(function () { if (!moved) cue.classList.add("nudge"); }, 3500);
       })();
 
       /* Side pins: drift a little slower than the page */

@@ -2,7 +2,7 @@
    Plain Canvas 2D line work; animates only while on screen, and holds still for reduced motion. */
 (function () {
   "use strict";
-  var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("simple");
   var INK = "rgba(196,214,245,", GOLD = "rgba(229,180,43,", PURP = "rgba(160,128,240,";
 
   function setup(c) {
