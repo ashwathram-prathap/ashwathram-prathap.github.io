@@ -282,6 +282,38 @@ function build() {
     return { el, a: +el.dataset.a, b: +el.dataset.b, pos: toWorld(b.u + b.w / 2, b.v) };
   });
 
+  /* At the end of the scroll the chip dissolves into its own numbers */
+  const digits = document.createElement("canvas");
+  digits.className = "reveal-digits"; digits.setAttribute("aria-hidden", "true");
+  pin.insertBefore(digits, canvas.nextSibling);
+  const dctx = digits.getContext("2d");
+  const sample = document.createElement("canvas");
+  const sctx = sample.getContext("2d", { willReadFrequently: true });
+  const NUMS = "22.3 82 3.1 4.09 40 17 567 100 4 12 2027 ".replace(/ /g, "  ");
+  function dissolve(d) {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const cw = 9, chh = 15, cols = Math.floor(W / cw), rows = Math.floor(H / chh);
+    if (digits.width !== Math.round(W * dpr) || digits.height !== Math.round(H * dpr)) { digits.width = Math.round(W * dpr); digits.height = Math.round(H * dpr); }
+    sample.width = cols; sample.height = rows;
+    sctx.drawImage(canvas, 0, 0, cols, rows);
+    const px = sctx.getImageData(0, 0, cols, rows).data;
+    dctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    dctx.clearRect(0, 0, W, H);
+    dctx.font = "500 12px 'Geist Mono', ui-monospace, Menlo, monospace";
+    dctx.textBaseline = "top";
+    let gi = 0;
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+      const i = (r * cols + c) * 4, R = px[i], G = px[i + 1], B = px[i + 2], A = px[i + 3] / 255;
+      const lum = (0.3 * R + 0.59 * G + 0.11 * B) / 255 * A;
+      if (lum < 0.05) continue;
+      let ch = lum < 0.12 ? "." : lum < 0.22 ? ":" : NUMS[(gi++ + r * 5) % NUMS.length];
+      if (ch === " ") ch = "·";
+      const k = Math.min(1, 0.35 + lum * 1.4);
+      dctx.fillStyle = `rgba(${Math.min(255, R * 1.5 + 40) | 0},${Math.min(255, G * 1.5 + 40) | 0},${Math.min(255, B * 1.5 + 40) | 0},${(k * d).toFixed(3)})`;
+      dctx.fillText(ch, c * cw, r * chh);
+    }
+  }
+
   let view = root.dataset.lens || "all";
   window.AP1Scene = { setView: (v) => { view = v; } };
 
@@ -376,6 +408,10 @@ function build() {
     pGeo.attributes.color.needsUpdate = true;
 
     renderer.render(scene, camera);
+    const dz = smooth(0.925, 0.985, p);
+    canvas.style.opacity = dz > 0 ? (1 - dz * 0.9).toFixed(3) : "";
+    if (dz > 0.002) { dissolve(dz); digits.style.opacity = "1"; }
+    else if (digits.style.opacity !== "0") { digits.style.opacity = "0"; }
 
     /* DOM text */
     chaps.forEach((c) => {
