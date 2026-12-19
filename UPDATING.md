@@ -1,0 +1,86 @@
+# Updating the site
+
+Almost everything on the page comes from one file: **`content.js`**.
+Edit it, commit, and GitHub Pages publishes the change about a minute later.
+
+> Editing on the `main` branch goes live. To try something first, make a branch, or ask Claude to do it and show you a preview.
+
+## Quickest way (no tools needed)
+
+1. Open `content.js` on github.com and click the pencil icon.
+2. Copy a template below into the right list, fill it in.
+3. Keep every item's commas: each `{ ... }` is followed by a comma, except the last one in a list.
+4. Click **Commit changes**.
+
+## Add something to "Now building"
+
+Put it at the top of `building: [` so the newest shows first.
+
+```js
+{
+  title: "Project name",
+  side: "cs",                    // "cs", "bba" or "both"
+  show: "all tech",              // views: "all", "tech" (Engineer), "biz" (Business)
+  status: "In progress",         // anything with "Live" in it gets a green dot
+  what: "One sentence on what it is.",
+  mine: "One sentence on what you did (or leave as \"\").",
+  tags: ["Python", "C++"],
+  links: [["GitHub", "https://github.com/..."]]
+},
+```
+
+## Add a project
+
+Add to `projects: [`. Leave `fig` and `figBiz` as `""` unless Claude has drawn a figure for it.
+
+```js
+{
+  id: "short-id", side: "cs", show: "all tech",
+  fig: "", figBiz: "", caption: "", figAlt: "",
+  meta: "~/repo-name · Hackathon or context · 2027",
+  title: "Project Name",
+  params: [
+    ["What you measured", "The number", "Under what conditions"]
+  ],
+  facts: [
+    ["What it does", "Two sentences."],
+    ["My part", "What you personally built."]
+  ],
+  stack: ["TypeScript", "React"],
+  links: [["GitHub", "https://github.com/..."], ["Devpost", "https://devpost.com/..."]]
+},
+```
+
+## Add a job or role
+
+Add to `experience: [` (or `leadership: [`), newest first.
+
+```js
+{
+  when: "2027", side: "bba", show: "all biz", tag: "BBA",
+  title: "Role, Company", org: "Team or location",
+  bullets: [
+    ["What you did, with a number.", ""],
+    ["A bullet that only shows in Business view.", "all biz"]
+  ]
+},
+```
+
+## Change links
+
+`socials` (your own accounts) and `channel` (ashwa.builds) are at the bottom of `content.js`.
+
+## Things that live elsewhere
+
+| What | Where |
+| --- | --- |
+| The 3D chip's blocks | `die.js` (ask Claude: the camera shots in `chip.js` depend on the layout) |
+| The scroll chapters over the chip | `index.html`, the `chap` blocks near the top |
+| Highlights, key figures, About text | `index.html`, the `sheet` section |
+| Resume | replace `resume.pdf` |
+| Search and preview text | the `<head>` of `index.html`, plus `llms.txt` |
+
+## Rules for this site
+
+- Only true facts with real numbers. No em dashes.
+- Team results stay credited to the team.

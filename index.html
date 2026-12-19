@@ -71,7 +71,11 @@
     ],
     "sameAs": [
       "https://www.linkedin.com/in/ashwathram-prathap/",
-      "https://github.com/ashwathram-prathap"
+      "https://github.com/ashwathram-prathap",
+      "https://x.com/ashwaprathap",
+      "https://x.com/ashwabuilds",
+      "https://www.tiktok.com/@ashwa.builds",
+      "https://www.instagram.com/ashwa.builds/"
     ]
   }
 }
@@ -95,7 +99,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Tinos:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261219d">
+  <link rel="stylesheet" href="styles.css?v=20261219e">
   <link rel="modulepreload" href="vendor/three.module.min.js">
 </head>
 <body>
@@ -228,11 +232,11 @@
           <div><dt>Location</dt><dd>Waterloo, Ontario</dd></div>
           <div><dt>Docs</dt><dd><a href="resume.pdf">Resume (PDF)</a></dd></div>
           <div><dt>Contact</dt><dd><a href="mailto:prathapashwathram@gmail.com">prathapashwathram@gmail.com</a></dd></div>
-          <div><dt>Links</dt><dd><a href="https://github.com/ashwathram-prathap">GitHub</a> · <a href="https://www.linkedin.com/in/ashwathram-prathap/">LinkedIn</a></dd></div>
+          <div><dt>Links</dt><dd class="meta-links" data-render="socials"></dd></div>
         </dl>
       </header>
 
-      <div class="frame quotes-wrap" data-show="biz">
+      <div class="frame quotes-wrap" data-show="all biz">
         <dl class="quotes" aria-label="Business metrics">
           <div><dt>FRC SPONSORSHIP</dt><dd>$100K+</dd><span>Raised alongside teammates</span></div>
           <div><dt>BUDGET REQUEST</dt><dd>$4M<small>/yr</small></dd><span>Federal, over five years</span></div>
@@ -282,196 +286,24 @@
         </div>
       </section>
 
+      <section class="frame ds-sec block" aria-labelledby="building" data-key="building">
+        <div class="block-head"><h2 class="ds-h" id="building"><span class="ds-n index">3</span><span class="t-all">Now building</span><span class="t-cs">Active processes</span><span class="t-biz">Current ventures</span></h2></div>
+        <div class="block-body nb-grid" data-render="building"></div>
+      </section>
+
       <section class="frame ds-sec block" aria-labelledby="projects" data-key="projects">
         <div class="block-head"><h2 class="ds-h" id="projects"><span class="ds-n index">3</span><span class="t-all">Projects</span><span class="t-cs">Functional blocks</span><span class="t-biz">Portfolio</span></h2></div>
-        <div class="block-body">
-
-          <article class="fb project" data-side="cs" data-show="all tech" id="engine">
-            <figure class="fig"><canvas class="bp" data-fig="engine" role="img" aria-label="Diagram of the inference path as a stack: BPE tokenizer, grouped-query attention, KV cache and 4-bit Apple Metal kernels, with tokens rising through it"></canvas><figcaption class="mono">Fig. 3.1 · ENGINE.GPU · inference path</figcaption></figure>
-            <div class="fb-body">
-              <header class="project-head">
-                <p class="mono fb-id"><span class="side-tag">CS</span> 3.1 · ~/llm-engine · Built with Codex · 2026</p>
-                <h3>LLM Inference Engine</h3>
-              </header>
-              <table class="params">
-                <thead><tr><th>Parameter</th><th>Value</th><th>Conditions</th></tr></thead>
-                <tbody>
-                  <tr><td>Decode throughput</td><td>22.3 tok/s</td><td>Qwen2.5-7B, 4-bit</td></tr>
-                  <tr><td>Memory</td><td>4.09 GiB</td><td>Qwen2.5-7B, 4-bit</td></tr>
-                  <tr><td>Speed vs llama.cpp</td><td>82%</td><td>Byte-identical weights</td></tr>
-                  <tr><td>Weight bandwidth</td><td>29 → 97 GB/s</td><td>After a 4-bit GPU kernel fix (3.1x faster decode)</td></tr>
-                </tbody>
-              </table>
-              <dl class="facts">
-                <dt>What it is</dt>
-                <dd>A large language model inference engine built from scratch in C++20 and Apple Metal on my MacBook, by directing Codex AI coding agents. It runs GPT-2 and Qwen2.5 (0.5B and 7B), with a BPE tokenizer, KV cache, grouped-query attention and 4-bit quantization. Logits match Hugging Face.</dd>
-              </dl>
-              <footer class="project-foot"><ul class="chips" aria-label="Stack"><li>C++20</li><li>Apple Metal</li><li>Codex</li></ul></footer>
-            </div>
-          </article>
-
-          <article class="fb project project-bridge" data-side="both" data-show="all tech biz" id="tracker">
-            <figure class="fig"><canvas class="bp" data-fig="pipeline" data-fig-biz="funnel" role="img" aria-label="Diagram: 53 source pages become 567 evidence rows, pass a schema validator and 125 tests, and build an offline map site, an Excel workbook and a brief"></canvas><figcaption class="mono">Fig. 3.2 · DC.TRACKER · evidence pipeline</figcaption></figure>
-            <div class="fb-body">
-              <header class="project-head">
-                <p class="mono fb-id"><span class="side-tag">CS × BBA</span> 3.2 · Built with Codex · 2026</p>
-                <h3>Canadian Data Centre Deal Tracker</h3>
-              </header>
-              <p class="bridge-note">Where the two degrees meet: deal research built like software.</p>
-              <table class="params">
-                <thead><tr><th>Parameter</th><th>Value</th><th>Conditions</th></tr></thead>
-                <tbody>
-                  <tr><td>Projects</td><td>40</td><td>Across 5 provinces</td></tr>
-                  <tr><td>Deals</td><td>17</td><td>Each backed by a source quote</td></tr>
-                  <tr><td>Evidence rows</td><td>567</td><td>All matched to 53 source pages by a Python checker</td></tr>
-                  <tr><td>Tests</td><td>125</td><td>Plus a schema validator, gating one build</td></tr>
-                </tbody>
-              </table>
-              <dl class="facts">
-                <dt>Build</dt>
-                <dd>One build outputs an offline map site, an Excel workbook and a brief.</dd>
-              </dl>
-              <footer class="project-foot"><ul class="chips" aria-label="Stack"><li>Python</li><li>pytest</li><li>JavaScript</li><li>Codex</li></ul><a class="text-link" href="https://ashwathram.ca/dc-deal-tracker/site/">Live demo</a></footer>
-            </div>
-          </article>
-
-          <article class="fb project" data-side="cs" data-show="all tech" id="unimate">
-            <figure class="fig"><canvas class="bp" data-fig="voice" role="img" aria-label="Diagram: a voice waveform becomes a list of tasks and constraints, ranked into Now, Next and Can wait"></canvas><figcaption class="mono">Fig. 3.3 · UNIMATE.NPU · voice to plan</figcaption></figure>
-            <div class="fb-body">
-              <header class="project-head">
-                <p class="mono fb-id"><span class="side-tag">CS</span> 3.3 · ~/unimate · Pivot Hacks 2026 · Team of 4 · 12 hours</p>
-                <h3>UniMate</h3>
-              </header>
-              <table class="params">
-                <thead><tr><th>Parameter</th><th>Value</th><th>Conditions</th></tr></thead>
-                <tbody>
-                  <tr><td>Plan time</td><td>28 s → 4 s</td><td>Team result, through 4 forced pivots</td></tr>
-                  <tr><td>Constraints ranked</td><td>6+</td><td>With a deterministic fallback</td></tr>
-                  <tr><td>Awards</td><td>2</td><td>Best Use of Snowflake, Best Use of Backboard.io</td></tr>
-                </tbody>
-              </table>
-              <dl class="facts">
-                <dt>What it does</dt>
-                <dd>A voice-first planner for overloaded students, shipped as a mobile app and Chrome extension. You talk through your day; it pulls out tasks and constraints and tells you the one thing to do now, what's next and what can wait.</dd>
-                <dt>My part</dt>
-                <dd>Co-led the team of 4 and built the whole Chrome extension.</dd>
-              </dl>
-              <footer class="project-foot"><ul class="chips" aria-label="Stack"><li>TypeScript</li><li>Node.js</li><li>Snowflake Cortex</li><li>ElevenLabs</li></ul><a class="text-link" href="https://devpost.com/software/unimate-iu6ye8">Devpost</a></footer>
-            </div>
-          </article>
-
-          <article class="fb project" data-side="both" data-show="all tech biz" id="sidecall">
-            <figure class="fig"><canvas class="bp" data-fig="graph" data-fig-biz="screen" role="img" aria-label="Diagram: a breached vendor login linked to portfolio companies; the sister companies that share it are flagged and their payments held until a controller verifies"></canvas><figcaption class="mono">Fig. 3.4 · SIDECALL.SEC · breach graph</figcaption></figure>
-            <div class="fb-body">
-              <header class="project-head">
-                <p class="mono fb-id"><span class="side-tag">CS × BBA</span> 3.4 · Cal Hacks 13.0 · UC Berkeley · Team of 4 · 2026</p>
-                <h3>Sidecall</h3>
-              </header>
-              <table class="params">
-                <thead><tr><th>Parameter</th><th>Value</th><th>Conditions</th></tr></thead>
-                <tbody>
-                  <tr><td>Misses / false holds</td><td>0 / 0</td><td>Across 18 test scenarios</td></tr>
-                  <tr><td>Report size</td><td>304 payments</td><td>Across 303 companies, about 1.4 s</td></tr>
-                </tbody>
-              </table>
-              <dl class="facts">
-                <dt>What it does</dt>
-                <dd>Breach response for private-equity portfolios. Flags sister companies that share a breached vendor login and holds at-risk payments until a controller verifies them. Claude drafts the alerts; holds stay rule-based.</dd>
-              </dl>
-              <footer class="project-foot"><ul class="chips" aria-label="Stack"><li>Convex</li><li>React</li><li>TypeScript</li><li>Claude</li></ul><a class="text-link" href="https://devpost.com/software/sidecall">Devpost</a></footer>
-            </div>
-          </article>
-
-          <article class="fb project fb-plain" data-side="cs" data-show="all tech" id="cube">
-            <figure class="fig"><canvas class="bp" data-fig="cube" role="img" aria-label="Wireframe of a cube balancing on one corner with three reaction wheels, an IMU and an STM32F411"></canvas><figcaption class="mono">Fig. 3.5 · CUBE.IMU · balancing on a corner</figcaption></figure>
-            <div class="fb-body">
-              <header class="project-head">
-                <p class="mono fb-id"><span class="side-tag">CS</span> 3.5 · ~/balancing-cube · With a partner · <span class="wip">In progress</span></p>
-                <h3>Reaction-Wheel Balancing Cube</h3>
-              </header>
-              <table class="params">
-                <thead><tr><th>Parameter</th><th>Value</th><th>Conditions</th></tr></thead>
-                <tbody>
-                  <tr><td>First prototype</td><td>4 days</td><td>Arduino</td></tr>
-                  <tr><td>Attitude filter</td><td>500 Hz</td><td>STM32F411 port, hardware-timed loop</td></tr>
-                  <tr><td>State-feedback control</td><td>200 Hz</td><td>STM32F411 port</td></tr>
-                </tbody>
-              </table>
-              <dl class="facts">
-                <dt>What it does</dt>
-                <dd>A cube that balances on its corner using three reaction wheels, as a first step toward building a UAV from scratch.</dd>
-                <dt>My part</dt>
-                <dd>I wrote the original Arduino control code (IMU reads, quaternion orientation math, PID loop); my partner did the CAD. Now redesigning the flywheel and brackets and learning PCB design.</dd>
-              </dl>
-              <footer class="project-foot"><ul class="chips" aria-label="Stack"><li>Arduino C++</li><li>STM32</li><li>IMU</li></ul></footer>
-            </div>
-          </article>
-        </div>
+        <div class="block-body" data-render="projects"><noscript><p>Turn on JavaScript to see project details, or read the <a href="resume.pdf">resume</a>.</p></noscript></div>
       </section>
 
       <section class="frame ds-sec block" aria-labelledby="experience" data-key="experience">
         <div class="block-head"><h2 class="ds-h" id="experience"><span class="ds-n index">4</span><span class="t-all">Experience</span><span class="t-cs">Revision history</span><span class="t-biz">Track record</span></h2></div>
-        <div class="block-body">
-          <table class="revs">
-            <thead><tr><th>Revision</th><th>Role</th><th>Changes</th></tr></thead>
-            <tbody>
-              <tr class="row" data-side="both" data-show="all tech biz">
-                <td class="mono">2024 to 2026</td>
-                <td><h3>Team Lead &amp; Business Lead, FIRST Robotics Competition</h3><p class="org"><span class="side-tag">CS × BBA</span> Bishop P. F. Reding CSS, Milton</p></td>
-                <td><ul>
-                  <li data-show="all biz">Raised over $100,000 alongside teammates for build, travel and competitions.</li>
-                  <li data-show="all biz">Ran a 12-student business team: sponsor outreach, cold-calling training and in-kind sponsorships.</li>
-                  <li>Led the full team and directed development of the robot's autonomous driving routines for competition matches.</li>
-                </ul></td>
-              </tr>
-              <tr class="row" data-side="bba" data-show="all biz">
-                <td class="mono">2025 to 2026</td>
-                <td><h3>Social Media &amp; Marketing Consultant</h3><p class="org"><span class="side-tag">BBA</span> Zebra Canada</p></td>
-                <td><ul>
-                  <li>Analyzed audience segmentation, A/B test and return on ad spend data to sharpen ad targeting.</li>
-                  <li>Set up a marketing venture running Gen Z-focused campaigns for medium-to-large businesses.</li>
-                </ul></td>
-              </tr>
-              <tr class="row" data-side="bba" data-show="all biz">
-                <td class="mono">2025</td>
-                <td><h3>Policy &amp; Communications Intern</h3><p class="org"><span class="side-tag">BBA</span> Office of the Member of Parliament, Milton</p></td>
-                <td><ul>
-                  <li>Drafted an urgent federal budget request seeking $4M a year over five years.</li>
-                  <li>Researched the traffic, emissions and labour impacts of a contested CN logistics hub, and created 30+ social posts for constituents.</li>
-                </ul></td>
-              </tr>
-              <tr class="row" data-side="both" data-show="all biz">
-                <td class="mono">2021 to 2024</td>
-                <td><h3>Taekwondo Instructor</h3><p class="org"><span class="side-tag">3rd Dan</span> Top Level Taekwondo &amp; Martial Arts Academy</p></td>
-                <td><ul><li>Taught students aged 5 to 50, from one-on-one sessions to classes of about 30, including students with special needs.</li></ul></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+        <div class="block-body" data-render="experience"></div>
       </section>
 
       <section class="frame ds-sec block" aria-labelledby="leadership" data-key="leadership" data-show="all biz">
         <div class="block-head"><h2 class="ds-h" id="leadership"><span class="ds-n index">5</span><span class="t-all">Leadership</span><span class="t-cs">Leadership</span><span class="t-biz">Leadership</span></h2></div>
-        <div class="block-body">
-          <table class="revs">
-            <thead><tr><th>Revision</th><th>Role</th><th>Changes</th></tr></thead>
-            <tbody>
-              <tr class="row" data-side="bba">
-                <td class="mono">2024 to 2026</td>
-                <td><h3>Founder &amp; President, Student Business &amp; Finance Association</h3><p class="org"><span class="side-tag">BBA</span> Oakville and Milton</p></td>
-                <td><ul>
-                  <li>Started an inter-school business association and grew it into multiple chapters of 30+ members.</li>
-                  <li>Directed a three-person leadership team running business and soft-skills workshops for Grade 9 and elementary students.</li>
-                </ul></td>
-              </tr>
-              <tr class="row" data-side="bba">
-                <td class="mono">2024 to 2026</td>
-                <td><h3>Lead Senator &amp; Human Rights Council Chair</h3><p class="org"><span class="side-tag">BBA</span> Halton Catholic District School Board Student Senate</p></td>
-                <td><ul><li>Chaired the Human Rights &amp; Equity Council for a 36,000-student board and worked with 12+ senators to upgrade a board-wide special education program.</li></ul></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+        <div class="block-body" data-render="leadership"></div>
       </section>
 
       <section class="frame ds-sec block" aria-labelledby="skills" data-key="skills">
@@ -524,8 +356,18 @@
             <button class="btn copy" type="button" data-copy="prathapashwathram@gmail.com" hidden>Copy</button>
             <a class="btn" href="resume.pdf">Resume</a>
           </div>
+          <p class="mono order-links"><span data-render="socials"></span></p>
+          <p class="mono order-links" data-render="channel"></p>
         </div>
       </section>
+    </div>
+
+    <div class="dock" id="dock" role="group" aria-label="Switch how this page reads">
+      <span class="dock-label mono">View as</span>
+      <button type="button" class="dock-btn" data-lens="tech"><i class="dk-cs"></i>Engineer</button>
+      <button type="button" class="dock-btn" data-lens="all"><i class="dk-all"></i>Both</button>
+      <button type="button" class="dock-btn" data-lens="biz"><i class="dk-bba"></i>Business</button>
+      <span class="dock-tip mono" id="dock-tip" hidden>Same page, three readings. Try one.</span>
     </div>
 
     <div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="Command menu" hidden>
@@ -546,15 +388,14 @@
       <a href="https://cs.uwatering.com/#https://ashwathram.ca?nav=next" aria-label="Next site in the Waterloo CS webring">→</a>
     </nav>
     </div>
-    <p class="mono">
-      <a href="https://github.com/ashwathram-prathap">GitHub</a>
-      <a href="https://www.linkedin.com/in/ashwathram-prathap/">LinkedIn</a>
-      <a href="resume.pdf">Resume</a>
-    </p>
+    <p class="mono foot-links"><span data-render="socials"></span><a href="resume.pdf">Resume</a></p>
+    <p class="mono foot-links" data-render="channel"></p>
   </footer>
 
+  <script src="content.js?v=20261219e"></script>
+  <script src="render.js?v=20261219e"></script>
   <script src="die.js?v=20261219b"></script>
-  <script src="figures.js?v=20261219d" defer></script>
+  <script src="figures.js?v=20261219e" defer></script>
   <script>
     /* The still die: shown when motion is reduced or 3D can't run */
     (function () {
@@ -575,9 +416,9 @@
       /* The lens: Both worlds, Engineer (Waterloo CS) or Business (Laurier BBA).
          It filters and reorders the page, and the URL (?view=engineering / ?view=business) can be shared */
       var ORDER = {
-        all: ["projects", "experience", "leadership", "skills", "activity", "education"],
-        tech: ["projects", "activity", "skills", "experience", "education"],
-        biz: ["experience", "leadership", "projects", "skills", "education"]
+        all: ["building", "projects", "experience", "leadership", "skills", "activity", "education"],
+        tech: ["building", "projects", "activity", "skills", "experience", "education"],
+        biz: ["building", "experience", "leadership", "projects", "skills", "education"]
       };
       var NAMES = { all: "both worlds", tech: "the engineering view", biz: "the business view" };
       var main = document.getElementById("main");
@@ -601,6 +442,7 @@
       function apply(lens, push) {
         root.dataset.lens = lens;
         buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.lens === lens)); });
+        document.querySelectorAll(".dock-btn").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.lens === lens)); });
         arrange(lens);
         if (window.AP1Scene) window.AP1Scene.setView(lens);
         if (window.drawMeter) window.drawMeter();
@@ -782,6 +624,33 @@
           .catch(function () {});
       })();
 
+      /* ---------- View dock: always in reach once you're in the sheet ---------- */
+      (function () {
+        var dock = document.getElementById("dock"), sheet = document.querySelector(".sheet"), tip = document.getElementById("dock-tip");
+        if (!dock || !sheet) return;
+        dock.querySelectorAll(".dock-btn").forEach(function (b) {
+          b.setAttribute("aria-pressed", String(b.dataset.lens === root.dataset.lens));
+          b.addEventListener("click", function () {
+            var target = document.querySelector('.lens-compact .lens-btn[data-lens="' + b.dataset.lens + '"]');
+            if (target) target.click();
+            if (tip) tip.hidden = true;
+          });
+        });
+        var shown = false, tipped = false;
+        try { tipped = localStorage.getItem("dock-tip") === "1"; } catch (e) {}
+        function check() {
+          var r = sheet.getBoundingClientRect(), on = r.top < window.innerHeight * 0.55 && r.bottom > window.innerHeight * 0.4;
+          if (on !== shown) { shown = on; dock.classList.toggle("on", on); }
+          if (on && !tipped && tip) {
+            tipped = true; tip.hidden = false;
+            try { localStorage.setItem("dock-tip", "1"); } catch (e) {}
+            setTimeout(function () { tip.hidden = true; }, 6000);
+          }
+        }
+        window.addEventListener("scroll", check, { passive: true });
+        check();
+      })();
+
       /* ---------- BBA terminal ---------- */
       (function () {
         var tr = document.getElementById("ticker-track");
@@ -862,6 +731,7 @@
           ["Section", "Leadership", go("#leadership")], ["Section", "Pin configuration (skills)", go("#skills")],
           ["Section", "Package information (education)", go("#education")], ["Section", "Ordering information (contact)", go("#contact")],
           ["Section", "Back to the chip", go("#top")],
+          ["Section", "Now building", go("#building")], ["Project", "market-sim (with Caleb Drapeau)", open("https://github.com/ashwathram-prathap/market-sim")], ["Project", "Dibs", open("https://dibs.here")], ["Link", "ashwa.builds on TikTok", open("https://www.tiktok.com/@ashwa.builds")], ["Link", "X: @ashwaprathap", open("https://x.com/ashwaprathap")],
           ["Project", "LLM Inference Engine", go("#engine")], ["Project", "Canadian Data Centre Deal Tracker", go("#tracker")],
           ["Project", "UniMate", go("#unimate")], ["Project", "Sidecall", go("#sidecall")], ["Project", "Reaction-Wheel Balancing Cube", go("#cube")],
           ["Link", "Resume (PDF)", open("resume.pdf")], ["Link", "Email Ashwathram", open("mailto:prathapashwathram@gmail.com")],

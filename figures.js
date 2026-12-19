@@ -342,10 +342,11 @@
   function boot() {
     var root = document.documentElement;
     document.querySelectorAll("canvas.bp").forEach(function (c) {
-      if (!DRAW[c.dataset.fig]) return;
+      var base = DRAW[c.dataset.fig] || BIZ[c.dataset.fig];
+      if (!base) return;
       figs.push({ c: c, on: false, fn: function (cv, t) {
-        var b = root.dataset.lens === "biz" && c.dataset.figBiz && BIZ[c.dataset.figBiz];
-        (b || DRAW[c.dataset.fig])(cv, t);
+        var b = !c.dataset.fixed && root.dataset.lens === "biz" && c.dataset.figBiz && BIZ[c.dataset.figBiz];
+        (b || base)(cv, t);
       } });
     });
     if (!figs.length) return;
