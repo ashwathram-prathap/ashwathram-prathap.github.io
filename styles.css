@@ -333,8 +333,8 @@ kbd { font-family: var(--mono); font-size: 0.68rem; padding: 0.05rem 0.35rem; bo
 
 /* Activity */
 .heat-scroll { overflow-x: auto; padding: 1.2rem; border: 1px solid var(--line); background: rgba(6, 9, 16, 0.82); }
-.heat { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 11px); gap: 3px; width: max-content; }
-.heat-cell, .heat-pad { width: 11px; height: 11px; }
+.heat { display: grid; grid-auto-flow: column; grid-template-columns: repeat(var(--weeks, 53), minmax(9px, 1fr)); grid-template-rows: repeat(7, auto); gap: clamp(2px, 0.3vw, 4px); width: 100%; min-width: calc(var(--weeks, 53) * 11px); }
+.heat-cell, .heat-pad { aspect-ratio: 1; border-radius: 2px; }
 .heat-cell { background: rgba(160, 185, 230, 0.08); }
 .heat-cell.l1 { background: #4A3A10; } .heat-cell.l2 { background: #7A5E14; } .heat-cell.l3 { background: #B88A1C; } .heat-cell.l4 { background: #E5B42B; }
 .heat-note { margin: 0.7rem 0 0; color: var(--ink-3); }
