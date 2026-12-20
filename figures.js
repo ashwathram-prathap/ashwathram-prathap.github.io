@@ -295,7 +295,7 @@
   /* Sidecall as a risk screen */
   BIZ.screen = function (c, t) {
     var o = setup(c), g = o.g, w = o.w, h = o.h;
-    term(g, "Breach risk screen · PE portfolio", 14, 18, { size: 10, a: 0.7 });
+    term(g, "Sample review screen · illustrative", 14, 18, { size: 10, a: 0.7 });
     var cols = Math.floor((w - 28) / 14), rows = Math.floor((h - 120) / 14), n = 0, total = Math.min(303, cols * rows);
     var scan = (t * 60) % (total + 40);
     for (var r = 0; r < rows; r++) for (var cI = 0; cI < cols; cI++) {
@@ -307,14 +307,13 @@
     }
     var y0 = h - 70;
     g.strokeStyle = AMB + "0.3)"; g.beginPath(); g.moveTo(14, y0); g.lineTo(w - 14, y0); g.stroke();
-    var stats = [["Companies", "303"], ["Payments held", "304"], ["Time", "~1.4 s"], ["Misses", "0"], ["False holds", "0"]];
+    var stats = [["Companies", "303"], ["Payments screened", "304"], ["Time", "~1.4 s"], ["Misses*", "0"], ["False holds*", "0"]];
     var cw = (w - 28) / stats.length;
     stats.forEach(function (s, i) {
       term(g, s[0], 14 + i * cw, y0 + 18, { size: 9, a: 0.6 });
-      term(g, s[1], 14 + i * cw, y0 + 38, { size: 14, weight: 600, color: (s[0] === "Misses" || s[0] === "False holds") ? GRN + "1)" : undefined });
+      term(g, s[1], 14 + i * cw, y0 + 38, { size: 14, weight: 600, color: (/\*$/.test(s[0])) ? GRN + "1)" : undefined });
     });
-    term(g, "18 scenarios", w - 14, 18, { size: 10, align: "right", color: GRN + "1)" });
-    term(g, "\u25A0 = one company screened · stress-test report", 14, h - 14, { size: 9, a: 0.55 });
+    term(g, "\u25A0 = one company screened in the stress test · *across 18 test scenarios", 14, h - 14, { size: 9, a: 0.55 });
   };
 
   /* claude-career-os: chats -> update files -> daily merge -> state -> dashboard -> chats */
@@ -447,26 +446,50 @@
 
   var figs = [];
   function boot() {
-    var root = document.documentElement;
     document.querySelectorAll("canvas.bp").forEach(function (c) {
       var base = DRAW[c.dataset.fig] || BIZ[c.dataset.fig];
       if (!base) return;
-      figs.push({ c: c, on: false, fn: function (cv, t) {
-        var b = !c.dataset.fixed && root.dataset.lens === "biz" && c.dataset.figBiz && BIZ[c.dataset.figBiz];
-        (b || base)(cv, t);
-      } });
+      figs.push({ c: c, on: false, since: 0, hover: false, fn: function (cv, t) { base(cv, t); } });
     });
     if (!figs.length) return;
     if ("IntersectionObserver" in window) {
-      var io = new IntersectionObserver(function (items) { items.forEach(function (it) { figs.forEach(function (f) { if (f.c === it.target) f.on = it.isIntersecting; }); }); }, { rootMargin: "80px" });
+      var io = new IntersectionObserver(function (items) {
+        items.forEach(function (it) { figs.forEach(function (f) {
+          if (f.c !== it.target) return;
+          if (it.isIntersecting && !f.on) f.since = performance.now();
+          f.on = it.isIntersecting;
+          if (f.on) { drawOne(f, performance.now()); kick(); }
+        }); });
+      }, { rootMargin: "80px" });
       figs.forEach(function (f) { io.observe(f.c); });
     } else figs.forEach(function (f) { f.on = true; });
-    function drawAll(now) { figs.forEach(function (f) { if ((f.on || calm) && f.c.offsetParent !== null) f.fn(f.c, calm ? 2 : now / 1000); }); }
+    /* Each drawing animates for a while after it comes into view (or while pointed at), then holds a still
+       frame. Nothing loops forever, and nothing draws while off screen or in a hidden tab. */
+    var RUN = 14000, running = false, last = 0;
+    function drawOne(f, now) { if (f.c.offsetParent !== null) f.fn(f.c, calm ? 2 : now / 1000); }
+    function drawAll(now) { figs.forEach(function (f) { if (f.on || calm) drawOne(f, now); }); }
+    function live(f, now) { return f.on && (f.hover || now - f.since < RUN); }
+    function loop(now) {
+      if (document.hidden) { running = false; return; }
+      var any = false;
+      if (now - last > 33) { last = now; figs.forEach(function (f) { if (live(f, now)) { any = true; drawOne(f, now); } }); }
+      else any = figs.some(function (f) { return live(f, now); });
+      if (any) requestAnimationFrame(loop); else running = false;
+    }
+    function kick() { if (!calm && !running) { running = true; requestAnimationFrame(loop); } }
+    figs.forEach(function (f) {
+      var host = f.c.closest("figure, article") || f.c;
+      host.addEventListener("pointerenter", function () { f.hover = true; kick(); });
+      host.addEventListener("pointerleave", function () { f.hover = false; });
+    });
     window.addEventListener("resize", function () { drawAll(performance.now()); });
     window.addEventListener("ap1:view", function () { setTimeout(function () { drawAll(performance.now()); }, 30); });
+    window.addEventListener("ap1:figs", function () { drawAll(performance.now()); });
+    document.addEventListener("visibilitychange", function () { if (!document.hidden) kick(); });
+    window.AP1Figs = { redraw: function () { drawAll(performance.now()); } };
     if (calm) { drawAll(0); return; }
-    var last = 0;
-    (function loop(now) { if (now - last > 33) { last = now; drawAll(now); } requestAnimationFrame(loop); })(0);
+    drawAll(performance.now());
+    kick();
   }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(boot); else boot();
 })();

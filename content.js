@@ -8,9 +8,38 @@
           "both" = needs both
    show:  which views it appears in: "all", "tech" (Engineer), "biz" (Business).
           Write them separated by spaces, e.g. "all tech".
+   Shared facts (benchmark, tracker snapshot) live in `facts` at the top so the
+   3D chapters, project entries and summaries all quote the same numbers.
    ============================================================================ */
 
 window.SITE = {
+
+  /* ---------- Shared facts: one source for every place a number appears ---------- */
+  facts: {
+    engine: { model: "Qwen2.5-7B", precision: "4-bit", throughput: "22.3", memory: "4.09 GiB", relative: "82%", before: 29, after: 97, speedup: "3.1×" },
+    tracker: {
+      url: "https://ashwathram.ca/dc-deal-tracker/site/", build: "30 Nov 2026", checked: "16 Nov 2026",
+      projects: 40, deals: 17, provinces: 5, rows: 567, sources: 53, tests: 125,
+      record: { name: "eStruxture CAL-3", id: "P001", place: "Rocky View County, Alberta",
+        design: "90 MW", computing: "70 MW",
+        why: "Same facility, two scopes: the design rating covers the whole building, and 70 MW of it is available to computing equipment.",
+        source: ["Government of Alberta major projects record", "https://majorprojects.alberta.ca/details/eStruxture-CAL-3-Data-Centre/11416"] }
+    },
+    resumes: { all: "resume.pdf", tech: "resume.pdf", biz: "resume-business.pdf" },
+    email: "prathapashwathram@gmail.com"
+  },
+
+  /* ---------- Selected work index at the top of the datasheet ----------
+     [die block label, what it points at, anchor, views] */
+  index: [
+    ["ENGINE.GPU", "22.3 tokens/s on a MacBook", "#engine", "all tech", "cs"],
+    ["DC.TRACKER", "follow a number to its source", "#tracker", "all tech biz", "both"],
+    ["FRC.FUND", "$100K+ team sponsorship", "#frc", "all biz", "bba"],
+    ["UNIMATE.NPU", "two sponsor awards", "#unimate", "all tech", "cs"],
+    ["CUBE.IMU", "balancing on a corner", "#cube", "all tech", "cs"],
+    ["POLICY.BUDGET", "a $4M/yr request, drafted", "#mp-office", "biz", "bba"],
+    ["CAREER.OS", "the system behind my search", "#careeros", "all tech biz", "both"]
+  ],
 
   /* ---------- Now building (newest first) ---------- */
   building: [
@@ -20,8 +49,8 @@ window.SITE = {
       side: "both",
       show: "all tech biz",
       status: "In progress",
-      what: "A market-making and options simulator, built in public with Caleb Drapeau.",
-      mine: "I'm hand-writing the C++ order book and matching engine; Caleb builds the Python pricing, hedging and risk side.",
+      what: "A market-making and options simulator, built in public with Caleb Drapeau. The drawing is an illustrative order book, not live data.",
+      mine: "I'm hand-writing the C++ order book and matching engine. Caleb owns the Python pricing, hedging and risk side.",
       tags: ["C++", "Python", "Quant"],
       links: [["GitHub", "https://github.com/ashwathram-prathap/market-sim"]]
     },
@@ -31,7 +60,7 @@ window.SITE = {
       side: "cs",
       show: "all tech",
       status: "Live",
-      what: "A daily web game: one category drops at 9 PM ET, and each answer can be claimed by one person worldwide, first come first served.",
+      what: "At 9 PM ET a category drops. Each answer can belong to one person worldwide.",
       mine: "Built in 72 hours with Codex and Claude.",
       tags: ["Web", "Cloudflare", "Codex"],
       links: [["Play", "https://dibs.here"]]
@@ -41,20 +70,29 @@ window.SITE = {
       fig: "channel",
       side: "both",
       show: "all tech biz",
-      status: "Posting from January 2027",
-      what: "My build-in-public channel: hard tech, explained quickly, plus conversations with people building things.",
-      mine: "Testing an AI edit pipeline: Whisper and FFmpeg prep the footage, Claude cuts, grades and captions on the DaVinci Resolve timeline through a Lua bridge I set up, and I review every edit. A research loop turns reference reels into my next script and shot list.",
+      status: "Starting January 2027",
+      what: "Short videos about hard tech, explained quickly, and conversations with people building things. On Instagram, TikTok and X. Nothing posted yet.",
+      mine: "The edit pipeline is part of the experiment.",
+      more: "Whisper and FFmpeg prep the footage. Claude cuts, grades and captions on the DaVinci Resolve timeline through a Lua bridge I set up inside Resolve, and I review every edit. A research loop I'm testing breaks reference reels into hooks, pacing and structure, then into my next script and shot list.",
       tags: ["Claude", "DaVinci Resolve", "Lua", "Whisper", "FFmpeg"],
-      links: [["TikTok", "https://www.tiktok.com/@ashwa.builds"], ["X", "https://x.com/ashwabuilds"], ["Instagram", "https://www.instagram.com/ashwa.builds/"], ["Email", "mailto:ashwa.builds@gmail.com"]]
+      links: [["Instagram", "https://www.instagram.com/ashwa.builds/"], ["TikTok", "https://www.tiktok.com/@ashwa.builds"], ["X", "https://x.com/ashwabuilds"], ["Channel email", "mailto:ashwa.builds@gmail.com"]]
     }
   ],
 
   /* ---------- Projects ----------
-     fig:    the blueprint drawing ("engine", "pipeline", "voice", "graph", "cube"), or "" for none
-     figBiz: a business chart shown in Business and Both views ("funnel", "screen"), or "" for none */
+     size:    "feature" (large drawing) or "" (compact entry)
+     summary: what I did, in one sentence; shown before the drawing on phones
+     lead:    [value, unit, conditions] the one piece of evidence to see first
+     fig:     the blueprint drawing ("engine", "pipeline", "voice", "graph", "cube", "os"), or "" for none
+     figBiz:  a second figure for the Business view ("record", "screen"), or "" for none
+     order:   position per view, lowest first: { all, tech, biz } */
   projects: [
     {
-      id: "engine", side: "cs", show: "all tech",
+      id: "engine", side: "cs", show: "all tech", size: "feature", order: { all: 1, tech: 1, biz: 9 },
+      summary: "I directed Codex agents to build a language-model inference engine from scratch in C++20 and Apple Metal, and it runs a 7B model on my MacBook.",
+      lead: ["22.3", "tokens/s", "Qwen2.5-7B · 4-bit decode · project measurement"],
+      bars: { label: "Weight bandwidth, before and after the 4-bit kernel fix", unit: "GB/s", before: 29, after: 97, note: "Reported separately: 3.1× faster decode after the same fix." },
+      detailsLabel: "Benchmark conditions",
       fig: "engine", figBiz: "", caption: "ENGINE.GPU · inference path",
       figAlt: "Diagram of the inference path as a stack: BPE tokenizer, grouped-query attention, KV cache and 4-bit Apple Metal kernels, with tokens rising through it",
       meta: "~/llm-engine · Built with Codex · 2026",
@@ -62,8 +100,9 @@ window.SITE = {
       params: [
         ["Decode throughput", "22.3 tok/s", "Qwen2.5-7B, 4-bit"],
         ["Memory", "4.09 GiB", "Qwen2.5-7B, 4-bit"],
-        ["Speed vs llama.cpp", "82%", "Byte-identical weights"],
-        ["Weight bandwidth", "29 → 97 GB/s", "After a 4-bit GPU kernel fix (3.1x faster decode)"]
+        ["Throughput vs llama.cpp", "82%", "Of llama.cpp's decode throughput, byte-identical weights (not 82% faster)"],
+        ["Weight bandwidth", "29 → 97 GB/s", "After a 4-bit GPU kernel fix"],
+        ["Decode speed-up", "3.1×", "Reported for the same kernel fix"]
       ],
       facts: [
         ["What it is", "A large language model inference engine built from scratch in C++20 and Apple Metal on my MacBook, by directing Codex AI coding agents. It runs GPT-2 and Qwen2.5 (0.5B and 7B), with a BPE tokenizer, KV cache, grouped-query attention and 4-bit quantization. Logits match Hugging Face."]
@@ -72,43 +111,50 @@ window.SITE = {
       links: []
     },
     {
-      id: "tracker", side: "both", show: "all tech biz",
-      fig: "pipeline", figBiz: "funnel", caption: "DC.TRACKER · evidence pipeline",
+      id: "tracker", side: "both", show: "all tech biz", size: "feature", order: { all: 2, tech: 4, biz: 1 },
+      summary: "Look up a Canadian data centre, see who backs it and follow any number to its source.",
+      lead: ["40", "projects", "17 deals · 5 provinces · build of 30 Nov 2026"],
+      detailsLabel: "Scope and checks",
+      figBizLabel: "A sourced record", figLabel: "Evidence pipeline",
+      fig: "pipeline", figBiz: "record", caption: "DC.TRACKER · evidence pipeline",
       figAlt: "Diagram: 53 source pages become 567 evidence rows, pass a schema validator and 125 tests, and build an offline map site, an Excel workbook and a brief",
       meta: "Built with Codex · 2026",
       title: "Canadian Data Centre Deal Tracker",
-      note: "Where the two degrees meet: deal research built like software.",
       params: [
-        ["Projects", "40", "Across 5 provinces"],
+        ["Projects", "40", "Across 5 provinces, build of 30 Nov 2026"],
         ["Deals", "17", "Each backed by a source quote"],
         ["Evidence rows", "567", "All matched to 53 source pages by a Python checker"],
         ["Tests", "125", "Plus a schema validator, gating one build"]
       ],
       facts: [["Build", "One build outputs an offline map site, an Excel workbook and a brief."]],
       stack: ["Python", "pytest", "JavaScript", "Codex"],
-      links: [["Live demo", "https://ashwathram.ca/dc-deal-tracker/site/"]]
+      links: [["Open the tracker", "https://ashwathram.ca/dc-deal-tracker/site/"]]
     },
     {
-      id: "careeros", side: "both", show: "all tech biz",
-      fig: "os", figBiz: "", caption: "CAREER.OS · one source of truth",
+      id: "careeros", side: "both", show: "all tech biz", order: { all: 6, tech: 6, biz: 3 },
+      summary: "I use one dashboard to keep my co-op applications, outreach and interview prep in sync, and I published the system as a template.",
+      lead: ["Claude drafts,", "I send", "Nothing goes out without my approval"],
+      detailsLabel: "How it's set up",
+      fig: "os", figBiz: "", caption: "CAREER.OS · update, merge, dashboard",
       figAlt: "Diagram: working chats write dated update files, a daily merge folds them into one state file, which refreshes a dashboard every chat reads first",
       meta: "~/claude-career-os · Open source · 2026",
       title: "claude-career-os",
-      note: "The system I run my own co-op search on, published as a template.",
       params: [
-        ["Custom skills", "9", "Applications, resume, outreach, posts and more"],
-        ["Scheduled tasks", "7", "All read-only toward the outside world"],
-        ["Sources of truth", "1", "Every chat reads the same dashboard first"]
+        ["Custom skills", "9", "Applications, résumé, outreach, posts and more"],
+        ["Scheduled tasks", "7", "Read-only: they gather and remind, never send"]
       ],
       facts: [
         ["What it is", "A career operating system built on a single Claude Project: applications, networking, competitions, interview prep, resume and website, run as chats, skills and scheduled tasks that share one source of truth."],
         ["Rules", "Statuses only move up with evidence (a confirmation email or sent-folder entry). Claude drafts; I send, submit and post. Nothing goes out without a human."]
       ],
       stack: ["Claude", "MCP connectors", "Markdown"],
-      links: [["GitHub", "https://github.com/ashwathram-prathap/claude-career-os"]]
+      links: [["Read the source", "https://github.com/ashwathram-prathap/claude-career-os"]]
     },
     {
-      id: "unimate", side: "cs", show: "all tech",
+      id: "unimate", side: "cs", show: "all tech", order: { all: 4, tech: 3, biz: 9 },
+      summary: "I co-led a four-person team at Pivot Hacks 2026 and built the Chrome extension for a voice planner in 12 hours.",
+      lead: ["2", "sponsor awards", "Best Use of Snowflake · Best Use of Backboard.io"],
+      detailsLabel: "Team results",
       fig: "voice", figBiz: "", caption: "UNIMATE.NPU · voice to plan",
       figAlt: "Diagram: a voice waveform becomes a list of tasks and constraints, ranked into Now, Next and Can wait",
       meta: "~/unimate · Pivot Hacks 2026 · Team of 4 · 12 hours",
@@ -123,37 +169,44 @@ window.SITE = {
         ["My part", "Co-led the team of 4 and built the whole Chrome extension."]
       ],
       stack: ["TypeScript", "Node.js", "Snowflake Cortex", "ElevenLabs"],
-      links: [["Devpost", "https://devpost.com/software/unimate-iu6ye8"]]
+      links: [["See the project on Devpost", "https://devpost.com/software/unimate-iu6ye8"]]
     },
     {
-      id: "sidecall", side: "both", show: "all tech biz",
+      id: "sidecall", side: "both", show: "all tech biz", order: { all: 5, tech: 5, biz: 2 },
+      summary: "Our Cal Hacks team built breach response for private-equity portfolios: when a shared vendor login leaks, related companies are flagged and payments wait for a human.",
+      lead: ["0 / 0", "misses / false holds", "Across 18 test scenarios"],
+      detailsLabel: "Test results",
+      figBizLabel: "Sample review screen", figLabel: "Breach graph",
       fig: "graph", figBiz: "screen", caption: "SIDECALL.SEC · breach graph",
       figAlt: "Diagram: a breached vendor login linked to portfolio companies; the sister companies that share it are flagged and their payments held until a controller verifies",
       meta: "Cal Hacks 13.0 · UC Berkeley · Team of 4 · 2026",
       title: "Sidecall",
       params: [
         ["Misses / false holds", "0 / 0", "Across 18 test scenarios"],
-        ["Report size", "304 payments", "Across 303 companies, about 1.4 s"]
+        ["Stress-test report", "304 payments", "Screened across 303 companies in about 1.4 s"]
       ],
-      facts: [["What it does", "Breach response for private-equity portfolios. Flags sister companies that share a breached vendor login and holds at-risk payments until a controller verifies them. Claude drafts the alerts; holds stay rule-based."]],
+      facts: [["How it decides", "Holds are rule-based. Claude only drafts the alerts that a controller reads before releasing a payment."], ["Team", "Built by a team of four at Cal Hacks 13.0."]],
       stack: ["Convex", "React", "TypeScript", "Claude"],
-      links: [["Devpost", "https://devpost.com/software/sidecall"]]
+      links: [["See the project on Devpost", "https://devpost.com/software/sidecall"]]
     },
     {
-      id: "cube", side: "cs", show: "all tech",
-      fig: "cube", figBiz: "", caption: "CUBE.IMU · balancing on a corner",
-      figAlt: "Wireframe of a cube balancing on one corner with three reaction wheels, an IMU and an STM32F411",
+      id: "cube", side: "cs", show: "all tech", order: { all: 3, tech: 2, biz: 9 },
+      summary: "I wrote the Arduino control loop. My partner handled the CAD.",
+      lead: ["4", "days", "to a first Arduino prototype"],
+      detailsLabel: "Prototype and STM32 port",
+      fig: "cube", figBiz: "", caption: "CUBE.IMU · schematic, not a recording",
+      figAlt: "Schematic of a cube poised on one corner with three reaction wheels, an IMU and an STM32F411. Illustrative, not footage of the prototype.",
       meta: "~/balancing-cube · With a partner",
       wip: true,
       title: "Reaction-Wheel Balancing Cube",
       params: [
         ["First prototype", "4 days", "Arduino"],
-        ["Attitude filter", "500 Hz", "STM32F411 port, hardware-timed loop"],
-        ["State-feedback control", "200 Hz", "STM32F411 port"]
+        ["Attitude estimation", "500 Hz", "Planned rate for the STM32F411 port, in progress"],
+        ["State-feedback control", "200 Hz", "Planned rate for the STM32F411 port, in progress"]
       ],
       facts: [
         ["What it does", "A cube that balances on its corner using three reaction wheels, as a first step toward building a UAV from scratch."],
-        ["My part", "I wrote the original Arduino control code (IMU reads, quaternion orientation math, PID loop); my partner did the CAD. Now redesigning the flywheel and brackets and learning PCB design."]
+        ["My part", "IMU reads, quaternion orientation math and the PID loop on the Arduino prototype. Now porting the controller to an STM32F411, redesigning the flywheel and brackets, and learning PCB design."]
       ],
       stack: ["Arduino C++", "STM32", "IMU"],
       links: []
@@ -163,41 +216,43 @@ window.SITE = {
   /* ---------- Experience (newest first) ---------- */
   experience: [
     {
-      when: "2024 to 2026", side: "both", show: "all tech biz", tag: "CS × BBA",
+      id: "frc", when: "2024 to 2026", side: "both", show: "all tech biz", tag: "CS × BBA",
       title: "Team Lead & Business Lead, FIRST Robotics Competition", org: "Bishop P. F. Reding CSS, Milton",
+      lead: { all: "I led the business team behind our robot, then the whole team.", tech: "I directed the robot's autonomous driving work for competition matches.", biz: "Our team raised over $100,000 together, and I led the 12-student business team." },
       bullets: [
-        ["Raised over $100,000 alongside teammates for build, travel and competitions.", "all biz"],
-        ["Ran a 12-student business team: sponsor outreach, cold-calling training and in-kind sponsorships.", "all biz"],
-        ["Led the full team and directed development of the robot's autonomous driving routines for competition matches.", ""]
+        ["My teammates and I raised over $100,000 together for build, travel and competitions.", "all biz"],
+        ["Led the 12-student business team: sponsor outreach, cold-calling training and in-kind sponsorships.", "all biz"],
+        ["Led the full team and directed development of the robot's autonomous driving routines.", ""]
       ]
     },
     {
-      when: "2025 to 2026", side: "bba", show: "all biz", tag: "BBA",
+      id: "zebra", when: "2025 to 2026", side: "bba", show: "all biz", tag: "BBA",
       title: "Social Media & Marketing Consultant", org: "Zebra Canada",
       bullets: [
-        ["Analyzed audience segmentation, A/B test and return on ad spend data to sharpen ad targeting.", ""],
+        ["Analyzed audience segmentation, A/B test and ad performance data to sharpen ad targeting.", ""],
         ["Set up a marketing venture running Gen Z-focused campaigns for medium-to-large businesses.", ""]
       ]
     },
     {
-      when: "2025", side: "bba", show: "all biz", tag: "BBA",
+      id: "mp-office", when: "2025", side: "bba", show: "all biz", tag: "BBA",
       title: "Policy & Communications Intern", org: "Office of the Member of Parliament, Milton",
       bullets: [
-        ["Drafted an urgent federal budget request seeking $4M a year over five years.", ""],
-        ["Researched the traffic, emissions and labour impacts of a contested CN logistics hub, and created 30+ social posts for constituents.", ""]
+        ["Drafted a federal budget request seeking $4M a year over five years.", ""],
+        ["Separately, researched the traffic, emissions and labour impacts of a contested CN logistics hub.", ""],
+        ["Created 30+ social posts for constituents.", ""]
       ]
     },
     {
-      when: "2021 to 2024", side: "both", show: "all biz", tag: "3rd Dan",
+      id: "taekwondo", when: "2021 to 2024", side: "both", show: "all tech biz", tag: "3rd Dan",
       title: "Taekwondo Instructor", org: "Top Level Taekwondo & Martial Arts Academy",
-      bullets: [["Taught students aged 5 to 50, from one-on-one sessions to classes of about 30, including students with special needs.", ""]]
+      bullets: [["Taught students aged 5 to 50, from one-on-one sessions to classes of about 30, including students with special needs. I hold a 3rd Dan black belt.", ""]]
     }
   ],
 
   /* ---------- Leadership ---------- */
   leadership: [
     {
-      when: "2024 to 2026", side: "bba", show: "", tag: "BBA",
+      id: "sbafa", when: "2024 to 2026", side: "bba", show: "", tag: "BBA",
       title: "Founder & President, Student Business & Finance Association", org: "Oakville and Milton",
       bullets: [
         ["Started an inter-school business association and grew it into multiple chapters of 30+ members.", ""],
@@ -205,9 +260,9 @@ window.SITE = {
       ]
     },
     {
-      when: "2024 to 2026", side: "bba", show: "", tag: "BBA",
+      id: "senate", when: "2024 to 2026", side: "bba", show: "", tag: "BBA",
       title: "Lead Senator & Human Rights Council Chair", org: "Halton Catholic District School Board Student Senate",
-      bullets: [["Chaired the Human Rights & Equity Council for a 36,000-student board and worked with 12+ senators to upgrade a board-wide special education program.", ""]]
+      bullets: [["Chaired the student senate's Human Rights & Equity Council. The board serves about 36,000 students.", ""], ["Worked with 12+ senators to upgrade a board-wide special education program.", ""]]
     }
   ],
 
@@ -221,21 +276,21 @@ window.SITE = {
     ["TikTok", "https://www.tiktok.com/@ashwa.builds"],
     ["X", "https://x.com/ashwabuilds"],
     ["Instagram", "https://www.instagram.com/ashwa.builds/"],
-    ["ashwa.builds@gmail.com", "mailto:ashwa.builds@gmail.com"]
+    ["Channel email", "mailto:ashwa.builds@gmail.com"]
   ],
 
   /* ---------- Competitions (small entries, newest first) ----------
      status: "Going", "Competed", "Award", or anything short */
   competitions: [
-    { name: "UofTHacks 14", kind: "Hackathon", when: "Jan 2027", side: "cs", show: "all tech", status: "Going", note: "University of Toronto." },
-    { name: "DeltaHacks 13", kind: "Hackathon", when: "Jan 2027", side: "cs", show: "all tech", status: "Going", note: "McMaster University." },
+    { name: "UofTHacks 14", kind: "Hackathon", when: "Jan 2027", side: "cs", show: "all tech", status: "Upcoming", upcoming: true, note: "University of Toronto." },
+    { name: "DeltaHacks 13", kind: "Hackathon", when: "Jan 2027", side: "cs", show: "all tech", status: "Upcoming", upcoming: true, note: "McMaster University." },
     { name: "Greenovation 2026", kind: "Case competition", when: "Nov 2026", side: "bba", show: "all biz", status: "Competed",
-      note: "Laurier's Waterloo campus diverts 23% of its waste from landfill; Brantford diverts 72%. Our team of five pitched The Hawk Waste Games: six residences compete for six weeks, with lobby scoreboards and coaches at the bins, aiming for 33%. My role: operations and logistics lead. Didn't make finals.",
+      note: "Laurier's Waterloo campus diverts 23% of its waste from landfill; Brantford diverts 72%. Our team of five pitched The Hawk Waste Games: six residences compete for six weeks, with lobby scoreboards and coaches at the bins, with a target of 33%. My role: operations and logistics lead. Didn't make finals.",
       links: [["Team post", "https://www.linkedin.com/feed/update/urn:li:ugcPost:7527483814252785665/"]] },
     { name: "Toronto Case Summit 2026", kind: "Case competition", side: "bba", show: "all biz", status: "Competed", when: "Nov 18, 2026", note: "64 teams, 237 competitors. The case: help a fictional North American bank win early-career customers with AI and digital banking, with AWS behind the technology. Our team of four proposed an AI banking assistant that automates routine money tasks, like moving part of each paycheque into investments, plus a rewards program toward a first home, measured by daily KPIs. Hosted by the Laurier Case Team, sponsored by TD, judged by AWS and TD. Didn't win.",
       links: [["Team post", "https://www.linkedin.com/feed/update/urn:li:activity:7527205402782982145/"]] },
     { name: "Cal Hacks 13.0", kind: "Hackathon", when: "Oct 2026", side: "both", show: "all tech biz", status: "Competed", note: "UC Berkeley. Built Sidecall with a team of four.", links: [["Sidecall", "#sidecall"]] },
-    { name: "Pivot Hacks 2026", kind: "Hackathon", when: "2026", side: "cs", show: "all tech", status: "Award", note: "Built UniMate with a team of four in 12 hours. Two sponsor awards.", links: [["UniMate", "#unimate"]] }
+    { name: "Pivot Hacks 2026", kind: "Hackathon", when: "2026", side: "cs", show: "all tech", status: "2 awards", award: true, note: "Built UniMate with a team of four in 12 hours. Best Use of Snowflake and Best Use of Backboard.io.", links: [["UniMate", "#unimate"]] }
   ],
 
   /* ---------- The 3D chip at the top ----------
@@ -247,24 +302,31 @@ window.SITE = {
       tracker: "Data centre deal tracker", sidecall: "Sidecall",
       frc: "FRC sponsorship", policy: "Budget request", zebra: "Zebra Canada", sbafa: "Business association"
     },
+    /* The three stops on the die. Each has its own composition:
+       cs = a measured readout, both = one sourced record, bba = an editorial statement and team result. */
     chapters: {
       cs: {
-        kicker: "Engineering cluster · Waterloo CS",
-        title: "An LLM inference engine, from scratch.",
-        stats: [["22.3", " tok/s", "Qwen2.5-7B decode in 4-bit, using 4.09 GiB"], ["82%", "", "of llama.cpp's speed on byte-identical weights"], ["3.1x", "", "faster decode after a 4-bit GPU kernel fix"]],
-        sub: "C++20 and Apple Metal, built by directing Codex agents. Logits match Hugging Face."
+        kicker: "ENGINE.GPU · Waterloo CS",
+        title: "Running a 7B model on my MacBook.",
+        lead: ["22.3", "tokens/s", "Qwen2.5-7B · 4-bit decode"],
+        more: [["4.09 GiB", "memory, same run"], ["82%", "of llama.cpp's throughput, byte-identical weights"]],
+        note: "C++20 and Apple Metal, built by directing Codex agents.",
+        link: ["See the benchmark", "#engine"]
       },
       both: {
-        kicker: "The fabric · where the two meet",
-        title: "Deal research, built like software.",
-        stats: [["40", "", "Canadian data centre projects sourced"], ["17", "", "deals mapped across 5 provinces"], ["567", "", "evidence rows, each tied to a verbatim source quote"]],
-        sub: "A schema validator and 125 tests gate one build: an offline map site, an Excel workbook and a brief."
+        kicker: "DC.TRACKER · shared work",
+        title: "Why does one data centre have two power ratings?",
+        record: true,
+        scope: "40 projects · 17 deals · build of 30 Nov 2026",
+        link: ["Open the tracker entry", "#tracker"]
       },
       bba: {
-        kicker: "Business cluster · Laurier BBA",
-        title: "Money raised, policy drafted, teams run.",
-        stats: [["$100K+", "", "raised alongside my FRC teammates"], ["$4M", "/yr", "federal budget request I drafted at an MP's office"], ["12", "", "students on the FRC business team I ran"]],
-        sub: "Plus Gen Z marketing at Zebra Canada, and a business association I founded and grew into multiple chapters."
+        kicker: "FRC.FUND · Laurier BBA",
+        title: "I led the business team behind our robot.",
+        lead: ["$100K+", "", "raised by our robotics team, together"],
+        more: [["12", "students on the business team I led"]],
+        aside: "Separately, at an MP's office, I drafted a federal budget request seeking $4M a year over five years.",
+        link: ["Read the robotics entry", "#frc"]
       }
     }
   }

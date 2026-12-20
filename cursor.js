@@ -10,6 +10,7 @@
   "use strict";
   if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
   if (document.documentElement.classList.contains("simple")) return;
+  var pref = null; try { pref = localStorage.getItem("ap1-cursor"); } catch (e) {}
   var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var root = document.documentElement;
 
@@ -18,7 +19,9 @@
   var tag = document.createElement("span");
   tag.className = "cur-tag"; tag.setAttribute("aria-hidden", "true");
   document.body.appendChild(cv); document.body.appendChild(tag);
-  root.classList.add("cur-on");
+  var enabled = pref !== "system" && !calm;
+  function setOn(v) { root.classList.toggle("cur-on", !!v); if (!v) { cv.classList.remove("show"); tag.classList.remove("show"); } }
+  setOn(enabled);
   var g = cv.getContext("2d"), W = 0, H = 0, dpr = 1;
   function size() {
     dpr = Math.min(window.devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
@@ -32,27 +35,38 @@
   var hist = [], ang = 0, coreA = [], coreB = [], fx = [], label = "";
   var SEL = "a, button, [role='button'], .lens-btn, .dock-btn, summary, label, select";
 
+  /* A label only where it adds something the link text doesn't say: where it goes */
   function describe(t) {
     if (!t) return "";
     if (t.dataset && t.dataset.cursor) return t.dataset.cursor;
     if (t.tagName === "A") {
       var href = t.getAttribute("href") || "";
       if (href.indexOf("mailto:") === 0) return "Email";
-      if (/\.pdf$/i.test(href)) return "Resume";
-      if (href.charAt(0) === "#") return "Jump";
-      if (/dibs\.here/.test(href)) return "Play";
-      if (/github\.com/.test(href)) return "Code";
-      return "Open";
+      if (/\.pdf$/i.test(href)) return "PDF";
+      if (href.charAt(0) === "#") return "";
+      if (/github\.com/.test(href)) return "Code ↗";
+      return "Opens ↗";
     }
-    if (t.classList.contains("lens-btn") || t.classList.contains("dock-btn")) return "Switch";
-    return "Select";
+    return "";
+  }
+  function rectOf(t) {
+    /* multi-line links: bracket from the first line's start to the last line's end */
+    var rs = t.getClientRects(), a = rs[0], b = rs[rs.length - 1];
+    if (!a) { var r = t.getBoundingClientRect(); return { left: r.left, top: r.top, right: r.right, bottom: r.bottom }; }
+    return { left: Math.min(a.left, b.left), top: a.top, right: Math.max(a.right, b.right), bottom: b.bottom };
   }
 
+  var moved = false;
   addEventListener("pointermove", function (e) {
-    if (e.pointerType !== "mouse" && e.pointerType !== "pen") return;
-    mx = e.clientX; my = e.clientY;
+    if (e.pointerType !== "mouse" && e.pointerType !== "pen") { if (seen) { seen = false; setOn(false); } return; }
+    if (!enabled) return;
+    if (!root.classList.contains("cur-on")) setOn(true);
+    mx = e.clientX; my = e.clientY; moved = true;
     if (!seen) { seen = true; px = mx; py = my; cv.classList.add("show"); }
   }, { passive: true });
+  /* a touch on a hybrid device hands control back to the system pointer until the mouse moves again */
+  addEventListener("pointerdown", function (e) { if (e.pointerType === "touch") { seen = false; setOn(false); } }, { passive: true });
+  addEventListener("blur", function () { seen = false; setOn(false); });
   document.addEventListener("pointerover", function (e) {
     var t = e.target.closest ? e.target.closest(SEL) : null;
     if (t !== target) { target = t; label = describe(t); tag.textContent = label; }
@@ -70,7 +84,10 @@
       fx.push({ k: "spark", x: x, y: y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, t: 0, c: lens === "tech" ? INK : (i % 2 ? GOLD : PURP), life: 0.5 + Math.random() * 0.5 });
     }
   }
-  window.AP1Cursor = { burst: function (x, y) { click(x == null ? (seen ? mx : W / 2) : x, y == null ? (seen ? my : H / 2) : y, 4); } };
+  window.AP1Cursor = {
+    burst: function (x, y) { if (enabled) click(x == null ? (seen ? mx : W / 2) : x, y == null ? (seen ? my : H / 2) : y, 4); },
+    enable: function (v) { enabled = !!v && !calm; seen = false; setOn(enabled); }
+  };
 
   function lerp(a, b, k) { return a + (b - a) * k; }
   function dash(x1, y1, x2, y2) { g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); }
@@ -105,15 +122,16 @@
         g.beginPath(); g.moveTo(c[0] + c[2] * b, c[1]); g.lineTo(c[0], c[1]); g.lineTo(c[0], c[1] + c[3] * b); g.stroke();
       });
       g.lineWidth = 1; g.strokeStyle = "rgba(" + INK + ",0.8)"; g.fillStyle = "rgba(" + INK + ",0.95)";
-      var dy = y - 12;
+      var dy = y > 40 ? y - 12 : y + h + 12;
       dash(x, dy, x + w, dy); dash(x, dy - 4, x, dy + 4); dash(x + w, dy - 4, x + w, dy + 4);
       var wt = Math.round(w - 12) + " px", tw = g.measureText(wt).width + 8;
-      g.fillStyle = "rgba(6,9,16,0.95)"; g.fillRect(x + w / 2 - tw / 2, dy - 6, tw, 12);
-      g.fillStyle = "#C4D6F5"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(wt, x + w / 2, dy);
-      var dx = x - 12;
+      var wx = Math.max(tw / 2 + 4, Math.min(W - tw / 2 - 4, x + w / 2));
+      g.fillStyle = "rgba(6,9,16,0.95)"; g.fillRect(wx - tw / 2, dy - 6, tw, 12);
+      g.fillStyle = "#C4D6F5"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(wt, wx, dy);
+      var dx = x > 40 ? x - 12 : x + w + 12;
       dash(dx, y, dx, y + h); dash(dx - 4, y, dx + 4, y); dash(dx - 4, y + h, dx + 4, y + h);
       g.save(); g.translate(dx, y + h / 2); g.rotate(-Math.PI / 2);
-      var ht = Math.round(h - 12) + "", hw = g.measureText(ht).width + 6;
+      var ht = Math.round(h - 12) + " px", hw = g.measureText(ht).width + 6;
       g.fillStyle = "rgba(6,9,16,0.95)"; g.fillRect(-hw / 2, -6, hw, 12); g.fillStyle = "#C4D6F5"; g.fillText(ht, 0, 0); g.restore();
       g.globalAlpha = 1;
     }
@@ -144,14 +162,17 @@
       var chg = N > 39 ? (hist[N - 40] - hist[N - 1]) / 10 : 0;
       g.font = "600 10px " + mono; g.textAlign = "left"; g.textBaseline = "middle";
       g.fillStyle = chg >= 0 ? "#7FD6A4" : "#F08A8A";
-      g.fillText((chg >= 0 ? "▲ +" : "▼ ") + chg.toFixed(1), mx + 10, my - 10);
+      g.fillText("you " + (chg >= 0 ? "▲ " : "▼ ") + Math.abs(chg).toFixed(1), mx + 10, my - 10);
       g.globalAlpha = 1;
     }
     /* head */
-    var r = lerp(3.5, 32, hot);
-    g.beginPath(); g.arc(px, py, r, 0, Math.PI * 2);
+    var r = lerp(3.5, 27, hot);
+    var hx = mx, hy = my;
+    if (hot > 0.02) { var ox = mx + 34 > W - 24 ? -34 : 34, oy = my + 30 > H - 24 ? -30 : 30; hx = lerp(mx, mx + ox, hot); hy = lerp(my, my + oy, hot); bizDisc.x = hx; bizDisc.y = hy; }
+    g.beginPath(); g.arc(hx, hy, r, 0, Math.PI * 2);
     g.fillStyle = "rgba(" + IVORY + "," + (hot > 0.05 ? 0.94 : 1) + ")"; g.fill();
-    if (hot < 0.95) { g.beginPath(); g.arc(px, py, 14 * (1 - hot) + r, 0, Math.PI * 2); g.strokeStyle = "rgba(" + PURP + "," + (0.6 * (1 - hot)) + ")"; g.stroke(); }
+    if (hot > 0.05) { g.beginPath(); g.arc(mx, my, 2.5, 0, Math.PI * 2); g.fillStyle = "#F1ECE2"; g.fill(); }
+    if (hot < 0.95) { g.beginPath(); g.arc(hx, hy, 14 * (1 - hot) + r, 0, Math.PI * 2); g.strokeStyle = "rgba(" + PURP + "," + (0.6 * (1 - hot)) + ")"; g.stroke(); }
   }
 
   function drawAll(dt) {
@@ -203,8 +224,14 @@
   }
 
   var mono = getComputedStyle(root).getPropertyValue("--mono") || "ui-monospace, monospace";
+  var bizDisc = { x: 0, y: 0 };
   var last = 0;
   function frame(now) {
+    if (!enabled) { g.clearRect(0, 0, W, H); setTimeout(function () { requestAnimationFrame(frame); }, 400); return; }
+    try { step(now); } catch (err) { enabled = false; setOn(false); return; }
+    requestAnimationFrame(frame);
+  }
+  function step(now) {
     var dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016; last = now;
     var lens = root.dataset.lens || "all";
     g.clearRect(0, 0, W, H);
@@ -212,11 +239,12 @@
     var nx = lerp(px, mx, k), ny = lerp(py, my, k);
     vx = (nx - px) / dt; vy = (ny - py) / dt; px = nx; py = ny;
     speed = lerp(speed, Math.hypot(mx - px, my - py) * 30, 0.2);
-    hist.push(my); if (hist.length > 60) hist.shift();
+    if (moved) { hist.push(my); if (hist.length > 60) hist.shift(); moved = false; }
     var on = !!(target && document.contains(target));
     hot = lerp(hot, on ? 1 : 0, calm ? 1 : 1 - Math.exp(-dt * 16));
     if (on) {
-      var r = target.getBoundingClientRect(), pad = 6, q = calm ? 1 : 1 - Math.exp(-dt * 20);
+      var r = rectOf(target), pad = 6, q = calm ? 1 : 1 - Math.exp(-dt * 24);
+      r = { left: r.left, top: r.top, width: r.right - r.left, height: r.bottom - r.top };
       R.x = lerp(R.x, r.left - pad, q); R.y = lerp(R.y, r.top - pad, q); R.w = lerp(R.w, r.width + pad * 2, q); R.h = lerp(R.h, r.height + pad * 2, q);
     } else { R.x = lerp(R.x, mx - 10, 0.3); R.y = lerp(R.y, my - 10, 0.3); R.w = lerp(R.w, 20, 0.3); R.h = lerp(R.h, 20, 0.3); }
     if (seen) {
@@ -225,10 +253,9 @@
     drawFx(dt);
     /* label pill */
     tag.dataset.mode = lens;
-    tag.classList.toggle("show", seen && hot > 0.5 && lens !== "tech");
-    if (lens === "biz") tag.style.transform = "translate(" + px + "px," + py + "px) translate(-50%,-50%)";
-    else tag.style.transform = "translate(" + (mx + 14) + "px," + (my + 14) + "px)";
-    requestAnimationFrame(frame);
+    tag.classList.toggle("show", seen && hot > 0.5 && lens !== "tech" && !!label);
+    if (lens === "biz") tag.style.transform = "translate(" + bizDisc.x + "px," + bizDisc.y + "px) translate(-50%,-50%)";
+    else tag.style.transform = "translate(" + Math.min(W - 90, mx + 14) + "px," + Math.min(H - 30, my + 16) + "px)";
   }
   requestAnimationFrame(frame);
 })();

@@ -21,6 +21,7 @@
   function play(dur, draw) {
     if (calm) return;
     canvas();
+    window.dispatchEvent(new Event("ap1:overclock"));
     var t0 = performance.now(), id = {};
     running = id;
     function f(now) {
@@ -168,5 +169,6 @@
     });
   }
 
-  window.AP1FX = { overclock: overclock, complete: complete };
+  function dismiss() { running = null; if (cv) { cv.classList.remove("on"); cv.classList.remove("soft"); } root.classList.remove("oc"); }
+  window.AP1FX = { dismiss: dismiss, overclock: overclock, complete: complete };
 })();

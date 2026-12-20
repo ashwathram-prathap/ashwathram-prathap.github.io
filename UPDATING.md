@@ -102,3 +102,14 @@ The picture that shows when the link is shared. Source: `tools/og.html` (1200 x 
 
 ## Simple view
 Older or low-power devices (fewer than 4 CPU cores, under 4 GB memory, Data Saver on, iOS below 15, Android below 9, no WebGL) and people with reduced motion get a calm page: still chip image, no cursors, effects or achievements. Anyone can switch with the "Simple view" / "Full view" button in the top bar (remembered on that device). Links can force it: `?mode=simple` or `?mode=full`. If the 3D chip still runs slowly after lowering its own resolution, the page offers the simple view.
+
+
+## Dec 20: cinematic polish (branch design/ap1-cinematic-polish)
+
+- **One story timeline**: `timeline.js`. Chapter windows, the Play tour timings and the scroll length all live there. chip.js keeps its original keyframes; `warp()` maps story time onto them.
+- **Shared facts**: `facts` at the top of `content.js` (benchmark numbers, tracker snapshot and the CAL-3 record, résumé per view). Chapters, project entries and the business ticker read from it.
+- **Chapters on the chip**: `chip.chapters` in `content.js`. `cs` has a lead readout, `both` shows the sourced record, `bba` an editorial line with the team result.
+- **Projects**: new fields `size`, `summary`, `lead`, `bars`, `detailsLabel`, `order` per view. Figure IDs (ENGINE.GPU and so on) come from the caption and never change; section numbers are worked out from what is visible.
+- **Behaviour**: `site.js` replaced the inline script: one key handler, the menu, lenses, links, reading meters, achievements, the tour.
+- **Full vs Simple**: decided in the boot script in `<head>`. Simple never loads Three.js, chip.js, cursor.js or fx.js. `?mode=simple` / `?mode=full` override for the visit.
+- **Stills**: `assets/ap1-hero-wide.jpg` and `assets/ap1-hero-portrait.jpg` are the first-paint posters, `assets/ap1-die.jpg` is the Simple still. All three are rendered from the real scene; re-render them if the chip changes.

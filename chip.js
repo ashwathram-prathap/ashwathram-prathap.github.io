@@ -156,7 +156,9 @@ function build() {
     lidShape.lineTo(h, h - r); lidShape.quadraticCurveTo(h, h, h - r, h); lidShape.lineTo(-h + r, h);
     lidShape.quadraticCurveTo(-h, h, -h, h - r); lidShape.lineTo(-h, -h + r); lidShape.quadraticCurveTo(-h, -h, -h + r, -h);
   }
-  const lid = new THREE.Mesh(new THREE.ExtrudeGeometry(lidShape, { depth: LID_T, bevelEnabled: true, bevelThickness: 0.06, bevelSize: 0.06, bevelSegments: 3, curveSegments: 8 }), lidMat);
+  /* The bevelled edges get plain brushed metal: reusing the engraved texture smeared a ghost of "AP1" along the front edge */
+  const lidSideMat = new THREE.MeshPhysicalMaterial({ color: 0xA9AAB2, metalness: 1, roughness: 0.26, clearcoat: 0.4, transparent: true });
+  const lid = new THREE.Mesh(new THREE.ExtrudeGeometry(lidShape, { depth: LID_T, bevelEnabled: true, bevelThickness: 0.06, bevelSize: 0.06, bevelSegments: 3, curveSegments: 8 }), [lidMat, lidSideMat]);
   lid.position.z = LID_Z;
   chip.add(lid);
 
@@ -276,10 +278,13 @@ function build() {
   const LID_Y = [[0, 0], [0.08, 0], [0.17, 7], [0.87, 7], [0.95, 0], [1, 0]];
 
   /* Chapter text and pinned labels */
-  const chaps = [...stage.querySelectorAll(".chap")].map((el) => ({ el, a: +el.dataset.a, b: +el.dataset.b }));
-  const pins = [...stage.querySelectorAll(".pin")].map((el) => {
+  /* Caption and label windows come from the shared timeline (timeline.js), in story progress */
+  const T = window.AP1T;
+  const beat = (id) => T.chapter(id) || { a: -1, b: -1 };
+  const chaps = [...stage.querySelectorAll(".chap")].map((el) => ({ el, a: beat(el.dataset.beat).a, b: beat(el.dataset.beat).b, live: false }));
+  const pins = [...stage.querySelectorAll(".pin")].map((el, i) => {
     const b = AP1.BLOCKS.find((x) => x.id === el.dataset.block);
-    return { el, a: +el.dataset.a, b: +el.dataset.b, pos: toWorld(b.u, b.v), pos2: toWorld(b.u + b.w, b.v), tag: el.firstElementChild };
+    return { el, a: beat(el.dataset.beat).a, b: beat(el.dataset.beat).b, pos: toWorld(b.u, b.v), pos2: toWorld(b.u + b.w, b.v), tag: el.firstElementChild, rank: i };
   });
 
   /* At the end of the scroll the chip strips down to its own blueprint linework */
@@ -312,7 +317,13 @@ function build() {
 
   let view = root.dataset.lens || "all";
   let boost = 0, clock = 0, slowSent = false;
-  window.AP1Scene = { setView: (v) => { view = v; }, overclock: () => { boost = 1; } };
+  let pulse = 0;
+  window.AP1Scene = {
+    setView: (v) => { view = v; pulse = 1; wake(); },
+    overclock: () => { boost = 1; wake(); },
+    /* story progress, for the tour and the Booted achievement */
+    progress: () => prog
+  };
 
   /* ---------- Loop ---------- */
   let W = 1, H = 1, target = 0, prog = 0, visible = true, last = 0, dprCap = 2;
@@ -323,28 +334,46 @@ function build() {
     camera.aspect = W / H; camera.updateProjectionMatrix();
   });
   ro.observe(pin);
-  const io = new IntersectionObserver((items) => { visible = items[0].isIntersecting; if (visible) requestAnimationFrame(frame); });
+  /* The loop runs only while the stage is on screen and the tab is visible */
+  let running = false, idleSince = performance.now();
+  function wake() { idleSince = performance.now(); if (!running && visible && !document.hidden) { running = true; last = 0; requestAnimationFrame(frame); } }
+  const io = new IntersectionObserver((items) => {
+    visible = items[0].isIntersecting;
+    if (visible) { readScroll(); prog = target; wake(); }
+  });
   io.observe(stage);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) { readScroll(); prog = target; wake(); } });
   function readScroll() {
     const r = stage.getBoundingClientRect();
     target = clamp(-r.top / Math.max(1, r.height - window.innerHeight));
   }
-  window.addEventListener("scroll", readScroll, { passive: true });
+  window.addEventListener("scroll", () => { readScroll(); wake(); }, { passive: true });
   readScroll(); prog = target;
+  /* A lost GPU context drops to the composed still image at the same point in the page */
+  canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); running = false; visible = false; fail(new Error("WebGL context lost")); });
 
   const tmp = new THREE.Vector3();
   const tanHalf = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
   let slowFrames = 0;
 
+  const visited = new Set();
   function frame(now) {
-    if (!visible) return;
+    if (!visible || document.hidden) { running = false; return; }
     const dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016;
     last = now;
     boost *= Math.exp(-dt * 0.7);
+    pulse *= Math.exp(-dt * 2.2);
     clock += dt * (1 + boost * 6);
     const t = clock;
-    prog += (target - prog) * (1 - Math.exp(-dt * 7));
-    const p = prog;
+    /* One light ease toward the scroll position; a big jump (fast fling, End key, link) resolves at once */
+    if (Math.abs(target - prog) > 0.18) prog = target;
+    else prog += (target - prog) * (1 - Math.exp(-dt * 14));
+    const P = prog, p = T.warp(P);
+    /* chapters actually passed through (not jumped over) count toward Booted */
+    T.chapters.forEach((ch) => {
+      if (ch.b < 1.1 && P > ch.a + 0.02 && P < ch.b - 0.02 && !visited.has(ch.id)) { visited.add(ch.id); window.dispatchEvent(new CustomEvent("ap1:chapter", { detail: ch.id })); }
+    });
+    if (P > 0.985 && !visited.has("end") && visited.size >= 5) { visited.add("end"); window.dispatchEvent(new CustomEvent("ap1:chapter", { detail: "end" })); }
 
     /* Camera framing */
     const [tx, ty, ext, side, lift] = track(SHOTS, p);
@@ -360,14 +389,18 @@ function build() {
     camera.lookAt(tx + ox, ty + oy, 0);
 
     /* The package */
-    const idle = (1 - smooth(0.05, 0.14, p)) + smooth(0.88, 0.96, p);
-    chip.rotation.x = track(TILT_X, p) + Math.sin(t * 0.5) * 0.03 * idle;
+    /* Idle sway settles a few seconds after the last scroll, so the engraving can be read */
+    const still = clamp((now - idleSince - 5000) / 4000);
+    const idle = ((1 - smooth(0.05, 0.14, p)) + smooth(0.88, 0.96, p)) * (1 - 0.75 * still);
+    /* The first scroll gives instant feedback: the package tips toward you and the lid cracks open */
+    const nudge = smooth(0, 0.1, P) * (1 - smooth(0.1, 0.16, P));
+    chip.rotation.x = track(TILT_X, p) + Math.sin(t * 0.5) * 0.03 * idle + nudge * 0.12;
     chip.rotation.z = track(TILT_Z, p) + Math.sin(t * 0.35) * 0.08 * idle;
-    lid.position.z = LID_Z + track(LIFT, p);
+    lid.position.z = LID_Z + track(LIFT, p) + nudge * 0.45;
     lid.position.y = track(LID_Y, p);
-    lidMat.opacity = track(LID_A, p);
+    lidMat.opacity = lidSideMat.opacity = track(LID_A, p);
     lid.visible = lidMat.opacity > 0.01;
-    lidMat.depthWrite = lidMat.opacity > 0.99;
+    lidMat.depthWrite = lidSideMat.depthWrite = lidMat.opacity > 0.99;
     sweepMat.uniforms.uY.value = 1.1 - smooth(0.17, 0.29, p) * 1.25;
     sweepMat.uniforms.uI.value = win(p, 0.17, 0.29, 0.02);
 
@@ -383,6 +416,8 @@ function build() {
       v += win(p, 0.56, 0.67) * (b.side === "both" ? 1 : 0);
       v += win(p, 0.7, 0.82) * (b.side === "bba" ? 1 : 0);
       v += win(p, 0.86, 1.1) * 0.45;
+      v += nudge * 0.35 * (b.side === "both" ? 1 : 0.6);
+      v += pulse * 0.6 * (view === "tech" ? (b.side === "cs" ? 1 : 0) : view === "biz" ? (b.side === "bba" ? 1 : 0) : (b.side === "both" ? 1 : 0.3));
       v *= dimFor(b.side);
       v = v * (1 + boost * 1.6) + boost * 0.5;
       gl.mat.uniforms.uI.value = v;
@@ -419,36 +454,57 @@ function build() {
 
     /* DOM text */
     chaps.forEach((c) => {
-      const o = win(p, c.a, c.b, 0.022);
+      const o = win(P, c.a, c.b, 0.025);
       c.el.style.opacity = o.toFixed(3);
-      c.el.style.transform = `translateY(${((1 - o) * (p < c.a ? 24 : -24)).toFixed(1)}px)`;
+      c.el.style.transform = `translateY(${((1 - o) * (P < c.a ? 18 : -18)).toFixed(1)}px)`;
+      const live = o > 0.6;
       c.el.style.visibility = o > 0.01 ? "visible" : "hidden";
+      if (live !== c.live) {
+        c.live = live;
+        /* only the caption on screen can be clicked or tabbed to; never pull focus while scrolling */
+        c.el.toggleAttribute("inert", !live);
+        if (!live && c.el.contains(document.activeElement)) document.activeElement.blur();
+      }
     });
+    /* Labels stay attached to their block; if two collide, the later one steps down below the first */
+    const placed = [];
     pins.forEach((pn) => {
-      const o = win(p, pn.a, pn.b, 0.02);
+      const o = win(P, pn.a, pn.b, 0.02);
       pn.el.style.opacity = o.toFixed(3);
       if (o > 0.01) {
         tmp.copy(pn.pos); chip.localToWorld(tmp); tmp.project(camera);
-        const x1 = (tmp.x + 1) / 2 * W, y1 = (1 - tmp.y) / 2 * H;
+        const x1 = (tmp.x + 1) / 2 * W;
+        let y1 = (1 - tmp.y) / 2 * H;
         tmp.copy(pn.pos2); chip.localToWorld(tmp); tmp.project(camera);
         const x2 = (tmp.x + 1) / 2 * W;
+        const maxW = Math.max(72, x2 - x1 - 12);
+        pn.tag.style.maxWidth = maxW.toFixed(0) + "px";
+        const w = Math.min(maxW, pn.tag.offsetWidth || 80) + 6, h = (pn.tag.offsetHeight || 20) + 6;
+        for (let guard = 0; guard < 6; guard++) {
+          const hit = placed.find((r) => x1 < r.x + r.w && x1 + w > r.x && y1 < r.y + r.h && y1 + h > r.y);
+          if (!hit) break;
+          y1 = hit.y + hit.h + 2;
+        }
+        placed.push({ x: x1, y: y1, w, h });
         pn.el.style.transform = `translate(${x1.toFixed(1)}px, ${y1.toFixed(1)}px)`;
-        pn.tag.style.maxWidth = Math.max(72, x2 - x1 - 12).toFixed(0) + "px";
       }
     });
     const shadeR = win(p, 0.37, 0.53) + win(p, 0.56, 0.67), shadeL = win(p, 0.7, 0.82);
     pin.style.setProperty("--shade-r", shadeR.toFixed(3));
     pin.style.setProperty("--shade-l", shadeL.toFixed(3));
     const bar = stage.querySelector(".reveal-progress i");
-    if (bar) bar.style.transform = `scaleX(${p.toFixed(4)})`;
+    if (bar) bar.style.transform = `scaleX(${P.toFixed(4)})`;
 
     /* Keep it smooth on slower machines by rendering fewer pixels */
     if (dt > 0.028) slowFrames++; else slowFrames = Math.max(0, slowFrames - 1);
     if (slowFrames > 90 && dprCap <= 1 && !slowSent) { slowSent = true; window.dispatchEvent(new Event("ap1:slow")); }
     if (slowFrames > 40 && dprCap > 1) { dprCap = Math.max(1, dprCap - 0.5); renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, dprCap)); renderer.setSize(W, H, false); slowFrames = 0; }
 
-    if (root.classList.contains("ap1-loading")) root.classList.remove("ap1-loading");
+    if (root.classList.contains("ap1-loading")) { root.classList.remove("ap1-loading"); root.classList.add("ap1-ready"); }
+    /* Settle: once the camera has caught up and nothing is moving, stop drawing until the next scroll */
+    const settled = Math.abs(target - prog) < 0.0005 && boost < 0.01 && pulse < 0.01 && still >= 1 && (P > 0.995 || P < 0.002);
+    if (settled && now - idleSince > 12000) { running = false; return; }
     requestAnimationFrame(frame);
   }
-  requestAnimationFrame(frame);
+  wake();
 }
