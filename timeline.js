@@ -38,8 +38,8 @@
   ];
 
   /* The Play tour: [seconds, story P]. Most of the time sits on the holds. */
-  var TOUR = [[0, 0], [2, 0.10], [5, 0.27], [10, 0.44], [15, 0.62], [20, 0.80], [24, 1]];
-  var TOUR_LAND = 1.4; /* seconds from the end of the stage to the first sheet content */
+  var TOUR = [[0, 0], [1.5, 0.10], [3.5, 0.27], [7, 0.44], [10.5, 0.62], [14, 0.80], [17, 1]];
+  var TOUR_LAND = 1.2; /* seconds from the end of the stage to the first sheet content */
 
   window.AP1T = {
     warp: function (P) { return lerpTable(WARP, P, 0, 1); },

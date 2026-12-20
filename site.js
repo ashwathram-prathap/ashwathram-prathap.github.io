@@ -493,10 +493,12 @@
   }
   (function () {
     var b = $("#mode-btn"); if (!b) return;
-    $("span", b).textContent = simple ? "Full view" : "Simple";
+    $("span", b).textContent = simple ? "Full view" : "Simple view";
     b.setAttribute("aria-label", simple ? "Switch to the Full view, with the 3D chip and effects" : "Switch to the Simple view: lighter, no 3D or effects");
     b.title = simple ? "Turn the 3D chip and effects back on" : "A lighter, quieter page";
     on(b, "click", function () { modeSwitch(simple ? "full" : "simple"); });
+    var s2 = $("#stage-simple");
+    if (s2) { s2.hidden = false; s2.textContent = simple ? "Switch to the full 3D view" : "Too much? Simple view"; on(s2, "click", function () { modeSwitch(simple ? "full" : "simple"); }); }
     var offered = false;
     on(window, "ap1:slow", function () {
       if (offered || simple) return; offered = true;
@@ -533,7 +535,7 @@
       var txt = { idle: "Play tour", playing: "Pause", paused: "Resume", done: "Replay" }[state];
       $("span", playB).textContent = txt;
       playB.dataset.state = state;
-      playB.setAttribute("aria-label", txt === "Play tour" ? "Play a 24-second tour of the chip" : txt + " the tour");
+      playB.setAttribute("aria-label", txt === "Play tour" ? "Play a 17-second tour of the chip" : txt + " the tour");
       endB.hidden = !(state === "playing" || state === "paused");
       root.classList.toggle("touring", state === "playing");
     }

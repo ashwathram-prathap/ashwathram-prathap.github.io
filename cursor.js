@@ -166,13 +166,14 @@
       g.globalAlpha = 1;
     }
     /* head */
-    var r = lerp(3.5, 27, hot);
+    var r = lerp(3.5, 9, hot);
     var hx = mx, hy = my;
-    if (hot > 0.02) { var ox = mx + 34 > W - 24 ? -34 : 34, oy = my + 30 > H - 24 ? -30 : 30; hx = lerp(mx, mx + ox, hot); hy = lerp(my, my + oy, hot); bizDisc.x = hx; bizDisc.y = hy; }
-    g.beginPath(); g.arc(hx, hy, r, 0, Math.PI * 2);
-    g.fillStyle = "rgba(" + IVORY + "," + (hot > 0.05 ? 0.94 : 1) + ")"; g.fill();
+    if (hot > 0.02) { var ox = mx + 60 > W - 24 ? -44 : 44, oy = my + 34 > H - 24 ? -22 : 22; hx = lerp(mx, mx + ox, hot); hy = lerp(my, my + oy, hot); bizDisc.x = hx; bizDisc.y = hy; }
+    g.beginPath(); g.arc(mx, my, r, 0, Math.PI * 2);
+    if (hot > 0.05) { g.strokeStyle = "rgba(185,162,238," + hot + ")"; g.lineWidth = 1.5; g.stroke(); g.lineWidth = 1; }
+    else { g.fillStyle = "rgba(" + IVORY + ",1)"; g.fill(); }
     if (hot > 0.05) { g.beginPath(); g.arc(mx, my, 2.5, 0, Math.PI * 2); g.fillStyle = "#F1ECE2"; g.fill(); }
-    if (hot < 0.95) { g.beginPath(); g.arc(hx, hy, 14 * (1 - hot) + r, 0, Math.PI * 2); g.strokeStyle = "rgba(" + PURP + "," + (0.6 * (1 - hot)) + ")"; g.stroke(); }
+    if (hot < 0.95) { g.beginPath(); g.arc(mx, my, 14 * (1 - hot) + r, 0, Math.PI * 2); g.strokeStyle = "rgba(" + PURP + "," + (0.6 * (1 - hot)) + ")"; g.stroke(); }
   }
 
   function drawAll(dt) {

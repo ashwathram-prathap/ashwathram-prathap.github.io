@@ -1130,3 +1130,27 @@ ol.revs > li[data-side="bba"] .rev-role h3 { font-family: var(--serif); font-wei
   .stage-ui { padding-bottom: 0.4rem; }
 }
 .cur-tag[data-mode="biz"] { font-size: 10px; }
+/* Business hover: a small ring on the target and a quiet label beside it */
+.cur-tag[data-mode="biz"] { font-size: 10.5px; font-weight: 600; color: #0B1224; background: #C4B0F5; padding: 3px 7px; border-radius: 4px; }
+/* An obvious way to the Simple view, from the first frame */
+.stage-simple { font: inherit; font-size: 0.82rem; color: var(--muted); background: none; border: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.2); padding: 0 0 1px; cursor: pointer; }
+.stage-simple:hover { color: var(--fg); }
+.stage-simple[hidden] { display: none; }
+.mode-btn { color: var(--fg); border-color: rgba(255, 255, 255, 0.28); }
+@media (max-width: 480px) { .mode-btn span { font-size: 0; } .mode-btn span::after { content: "Simple"; font-size: 0.78rem; } .simple .mode-btn span::after { content: "Full"; } }
+
+/* Simple, simpler: plain black paper, one column of work, no decoration */
+.simple .sheet { background-image: none !important; background-color: #07080B; }
+.simple .reveal-aura, .simple .rail, .simple .ticker, .simple .fig-switch, .simple .pinout, .simple .heat-scroll, .simple .ds-rev, .simple .bars, .simple .nb-fig { display: none !important; }
+.simple .chap-reveal, .simple .chap-eng, .simple .chap-fab, .simple .chap-biz { display: none !important; }
+.simple .reveal-pin { grid-template-areas: "hero hero hero still still still"; background-image: none; padding-bottom: 1rem; }
+@media (max-width: 860px) { .simple .reveal-pin { grid-template-areas: "hero" "still"; } }
+.simple .reveal-still { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08); }
+.simple .project .figs { max-width: 26rem; }
+.simple .fig canvas { aspect-ratio: 16 / 10; }
+.simple .ds-title { font-size: clamp(2.6rem, 6vw, 3.8rem); }
+.simple .ds-index ul { columns: 1; }
+.simple .stage-ui { grid-column: 1 / -1; }
+/* The header floats over the stage, so the whole first frame (with its controls) fits in one screen */
+.nav { position: fixed; left: 0; right: 0; top: 0; }
+.simple main { padding-top: 0; }
