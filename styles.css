@@ -791,8 +791,8 @@ kbd { font-family: var(--mono); font-size: 0.68rem; padding: 0.05rem 0.35rem; bo
 @media (max-width: 370px) { .wm-bba { display: none; } .mode-btn i { display: none; } }
 
 /* ---------- The stage ---------- */
-.reveal { height: 600vh; height: 600svh; }
-@media (max-width: 860px), (max-aspect-ratio: 85/100) { .reveal { height: 540vh; height: 540svh; } }
+.reveal { height: 430vh; height: 430svh; }
+@media (max-width: 860px), (max-aspect-ratio: 85/100) { .reveal { height: 400vh; height: 400svh; } }
 .chap-hero { top: calc(var(--nav-h) + clamp(0.75rem, 5vh, 3.5rem)); }
 .chap-big .soft { white-space: nowrap; }
 .chap-lede { max-width: 36rem; }
