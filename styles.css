@@ -1158,3 +1158,15 @@ ol.revs > li[data-side="bba"] .rev-role h3 { font-family: var(--serif); font-wei
 /* The business tape: back where it was, the first line of the sheet, riding under the header in Business */
 :root[data-lens="biz"] .ticker { position: sticky; top: var(--nav-h); margin-top: 0; z-index: 30; }
 .simple:root[data-lens="biz"] .ticker { position: relative; top: auto; }
+
+/* Résumé chooser */
+.resume-pick { position: fixed; z-index: 120; width: min(300px, calc(100vw - 16px)); padding: 0.35rem; background: #0A0F19; border: 1px solid rgba(196, 214, 245, 0.35); border-radius: 8px; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55); }
+.resume-pick[hidden] { display: none; }
+.rp-item { display: grid; gap: 0.1rem; padding: 0.6rem 0.75rem; border-radius: 6px; text-decoration: none; color: #E6ECF7; min-height: 44px; }
+.rp-item b { font-weight: 600; font-size: 0.9rem; }
+.rp-item span { font-size: 0.74rem; color: #8C93A3; }
+.rp-item:hover, .rp-item:focus-visible { background: rgba(230, 236, 247, 0.08); outline: none; }
+.rp-item.rp-cur b::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 2px; margin-right: 0.45rem; background: #E5B42B; vertical-align: 0.08em; }
+.rp-item:last-child.rp-cur b::before { background: #8B67E0; }
+.rp-item:first-child:not(.rp-cur) b::before, .rp-item:last-child:not(.rp-cur) b::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 2px; margin-right: 0.45rem; vertical-align: 0.08em; border: 1px solid #6F7B92; }
+a[data-resume]::after { content: " \25BE"; font-size: 0.75em; opacity: 0.7; }

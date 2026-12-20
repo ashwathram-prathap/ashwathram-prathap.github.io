@@ -44,6 +44,64 @@
     $$('a[data-resume], a[href="resume.pdf"], a[href="resume-business.pdf"]').forEach(function (a) { a.setAttribute("href", href); });
   }
 
+  /* ---------- Résumé chooser: every résumé link offers both, so nobody wonders which one they'll get ---------- */
+  var pick = (function () {
+    var box = document.createElement("div"), anchor = null;
+    box.className = "resume-pick"; box.id = "resume-pick"; box.setAttribute("role", "menu"); box.hidden = true;
+    var R = [["tech", "Engineering résumé", "Software, AI, systems", "resume.pdf"], ["biz", "Business résumé", "Finance, strategy, product", "resume-business.pdf"]];
+    function build() {
+      var cur = root.dataset.lens === "biz" ? "biz" : "tech";
+      box.innerHTML = "";
+      R.forEach(function (r) {
+        var a = document.createElement("a");
+        a.href = (F.resumes && F.resumes[r[0]]) || r[3]; a.setAttribute("role", "menuitem"); a.className = "rp-item" + (r[0] === cur ? " rp-cur" : "");
+        a.innerHTML = "<b></b><span></span>";
+        a.firstChild.textContent = r[1] + " (PDF)";
+        a.lastChild.textContent = r[2] + (r[0] === cur ? " · suggested for this view" : "");
+        on(a, "click", function () { close(false); });
+        box.appendChild(a);
+      });
+    }
+    function place() {
+      if (!anchor) return;
+      var r = anchor.getBoundingClientRect(), w = box.offsetWidth, h = box.offsetHeight;
+      var x = Math.max(8, Math.min(window.innerWidth - w - 8, r.left + r.width / 2 - w / 2));
+      var y = r.bottom + 8; if (y + h > window.innerHeight - 8) y = Math.max(8, r.top - h - 8);
+      box.style.left = x + "px"; box.style.top = y + "px";
+    }
+    function open(a) {
+      anchor = a; build(); box.hidden = false; place();
+      a.setAttribute("aria-expanded", "true");
+      var first = box.querySelector(".rp-cur") || box.firstChild; if (first) first.focus({ preventScroll: true });
+    }
+    function close(restore) {
+      if (box.hidden) return;
+      box.hidden = true;
+      if (anchor) { anchor.setAttribute("aria-expanded", "false"); if (restore) anchor.focus({ preventScroll: true }); }
+      anchor = null;
+    }
+    document.body.appendChild(box);
+    on(document, "click", function (e) {
+      var a = e.target.closest && e.target.closest("a[data-resume]");
+      if (a && !e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
+        e.preventDefault();
+        if (!box.hidden && anchor === a) close(false); else open(a);
+        return;
+      }
+      if (!box.hidden && !box.contains(e.target)) close(false);
+    });
+    on(box, "keydown", function (e) {
+      var items = [].slice.call(box.querySelectorAll("a")), i = items.indexOf(document.activeElement);
+      if (e.key === "ArrowDown") { e.preventDefault(); items[(i + 1) % items.length].focus(); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
+      else if (e.key === "Tab") close(false);
+    });
+    on(window, "resize", place);
+    on(window, "scroll", function () { if (!box.hidden) place(); }, { passive: true });
+    $$("a[data-resume]").forEach(function (a) { a.setAttribute("aria-haspopup", "menu"); a.setAttribute("aria-expanded", "false"); });
+    return { isOpen: function () { return !box.hidden; }, close: close };
+  })();
+
   /* ---------- Lenses: Both, Engineer, Business ---------- */
   var ORDER = {
     all: ["projects", "experience", "building", "competitions", "leadership", "skills", "activity", "education"],
@@ -385,6 +443,7 @@
     var k = (e.key || "").toLowerCase();
     if ((e.metaKey || e.ctrlKey) && !e.altKey && !e.shiftKey && k === "k") { e.preventDefault(); if (menu.isOpen()) menu.close(); else menu.open(); return; }
     if (e.key === "Escape") {
+      if (pick.isOpen()) { e.preventDefault(); pick.close(true); return; }
       if (menu.isOpen()) { e.preventDefault(); menu.close(); return; }
       if (!panel.hidden) { e.preventDefault(); closePanel(true); return; }
       if (tour.active()) { e.preventDefault(); tour.stop(); return; }
@@ -429,7 +488,8 @@
       (S.experience || []).concat(S.leadership || []).forEach(function (r) { if (r.id) L.push(["Role", r.title, goto(r.id)]); });
       (S.building || []).forEach(function (b) { (b.links || []).slice(0, 1).forEach(function (l) { L.push(["Now building", b.title + " · " + l[0], openUrl(l[1])]); }); });
       if (!simple) (window.AP1T ? AP1T.chapters : []).forEach(function (c) { L.push(["Chip", "Chapter: " + c.label, stageTo(c.id)]); });
-      L.push(["Link", "Résumé (" + (root.dataset.lens === "biz" ? "business" : "engineering") + " PDF)", function () { location.href = resumeFor(root.dataset.lens); }]);
+      L.push(["Link", "Engineering résumé (PDF)", openUrl(resumeFor("tech"))]);
+      L.push(["Link", "Business résumé (PDF)", openUrl(resumeFor("biz"))]);
       L.push(["Link", "Email Ashwathram", openUrl("mailto:" + (F.email || "prathapashwathram@gmail.com"))]);
       (S.socials || []).forEach(function (s) { L.push(["Link", s[0], openUrl(s[1])]); });
       L.push(["Link", "Data centre tracker (live demo)", openUrl(F.tracker ? F.tracker.url : "https://ashwathram.ca/dc-deal-tracker/site/")]);
