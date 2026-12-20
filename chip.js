@@ -367,8 +367,11 @@ function build() {
     clock += dt * (1 + boost * 6);
     const t = clock;
     /* One light ease toward the scroll position; a big jump (fast fling, End key, link) resolves at once */
-    if (Math.abs(target - prog) > 0.18) prog = target;
-    else prog += (target - prog) * (1 - Math.exp(-dt * 14));
+    /* Always glide: a fast scroll catches up faster, but never cuts. Only a true jump (End key, a link,
+       more than half the stage at once) resolves instantly; coming back on screen is handled by the observer. */
+    const gap = Math.abs(target - prog);
+    if (gap > 0.5) prog = target;
+    else prog += (target - prog) * (1 - Math.exp(-dt * (6 + 22 * Math.min(gap, 0.3))));
     const P = prog, p = T.warp(P);
     /* chapters actually passed through (not jumped over) count toward Booted */
     T.chapters.forEach((ch) => {
