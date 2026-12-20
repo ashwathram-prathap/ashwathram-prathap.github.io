@@ -60,7 +60,7 @@
       "<h3>" + esc(b.title) + "</h3>" +
       '<p class="nb-what">' + esc(b.what) + "</p>" +
       (b.mine ? '<p class="nb-mine">' + esc(b.mine) + "</p>" : "") +
-      (b.more ? '<details class="more"><summary>How it works</summary><p>' + esc(b.more) + "</p></details>" : "") +
+      (b.more ? '<details class="more" open><summary>How it works</summary><p>' + esc(b.more) + "</p></details>" : "") +
       '<footer class="project-foot">' + tags(b.tags) + '<span class="nb-links">' + links(b.links) + "</span></footer>" +
       "</article>";
   }).join(""));
@@ -93,7 +93,7 @@
       p.params.map(function (r) { return '<tr><th scope="row">' + esc(r[0]) + '</th><td class="num">' + esc(r[1]) + '</td><td class="cond">' + esc(r[2]) + "</td></tr>"; }).join("") + "</tbody></table>" : "";
     var facts = p.facts && p.facts.length ? '<dl class="facts">' + p.facts.map(function (f) { return "<dt>" + esc(f[0]) + "</dt><dd>" + esc(f[1]) + "</dd>"; }).join("") + "</dl>" : "";
     var ld = p.lead ? '<p class="p-lead"><b>' + esc(p.lead[0]) + '</b> <span class="p-unit">' + esc(p.lead[1]) + '</span><span class="p-ctx mono">' + esc(p.lead[2]) + "</span></p>" : "";
-    var details = (table || facts) ? '<details class="more"' + (p.size === "feature" ? " open" : "") + "><summary>" + esc(p.detailsLabel || "Details") + "</summary>" + table + facts + (p.figBiz === "record" ? "" : "") + "</details>" : "";
+    var details = (table || facts) ? '<details class="more" open><summary>" + esc(p.detailsLabel || "Details") + "</summary>" + table + facts + (p.figBiz === "record" ? "" : "") + "</details>" : "";
     return '<article class="fb project' + (p.size === "feature" ? " fb-feature" : " fb-compact") + '" data-side="' + esc(p.side) + '"' + show(p.show) +
       ' id="' + esc(p.id) + '" data-read="' + esc(p.id) + '" data-order-all="' + ((p.order || {}).all || 9) + '" data-order-tech="' + ((p.order || {}).tech || 9) + '" data-order-biz="' + ((p.order || {}).biz || 9) + '" tabindex="-1">' +
       '<header class="project-head"><p class="mono fb-id"><span class="side-tag">' + tagFor(p.side) + '</span> <span class="fig-id" data-die="' + esc(p.id) + '">' + esc(id) + "</span> · " + esc(p.meta) + (p.wip ? ' · <span class="wip">In progress</span>' : "") + "</p><h3>" + esc(p.title) + "</h3>" +
