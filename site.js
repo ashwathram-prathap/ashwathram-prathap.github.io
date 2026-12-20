@@ -163,10 +163,10 @@
     ind.style.width = cur.offsetWidth + "px";
     ind.style.transform = "translateX(" + cur.offsetLeft + "px)";
   }
-  function apply(lens, user) {
+  function apply(lens, user, toTop) {
     if (!ORDER[lens]) lens = "all";
     var keep = user && root.contains(document.activeElement) ? document.activeElement : null;
-    var a = user && window.scrollY > (($(".sheet") || {}).offsetTop || 0) - 200 ? anchorNow() : null;
+    var a = user && !toTop && window.scrollY > (($(".sheet") || {}).offsetTop || 0) - 200 ? anchorNow() : null;
     var prev = root.dataset.lens;
     root.dataset.lens = lens;
     $$(".lens-btn, .dock-btn").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.lens === lens)); });
@@ -174,7 +174,8 @@
     syncResumes();
     moveIndicator();
     if (window.AP1Scene) window.AP1Scene.setView(lens);
-    if (a && a.el.offsetParent !== null) window.scrollBy(0, a.el.getBoundingClientRect().top - a.y);
+    if (toTop) window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    else if (a && a.el.offsetParent !== null) window.scrollBy(0, a.el.getBoundingClientRect().top - a.y);
     else if (a) { /* the entry left this view: land on its section instead */
       var sec = a.el.closest(".ds-sec"); if (sec && sec.offsetParent !== null) scrollToEl(sec);
     }
@@ -188,7 +189,7 @@
     }
     if (prev !== lens || !user) window.dispatchEvent(new Event("ap1:view"));
   }
-  $$(".lens-btn, .dock-btn").forEach(function (b) { on(b, "click", function () { if (b.dataset.lens !== root.dataset.lens) apply(b.dataset.lens, true); }); });
+  $$(".lens-btn, .dock-btn").forEach(function (b) { on(b, "click", function () { if (b.dataset.lens !== root.dataset.lens) apply(b.dataset.lens, true, true); }); });
   apply(root.dataset.lens || "all", false);
   on(window, "resize", moveIndicator);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveIndicator);
@@ -437,7 +438,7 @@
   var keysOff = store.get("ap1-keys") === "off";
   var seq = "", seqT = null, pendingA = null;
   function editable(t) { return t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)); }
-  function flushA() { if (pendingA) { clearTimeout(pendingA); pendingA = null; if (!keysOff) apply("all", true); } }
+  function flushA() { if (pendingA) { clearTimeout(pendingA); pendingA = null; if (!keysOff) apply("all", true, true); } }
   on(document, "keydown", function (e) {
     if (e.isComposing || e.keyCode === 229) return;
     var k = (e.key || "").toLowerCase();
@@ -460,9 +461,9 @@
     if (seq.slice(-2) === "ap" && pendingA) return;
     if (pendingA && k !== "p") flushA();
     if (keysOff) return;
-    if (k === "a") { pendingA = setTimeout(function () { pendingA = null; apply("all", true); }, 450); return; }
-    if (k === "e") apply("tech", true);
-    else if (k === "b") apply("biz", true);
+    if (k === "a") { pendingA = setTimeout(function () { pendingA = null; apply("all", true, true); }, 450); return; }
+    if (k === "e") apply("tech", true, true);
+    else if (k === "b") apply("biz", true, true);
   });
   on(window, "blur", function () { seq = ""; if (pendingA) { clearTimeout(pendingA); pendingA = null; } });
 
@@ -493,7 +494,7 @@
       L.push(["Link", "Email Ashwathram", openUrl("mailto:" + (F.email || "prathapashwathram@gmail.com"))]);
       (S.socials || []).forEach(function (s) { L.push(["Link", s[0], openUrl(s[1])]); });
       L.push(["Link", "Data centre tracker (live demo)", openUrl(F.tracker ? F.tracker.url : "https://ashwathram.ca/dc-deal-tracker/site/")]);
-      [["all", "Both"], ["tech", "Engineer (Waterloo CS)"], ["biz", "Business (Laurier BBA)"]].forEach(function (v) { L.push(["View", "Read as " + v[1] + (root.dataset.lens === v[0] ? " · current" : ""), function () { apply(v[0], true); }]); });
+      [["all", "Both"], ["tech", "Engineer (Waterloo CS)"], ["biz", "Business (Laurier BBA)"]].forEach(function (v) { L.push(["View", "Read as " + v[1] + (root.dataset.lens === v[0] ? " · current" : ""), function () { apply(v[0], true, true); }]); });
       L.push(["Setting", simple ? "Switch to the Full view" : "Switch to the Simple view", function () { modeSwitch(simple ? "full" : "simple"); }]);
       if (!simple && window.matchMedia("(pointer: fine)").matches) L.push(["Setting", (store.get("ap1-cursor") === "system" ? "Use the AP1 cursor" : "Use my system cursor"), function () { var sys = store.get("ap1-cursor") !== "system"; store.set("ap1-cursor", sys ? "system" : "ap1"); if (window.AP1Cursor) window.AP1Cursor.enable(!sys); }]);
       L.push(["Setting", keysOff ? "Turn single-key shortcuts on" : "Turn single-key shortcuts off (A, E, B)", function () { keysOff = !keysOff; store.set("ap1-keys", keysOff ? "off" : "on"); }]);
@@ -692,7 +693,7 @@
       .then(function (d) {
         var when = d && d[0] && d[0].commit && d[0].commit.committer && d[0].commit.committer.date;
         if (!when) return;
-        el.textContent = "· Site last pushed " + new Date(when).toLocaleDateString("en-CA", { month: "short", day: "numeric", year: "numeric" });
+        el.textContent = "Site last pushed " + new Date(when).toLocaleDateString("en-CA", { month: "short", day: "numeric", year: "numeric" });
         el.hidden = false;
       }).catch(function () {});
   })();
