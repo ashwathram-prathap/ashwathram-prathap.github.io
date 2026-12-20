@@ -791,8 +791,8 @@ kbd { font-family: var(--mono); font-size: 0.68rem; padding: 0.05rem 0.35rem; bo
 @media (max-width: 370px) { .wm-bba { display: none; } .mode-btn i { display: none; } }
 
 /* ---------- The stage ---------- */
-.reveal { height: 430vh; height: 430svh; }
-@media (max-width: 860px), (max-aspect-ratio: 85/100) { .reveal { height: 400vh; height: 400svh; } }
+.reveal { height: 520vh; height: 520svh; }
+@media (max-width: 860px), (max-aspect-ratio: 85/100) { .reveal { height: 480vh; height: 480svh; } }
 .chap-hero { top: calc(var(--nav-h) + clamp(0.75rem, 5vh, 3.5rem)); }
 .chap-big .soft { white-space: nowrap; }
 .chap-lede { max-width: 36rem; }
@@ -1141,7 +1141,7 @@ ol.revs > li[data-side="bba"] .rev-role h3 { font-family: var(--serif); font-wei
 
 /* Simple, simpler: plain black paper, one column of work, no decoration */
 .simple .sheet { background-image: none !important; background-color: #07080B; }
-.simple .reveal-aura, .simple .rail, .simple .ticker, .simple .fig-switch, .simple .pinout, .simple .heat-scroll, .simple .ds-rev, .simple .bars, .simple .nb-fig { display: none !important; }
+.simple .reveal-aura, .simple .rail, .simple .fig-switch, .simple .pinout, .simple .heat-scroll, .simple .ds-rev, .simple .bars, .simple .nb-fig { display: none !important; }
 .simple .chap-reveal, .simple .chap-eng, .simple .chap-fab, .simple .chap-biz { display: none !important; }
 .simple .reveal-pin { grid-template-areas: "hero hero hero still still still"; background-image: none; padding-bottom: 1rem; }
 @media (max-width: 860px) { .simple .reveal-pin { grid-template-areas: "hero" "still"; } }
@@ -1154,3 +1154,7 @@ ol.revs > li[data-side="bba"] .rev-role h3 { font-family: var(--serif); font-wei
 /* The header floats over the stage, so the whole first frame (with its controls) fits in one screen */
 .nav { position: fixed; left: 0; right: 0; top: 0; }
 .simple main { padding-top: 0; }
+
+/* The business tape: back where it was, the first line of the sheet, riding under the header in Business */
+:root[data-lens="biz"] .ticker { position: sticky; top: var(--nav-h); margin-top: 0; z-index: 30; }
+.simple:root[data-lens="biz"] .ticker { position: relative; top: auto; }

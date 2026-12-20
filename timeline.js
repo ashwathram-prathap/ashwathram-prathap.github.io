@@ -58,6 +58,6 @@
     tourP: function (s) { return lerpTable(TOUR, s, 0, 1); },
     tourT: function (P) { return lerpTable(TOUR, P, 1, 0); },
     /* Stage length in viewport heights, pinned viewport included */
-    stageVh: { desktop: 4.3, phone: 4 }
+    stageVh: { desktop: 5.2, phone: 4.8 }
   };
 })();
