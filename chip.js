@@ -274,7 +274,8 @@ function build() {
   const TILT_X = [[0, -0.98], [0.07, -0.92], [0.19, 0], [0.84, 0], [0.95, -0.82], [1, -0.82]];
   const TILT_Z = [[0, 0.62], [0.07, 0.5], [0.19, 0], [0.84, 0], [0.95, -0.55], [1, -0.55]];
   const LIFT = [[0, 0], [0.08, 0], [0.17, 4.5], [0.87, 4.5], [0.95, 0], [1, 0]];
-  const LID_A = [[0, 1], [0.1, 1], [0.165, 0], [0.88, 0], [0.93, 1], [1, 1]];
+  /* On the way back the lid turns solid while it is still lifted out of frame, then slides down as metal (no ghostly half-lid over the die) */
+  const LID_A = [[0, 1], [0.1, 1], [0.165, 0], [0.866, 0], [0.872, 1], [1, 1]];
   const LID_Y = [[0, 0], [0.08, 0], [0.17, 7], [0.87, 7], [0.95, 0], [1, 0]];
 
   /* Chapter text and pinned labels */
