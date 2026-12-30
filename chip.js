@@ -327,6 +327,7 @@ function build() {
   };
 
   /* ---------- Loop ---------- */
+  const hero = stage.querySelector(".chap-hero");
   let W = 1, H = 1, target = 0, prog = 0, visible = true, last = 0, dprCap = 2;
   const ro = new ResizeObserver(() => {
     W = pin.clientWidth; H = pin.clientHeight;
@@ -384,9 +385,12 @@ function build() {
     const aspect = W / H, portrait = aspect < 0.85;
     const fitH = ext / (2 * tanHalf * 0.9);
     const fitW = ext / (2 * tanHalf * aspect * (portrait ? 0.92 : side ? 0.5 : 0.8));
-    const dist = Math.max(fitH, fitW);
+    /* Short, wide windows: the headline reaches down into the opening shot, so shrink and lower the chip to clear it */
+    const open = portrait ? 0 : 1 - smooth(0.07, 0.14, p);
+    const need = open && hero ? clamp((hero.offsetTop + hero.offsetHeight) / H - 0.41, 0, 0.16) * open : 0;
+    const dist = Math.max(fitH, fitW) * (1 + need * 3.5);
     const visH = 2 * dist * tanHalf, visW = visH * aspect;
-    let ox = 0, oy = -lift * visH;
+    let ox = 0, oy = -(lift - need * 0.4) * visH;
     if (portrait) oy -= Math.abs(side) * visH * 0.2;
     else ox = -side * visW * 0.25;
     camera.position.set(tx + ox, ty + oy, dist);
