@@ -494,6 +494,7 @@
       L.push(["Link", "Email Ashwathram", openUrl("mailto:" + (F.email || "prathapashwathram@gmail.com"))]);
       (S.socials || []).forEach(function (s) { L.push(["Link", s[0], openUrl(s[1])]); });
       L.push(["Link", "Data centre tracker (live demo)", openUrl(F.tracker ? F.tracker.url : "https://ashwathram.ca/dc-deal-tracker/site/")]);
+      L.push(["Link", "Way-back machine (older versions of this site)", openUrl("wayback/")]);
       [["all", "Both"], ["tech", "Engineer (Waterloo CS)"], ["biz", "Business (Laurier BBA)"]].forEach(function (v) { L.push(["View", "Read as " + v[1] + (root.dataset.lens === v[0] ? " · current" : ""), function () { apply(v[0], true, true); }]); });
       L.push(["Setting", simple ? "Switch to the Full view" : "Switch to the Simple view", function () { modeSwitch(simple ? "full" : "simple"); }]);
       if (!simple && window.matchMedia("(pointer: fine)").matches) L.push(["Setting", (store.get("ap1-cursor") === "system" ? "Use the AP1 cursor" : "Use my system cursor"), function () { var sys = store.get("ap1-cursor") !== "system"; store.set("ap1-cursor", sys ? "system" : "ap1"); if (window.AP1Cursor) window.AP1Cursor.enable(!sys); }]);
