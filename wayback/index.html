@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Way-back machine | Ashwathram Prathap</title>
+  <meta name="description" content="Past versions of ashwathram.ca.">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; }
+    html, body { height: 100%; }
+    body { display: flex; flex-direction: column; background: #07090d; color: #e9edf3; font: 400 15px/1.45 Geist, system-ui, sans-serif; }
+    header { padding: 12px 16px 0; }
+    .top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+    h1 { font-size: 16px; font-weight: 600; }
+    a { color: #e8c268; text-underline-offset: 3px; }
+    .line { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 12px; }
+    .stop { position: relative; padding: 18px 8px 10px 0; background: none; border: 0; border-top: 2px solid #2a3140; color: #8c96a8; font: inherit; text-align: left; cursor: pointer; }
+    .stop::before { content: ""; position: absolute; top: -7px; left: 0; width: 12px; height: 12px; border: 2px solid #4a5468; background: #07090d; transform: rotate(45deg); transform-origin: center; }
+    .stop b { display: block; color: inherit; font-weight: 500; }
+    .stop small { font: 400 11px/1.4 "Geist Mono", ui-monospace, monospace; }
+    .stop[aria-pressed="true"] { color: #e9edf3; border-top-color: #e8c268; }
+    .stop[aria-pressed="true"]::before { background: #e8c268; border-color: #e8c268; }
+    .stop:focus-visible { outline: 2px solid #e8c268; outline-offset: -2px; }
+    .about { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0 10px; color: #8c96a8; font-size: 13px; }
+    .about a { white-space: nowrap; }
+    iframe { flex: 1; width: 100%; border: 0; border-top: 1px solid #2a3140; background: #07090d; }
+    /* wide screens: one slim bar, so the framed site keeps its height */
+    @media (min-width: 900px) {
+      header { display: grid; grid-template-columns: auto minmax(360px, 560px) 1fr auto; align-items: center; gap: 0 24px; padding-bottom: 6px; }
+      .top, .about { display: contents; }
+      h1 { grid-area: 1 / 1; } .top a { grid-area: 1 / 4; }
+      .line { grid-area: 1 / 2; margin-top: 8px; } .stop { padding: 8px 8px 0 0; }
+      .about > * { grid-row: 1; grid-column: 3; justify-self: start; font-size: 13px; }
+      #about { padding-bottom: 14px; } #full { align-self: end; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="top"><h1>Way-back machine</h1><a href="../">Back to today</a></div>
+    <div class="line" role="group" aria-label="Version of the site">
+      <button type="button" class="stop"><b>First site</b><small>Nov 2026</small></button>
+      <button type="button" class="stop"><b>Two worlds</b><small>Nov to Dec 2026</small></button>
+      <button type="button" class="stop"><b>AP1 chip</b><small>Dec 2026, today</small></button>
+    </div>
+    <p class="about"><span id="about" aria-live="polite"></span><a id="full">Full screen</a></p>
+  </header>
+  <iframe id="view" title="The selected version of ashwathram.ca"></iframe>
+  <script>
+    var V = [
+      ["v1/", "One clean page: projects, experience, leadership."],
+      ["v2/", "Split into a CS side and a business side, with a view switch."],
+      ["../", "A 3D chip that opens up as you scroll."]
+    ];
+    var stops = document.querySelectorAll(".stop"), view = document.getElementById("view");
+    var about = document.getElementById("about"), full = document.getElementById("full");
+    var at = -1;
+    function go(i) {
+      if (i === at || !V[i]) return;
+      at = i;
+      stops.forEach(function (s, n) { s.setAttribute("aria-pressed", String(n === i)); });
+      about.textContent = V[i][1];
+      full.href = V[i][0];
+      /* replace, so the Back button leaves this page instead of stepping through the frame */
+      var url = new URL(V[i][0], location.href).href;
+      if (view.src) view.contentWindow.location.replace(url); else view.src = url;
+      history.replaceState(null, "", "?v=" + (i + 1));
+    }
+    /* Inside the frame, links that leave the site open in a new tab (most sites refuse to be framed) */
+    view.addEventListener("load", function () {
+      var doc = view.contentDocument;
+      if (!doc) return;
+      doc.addEventListener("click", function (e) {
+        var a = e.target.closest && e.target.closest("a[href]");
+        if (!a) return;
+        var u = new URL(a.href, doc.baseURI);
+        if (/\/wayback\//.test(u.pathname) && !/\/wayback\/v\d\//.test(u.pathname)) { e.preventDefault(); return; }
+        if (u.origin !== location.origin || /\.pdf$/i.test(u.pathname)) { a.target = "_blank"; a.rel = "noopener"; }
+      }, true);
+    });
+    stops.forEach(function (s, i) { s.addEventListener("click", function () { go(i); }); });
+    addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") go(at - 1);
+      if (e.key === "ArrowRight") go(at + 1);
+    });
+    var want = Number(new URLSearchParams(location.search).get("v")) - 1;
+    go(V[want] ? want : 0);
+  </script>
+</body>
+</html>

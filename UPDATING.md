@@ -113,3 +113,7 @@ Older or low-power devices (fewer than 4 CPU cores, under 4 GB memory, Data Save
 - **Behaviour**: `site.js` replaced the inline script: one key handler, the menu, lenses, links, reading meters, achievements, the tour.
 - **Full vs Simple**: decided in the boot script in `<head>`. Simple never loads Three.js, chip.js, cursor.js or fx.js. `?mode=simple` / `?mode=full` override for the visit.
 - **Stills**: `assets/ap1-hero-wide.jpg` and `assets/ap1-hero-portrait.jpg` are the first-paint posters, `assets/ap1-die.jpg` is the Simple still. All three are rendered from the real scene; re-render them if the chip changes.
+
+## Way-back machine (`wayback/`)
+
+`wayback/index.html` shows the major versions. `wayback/v1/` and `wayback/v2/` are frozen copies (not indexed by search engines; their résumé links point to the current `resume.pdf`). When you do the next big redesign, copy the old page into `wayback/v3/` and add a stop in `wayback/index.html`. Check the copy for anything you have since removed or corrected.
