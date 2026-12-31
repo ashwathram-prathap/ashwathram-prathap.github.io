@@ -16,10 +16,10 @@ window.SITE = {
 
   /* ---------- Shared facts: one source for every place a number appears ---------- */
   facts: {
-    engine: { model: "Qwen2.5-7B", precision: "4-bit", throughput: "22.3", memory: "4.09 GiB", relative: "82%", before: 29, after: 97, speedup: "3.1×" },
+    engine: { model: "Qwen2.5-7B", precision: "4-bit", throughput: "22.3", memory: "4.10 GiB", relative: "82%", before: 29, after: 97, speedup: "3.1×" },
     tracker: {
       url: "https://ashwathram.ca/dc-deal-tracker/site/", build: "30 Nov 2026", checked: "16 Nov 2026",
-      projects: 40, deals: 17, provinces: 5, rows: 567, sources: 53, tests: 125,
+      projects: 40, deals: 17, provinces: 5, rows: 567, sources: 53, tests: 166,
       record: { name: "eStruxture CAL-3", id: "P001", place: "Rocky View County, Alberta",
         design: "90 MW", computing: "70 MW",
         why: "Same facility, two scopes: the design rating covers the whole building, and 70 MW of it is available to computing equipment.",
@@ -36,7 +36,7 @@ window.SITE = {
     ["DC.TRACKER", "follow a number to its source", "#tracker", "all tech biz", "both"],
     ["FRC.FUND", "$100K+ team sponsorship", "#frc", "all biz", "bba"],
     ["UNIMATE.NPU", "two sponsor awards", "#unimate", "all tech", "cs"],
-    ["CUBE.IMU", "balancing on a corner", "#cube", "all tech", "cs"],
+    ["CUBE.IMU", "built to balance on a corner", "#cube", "all tech", "cs"],
     ["POLICY.BUDGET", "a $4M/yr request, drafted", "#mp-office", "biz", "bba"],
     ["CAREER.OS", "the system behind my search", "#careeros", "all tech biz", "both"]
   ],
@@ -99,7 +99,7 @@ window.SITE = {
       title: "LLM Inference Engine",
       params: [
         ["Decode throughput", "22.3 tok/s", "Qwen2.5-7B, 4-bit"],
-        ["Memory", "4.09 GiB", "Qwen2.5-7B, 4-bit"],
+        ["Memory", "4.10 GiB", "Qwen2.5-7B, 4-bit"],
         ["Throughput vs llama.cpp", "82%", "Of llama.cpp's decode throughput, byte-identical weights (not 82% faster)"],
         ["Weight bandwidth", "29 → 97 GB/s", "After a 4-bit GPU kernel fix"],
         ["Decode speed-up", "3.1×", "Reported for the same kernel fix"]
@@ -117,14 +117,14 @@ window.SITE = {
       detailsLabel: "Scope and checks",
       figBizLabel: "A sourced record", figLabel: "Evidence pipeline",
       fig: "pipeline", figBiz: "record", caption: "DC.TRACKER · evidence pipeline",
-      figAlt: "Diagram: 53 source pages become 567 evidence rows, pass a schema validator and 125 tests, and build an offline map site, an Excel workbook and a brief",
+      figAlt: "Diagram: 53 source pages become 567 evidence rows, pass a schema validator and 166 tests, and build an offline map site, an Excel workbook and a brief",
       meta: "Built with Codex · 2026",
       title: "Canadian Data Centre Deal Tracker",
       params: [
         ["Projects", "40", "Across 5 provinces, build of 30 Nov 2026"],
         ["Deals", "17", "Each backed by a source quote"],
         ["Evidence rows", "567", "All matched to 53 source pages by a Python checker"],
-        ["Tests", "125", "Plus a schema validator, gating one build"]
+        ["Tests", "166", "Plus a schema validator, gating one build"]
       ],
       facts: [["Build", "One build outputs an offline map site, an Excel workbook and a brief."]],
       stack: ["Python", "pytest", "JavaScript", "Codex"],
@@ -205,7 +205,7 @@ window.SITE = {
         ["State-feedback control", "200 Hz", "Planned rate for the STM32F411 port, in progress"]
       ],
       facts: [
-        ["What it does", "A cube that balances on its corner using three reaction wheels, as a first step toward building a UAV from scratch."],
+        ["What it does", "A cube being built to balance on its corner using three reaction wheels, as a first step toward building a UAV from scratch."],
         ["My part", "IMU reads, quaternion orientation math and the PID loop on the Arduino prototype. Now porting the controller to an STM32F411, redesigning the flywheel and brackets, and learning PCB design."]
       ],
       stack: ["Arduino C++", "STM32", "IMU"],
@@ -309,7 +309,7 @@ window.SITE = {
         kicker: "ENGINE.GPU · Waterloo CS",
         title: "Running a 7B model on my MacBook.",
         lead: ["22.3", "tokens/s", "Qwen2.5-7B · 4-bit decode"],
-        more: [["4.09 GiB", "memory, same run"], ["82%", "of llama.cpp's throughput, byte-identical weights"]],
+        more: [["4.10 GiB", "memory, same run"], ["82%", "of llama.cpp's throughput, byte-identical weights"]],
         note: "C++20 and Apple Metal, built by directing Codex agents.",
         link: ["See the benchmark", "#engine"]
       },

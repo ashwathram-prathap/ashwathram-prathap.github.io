@@ -704,7 +704,7 @@
     var tr = $("#ticker-track"); if (!tr) return;
     var t = F.tracker || {};
     var Q = [["FRC", "$100K+", "raised by our team"], ["BUDGET", "$4M/yr", "requested, 5 yrs"], ["DC.DEALS", String(t.deals || 17), "snapshot " + (t.build || "")], ["DC.PROJ", String(t.projects || 40), "sourced"],
-      ["EVIDENCE", String(t.rows || 567), "rows"], ["TESTS", String(t.tests || 125), "gate the build"], ["PIVOT", "2", "sponsor awards (team)"], ["BIZ.TEAM", "12", "students I led"], ["SUMMER", "2027", "open to co-op"]];
+      ["EVIDENCE", String(t.rows || 567), "rows"], ["TESTS", String(t.tests || 166), "gate the build"], ["PIVOT", "2", "sponsor awards (team)"], ["BIZ.TEAM", "12", "students I led"], ["SUMMER", "2027", "open to co-op"]];
     var html = Q.map(function (q) { return '<span class="tk"><b>' + q[0] + "</b> <i>" + q[1] + "</i> " + q[2] + "</span>"; }).join("");
     tr.innerHTML = html + (simple || calm ? "" : '<span aria-hidden="true">' + html + "</span>");
   })();
