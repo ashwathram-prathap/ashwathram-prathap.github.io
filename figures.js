@@ -265,7 +265,7 @@
       leader(g, center[0], center[1], lx, h * 0.38, "IMU · quaternion attitude", "right");
       leader(g, center[0] + 6, center[1] + 14, lx, h * 0.56, "STM32F411", "right");
       leader(g, bottom[0], bottom[1], lx, h * 0.74, "goal: balance on one corner", "right");
-      text(g, "500 Hz attitude filter · 200 Hz state feedback", 14, 18, { size: 10, a: 0.55 });
+      text(g, "target: 500 Hz attitude filter · 200 Hz feedback", 14, 18, { size: 10, a: 0.55 });
       text(g, "step toward a scratch-built UAV", 14, h - 16, { size: 10, a: 0.55 });
     }
   };
