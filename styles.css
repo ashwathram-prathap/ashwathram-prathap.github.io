@@ -1089,6 +1089,9 @@ ol.revs > li[data-side="bba"] .rev-role h3 { font-family: var(--serif); font-wei
 .simple .ticker-track { flex-wrap: wrap; width: auto; height: auto; row-gap: 0.4rem; padding: 0.4rem 0; }
 .simple .ticker { height: auto; }
 .tour-btn[hidden], .tour-end[hidden], .copy[hidden] { display: none !important; }
+.wayback-btn { font-size: 0.82rem; color: var(--fg); text-decoration: none; background: rgba(12, 12, 16, 0.6); border: 1px solid var(--gold); border-radius: 999px; height: 34px; padding: 0 0.85rem; display: inline-flex; align-items: center; gap: 0.4rem; white-space: nowrap; }
+.wayback-btn:hover { background: rgba(229, 180, 43, 0.16); }
+.wayback-btn[hidden] { display: none; }
 @media (max-width: 430px) { .wm-bba { display: none; } }
 @media (max-width: 760px) {
   .ach-toast { top: calc(var(--nav-h) + 8px); bottom: auto; right: 0.75rem; left: 0.75rem; max-width: none; }
