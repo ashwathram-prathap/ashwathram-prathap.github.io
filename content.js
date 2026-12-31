@@ -270,7 +270,7 @@ window.SITE = {
   socials: [
     ["GitHub", "https://github.com/ashwathram-prathap"],
     ["LinkedIn", "https://www.linkedin.com/in/ashwathram-prathap/"],
-    ["X", "https://x.com/ashwaprathap"]
+    ["X", "https://x.com/ashwabuilds"]
   ],
   channel: [
     ["TikTok", "https://www.tiktok.com/@ashwa.builds"],
