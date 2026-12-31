@@ -1,0 +1,247 @@
+% Intro microeconomics cheat sheet: US Letter, 2 sides, Ch. 1-9 front, Ch. 10-20 back. Compile with pdfLaTeX (Overleaf default).
+% Text size: change \fs below. Print at 100% ("Actual size"), double-sided, flip on long edge.
+\documentclass[letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[sfdefault,condensed]{roboto}
+\usepackage[margin=0.25in]{geometry}
+\usepackage{graphicx,multicol,xcolor,tikz,xspace,amsmath,amssymb,array,textcomp}
+\newcommand\fs{7.65pt}\newcommand\ld{8.4pt}
+\definecolor{dem}{HTML}{1F5FD1}\definecolor{sup}{HTML}{C81E35}\definecolor{ink}{HTML}{132033}
+\definecolor{yl}{HTML}{FFE98A}\definecolor{gr}{HTML}{0B6B40}\definecolor{or}{HTML}{B86A00}\definecolor{eg}{HTML}{0B5C38}
+\setlength{\parindent}{0pt}\setlength{\columnsep}{7pt}\setlength{\columnseprule}{0.25pt}
+\setlength{\fboxsep}{0.8pt}\setlength{\tabcolsep}{1.8pt}\pagestyle{empty}\sloppy
+\hyphenpenalty=300\emergencystretch=1.5em\clubpenalty=3000\widowpenalty=3000\renewcommand{\arraystretch}{0.93}
+\newcommand\up{\ensuremath{\uparrow}\xspace}\newcommand\dn{\ensuremath{\downarrow}\xspace}
+\newcommand\so{\ensuremath{\Rightarrow}\xspace}\newcommand\x{\ensuremath{\times}}\newcommand\ar{\,\ensuremath{\to}\,}\newcommand\dv{\ensuremath{\div}\xspace}
+\newcommand\m{\ensuremath{-}}\newcommand\hf{\textonehalf}\renewcommand\ge{\ensuremath{\geq}\xspace}
+\let\Sub\textsubscript
+\newcommand\PB{P\Sub{B}\xspace}\newcommand\PS{P\Sub{S}\xspace}\newcommand\PW{P\Sub{W}\xspace}\newcommand\PA{P\Sub{A}\xspace}
+% chapter bar
+\newcommand\ch[2]{\par\penalty-200\vskip2pt plus 3pt{\setlength{\fboxsep}{1.3pt}\colorbox{ink}{\makebox[\dimexpr\hsize-2.6pt][l]{\color{white}\bfseries #1\enspace #2}}}\par\nobreak\vskip.6pt}
+\newcommand\tp[1]{\par{\bfseries\color{dem}#1.} }
+\newcommand\tq[1]{\par{\bfseries\color{dem}#1} }
+\newcommand\bad[1]{\par{\bfseries\color{sup}Trap.} #1}
+\newcommand\eg[1]{\par{\color{eg}\textbf{Ex.} #1}}
+% yellow: \f inline, \F its own full-width line
+\newcommand\f[1]{\colorbox{yl}{\bfseries #1}}
+\newcommand\F[1]{\par\vskip.5pt\noindent\colorbox{yl}{\parbox{\dimexpr\hsize-1.6pt}{\raggedright\bfseries #1}}\par\nobreak\vskip.5pt}
+\newsavebox\fx
+\newcommand\tb[1]{\par\vskip1pt\sbox\fx{#1}\hbox to\hsize{\hfil\ifdim\wd\fx>\hsize\resizebox{\hsize}{!}{\usebox\fx}\else\usebox\fx\fi\hfil}\par\vskip1pt}
+\newcommand\hl{\hline\rule{0pt}{1.02\ht\strutbox}}
+% graphs: \gp = two side by side (title, drawing)
+\tikzset{g/.style={x=.0735in,y=.062in,line width=.65pt,every node/.style={font=\fontsize{5.4}{5.6}\selectfont,inner sep=.7pt}}}
+\newcommand\one[2]{\begin{tikzpicture}[g,baseline=(current bounding box.north)]\useasboundingbox(-1.5,-1.7)rectangle(11.2,11.4);\node[font=\fontsize{5.6}{5.8}\selectfont\bfseries,anchor=base]at(4.8,10.4){#1};\draw[line width=.45pt](0,9.8)--(0,0)--(9.8,0);#2\end{tikzpicture}}
+\newcommand\gp[4]{\par\nobreak\vskip1pt\hbox to\hsize{\one{#1}{#2}\hfil\one{#3}{#4}}\par\vskip.5pt}
+\newcommand\Dl{\draw[dem](0,9.5)--(9,0.5)node[right]{D};}\newcommand\Sl{\draw[sup](0,0.5)--(9,9.5)node[right]{S};}
+\newcommand\dt[2]{\draw[densely dotted,line width=.4pt](#1)--(#2);}
+\newcommand\w[2]{\par\hangindent=.7em ``#1'' \so \textbf{#2}}
+
+\long\def\front{%
+\ch{1}{Core principles}
+\tp{Cost--benefit} Do it if benefit \ge cost. \f{Surplus = benefit \m{} cost}. Count money, time, comfort, everything. \eg{Show worth \$120, ticket \$75, transit \$15 \so surplus \$30.}
+\tp{Opportunity cost (OC)} Value of the \textbf{next-best} alternative. Economic cost = out-of-pocket + OC. \textbf{Ignore sunk costs} (paid, can't get back). A free ticket still costs your time. \eg{Paid \$80, now sick \so stay home, the \$80 is gone either way.}
+\tp{Marginal} ``How many?'' \so one more while \f{MB \ge MC} (equal counts). Stop at the first unit with MC $>$ MB.
+\tp{Interdependence} Your choice depends on your other choices, other people, other markets, the future. \textbf{Framing}: same facts, new wording (90\% live / 10\% die). \textbf{Scarcity} \so every choice gives something up.
+\tq{Seller's minimum price} = MC. \eg{Wants \$900, accepts \$600, offered \$450 \so no sale.}
+\tp{Hiring} \f{MB of a worker = marginal product \x{} price} vs.\ wage in the \textbf{same time unit}. Given totals? Subtract first. \eg{Totals 10, 30, 46, 58, 64 \so MP 20, 16, 12, 6. \x\$100 = 2,000, 1,600, 1,200, 600 vs.\ \$1,100 a week \so hire 3.} \eg{Wraps per hour 18, 15, 12, 9, 6, \$3 each \so MB 54, 45, 36, 27, 18 vs.\ \$20 an hour \so hire 4 (shift length doesn't matter).}
+\tp{PPF} On = efficient. Inside = wasteful. Outside = impossible for now. \f{OC of 1 X = max Y \dv max X}. \eg{80 wheat or 40 cars \so 1 car = 2 wheat, 1 wheat = \hf{} car.} \eg{Give up 90 chairs for 30 desks \so 5 desks = 15 chairs.}
+\gp{Both goods \x2: OC same}{\draw[dem](0,4.5)node[left]{Y}--(4.5,0)node[below]{X};\draw[dem,dashed](0,9)--(9,0);\draw[->,line width=.5pt](2.6,2.6)--(4.1,4.1);}{Only X better: OC changes}{\draw[dem](0,7)node[left]{Y}--(4,0)node[below]{X};\draw[dem,dashed](0,7)--(8.6,0);\draw[->,line width=.5pt](2.4,3.4)--(3.9,3.4);\node at(6.6,5){OC of X \dn};\node at(6.6,3.9){OC of Y \up};}
+\ch{2}{Demand}
+\tp{Buyer} Buy while MB \ge P. \textbf{Demand curve = MB curve}; slopes down because MB diminishes. Market demand = add \textbf{quantities} at each price. \eg{MB 12, 9, 7, 4, 2: P \$8 \so 2 units, P \$6 \so 3. At \$9 Ana buys 3, Ben 4 \so market 7.}
+\F{Own price changes \so move ALONG the curve (``quantity demanded''). Anything else \so the curve SHIFTS (``demand'').}
+\tb{\begin{tabular}{@{}l|l|l@{}}&\textbf{Demand right}&\textbf{Demand left}\\\hl Normal good&income \up&income \dn\\Inferior good&income \dn&income \up\\Substitute's price&\up&\dn\\Complement's price&\dn&\up\\Expected price&will rise: buy now&will fall: wait\\More users&network effect&congestion\\Buyers, tastes&more, popular&fewer, scare\end{tabular}}
+\eg{Consoles cheap to sell games (complements). Fewer jobs around \so more people study (time costs less). Bike price \up \so helmet demand \dn. Phones expected to get cheaper \so demand today \dn.}
+\ch{3}{Supply}
+\tp{Seller} Sell while P \ge MC. \textbf{Supply curve = MC curve.} Slopes up: diminishing marginal product \so MC \up. (Twice the customers in a fixed kitchen needs \textbf{more} than twice the workers.) \eg{MC 3, 4, 6, 8, 10 and P \$8 \so sell 4.}
+\tp{In MC} Only \textbf{variable} costs: beans, extra hours, bandwidth. \textbf{Not} rent or equipment (fixed).
+\F{Cheaper to make one more \so supply right. Costlier \so left.}
+\textbf{Right}: input price \dn, better technology, more sellers, P \up of a \textbf{complement in production} (leather \up \so beef \up).
+\par\textbf{Left}: input price \up, P \up of a \textbf{substitute in production} (corn \up \so soy \dn), sellers expect P \up.
+\bad{Expectations are opposite: buyers rush in, sellers hold back. Income, tastes and population never shift supply.}
+\tp{Perfect competition} Many buyers and sellers, identical goods, everyone a price-taker.
+\ch{4}{Equilibrium}
+P too low \so shortage \so P \up. P too high \so surplus \so P \dn. P stuck \so \f{traded = min(Qd, Qs)}. \eg{\$90: Qd 500, Qs 380 \so 380 sold. Always sold out \so price should \textbf{rise}.}
+\tp{Steps} Which curve? Which way? Then read P and Q. D moves P and Q the \textbf{same} way, S \textbf{opposite}.
+\tb{\begin{tabular}{@{}lcc|lcc|lcc@{}}&P&Q&&P&Q&&P&Q\\\hl D\up&\up&\up&S\up&\dn&\up&D\up S\up&?&\up\\D\dn&\dn&\dn&S\dn&\up&\dn&D\dn S\dn&?&\dn\\&&&&&&D\up S\dn&\up&?\\&&&&&&D\dn S\up&\dn&?\end{tabular}}
+\textbf{Double shift}: what both push the same way is certain, the other is ``?''. \eg{Coffee fad + bad harvest \so P \up sure, Q ?. Cheaper solar panels + power bills \up \so Q \up sure, P ?. P \dn and Q \dn \so only D \dn.}
+\ch{5}{Elasticity}
+\F{E = \%change in Q \dv \%change in P (Q on top)\\ Midpoint: \%change = (new \m{} old) \dv average of the two}
+$|$E$|>1$ elastic, $<1$ inelastic, 0 = vertical, infinite = horizontal. \eg{\$4\ar{}6, Q 11k\ar{}9k: \m20\% \dv 40\% = 0.5, inelastic.}
+\tp{More elastic} More substitutes, \textbf{narrow} definition (Coke vs.\ soft drinks), easy to compare prices, not a necessity, \textbf{more time}. At one point, flatter = more elastic.
+\F{Inelastic: P and revenue move TOGETHER. Elastic: they move OPPOSITE ways. Revenue is max where E = 1.}
+\gp{Same line, different E}{\draw[dem,line width=1pt](0,9)--(4.5,4.5);\draw[or,line width=1pt](4.5,4.5)--(9,0);\fill(4.5,4.5)circle(1pt);\node[right]at(2.3,7.6){elastic};\node[right]at(4.8,5){E = 1};\node[right]at(6.7,2.9){inelastic};}{Total revenue = P \x{} Q}{\draw[gr]plot[smooth]coordinates{(0,0)(1.5,4.4)(3,7)(4.5,8)(6,7)(7.5,4.4)(9,0)};\dt{4.5,8}{4.5,0}\node[below]at(4.5,0){E = 1};\node[below]at(9,0){Q};}
+\eg{P = 20 \m{} Q: P 12\ar{}13, revenue 96\ar{}91. P 4\ar{}5, revenue 64\ar{}75.}
+\tq{Income E} = \%Q \dv \%income: $<$0 inferior, 0--1 necessity, $>$1 luxury. \eg{\$900\ar{}1,100 = 20\%, Q +10\% \so 0.5. Income \m20\%, noodles +10\% \so \m0.5 inferior.}
+\tq{Cross-price E} = \%Q of X \dv \%P of Y: \textbf{+ substitutes, \m{} complements. Keep the signs.} \eg{Tea P \m10\%, juice Q \m15\% \so +1.5 substitutes.}
+\tq{Supply E} = \%Qs \dv \%P. Elastic with easy inputs and more time. Beachfront land: very inelastic.
+\ch{6}{Taxes, subsidies, controls}
+\F{\PB{} \m{} \PS{} = tax. Revenue = tax \x{} new Q. DWL = \hf{} \x{} tax \x{} drop in Q.}
+Tax on sellers: S \textbf{up} by the tax. On buyers: D \textbf{down}. \textbf{Same result} either way. Buyers' share = \PB{} \m{} P*, sellers' = P* \m{} \PS. \textbf{The more inelastic (steeper) side pays more.} \eg{Arena can't add seats \so it pays most. Many close rivals \so seller pays most (its demand is elastic).}
+\gp{Tax (yellow = DWL)}{\fill[dem!18](0,3.6)rectangle(3.1,6.4);\fill[yl](3.1,6.4)--(4.5,5)--(3.1,3.6);\Dl\Sl\draw[sup,dashed](0,3.3)--(6.1,9.4);\node[left]at(5.4,8.9){S+tax};\node at(1.5,5){rev.};\node[left]at(0,6.4){\PB};\node[left]at(0,3.6){\PS};}{Subsidy (yellow = DWL)}{\fill[yl](4.5,5)--(5.9,6.4)--(5.9,3.6);\Dl\Sl\draw[sup,dashed](2.3,0)--(9,6.7)node[right]{S\m s};\dt{0,6.4}{5.9,6.4}\dt{0,3.6}{5.9,3.6}\node[left]at(0,6.4){\PS};\node[left]at(0,3.6){\PB};}
+\tp{Solve any tax} (1) D = S gives Q*, P*. (2) D price \m{} S price = tax gives new Q. (3) Plug Q into D for \PB, into S for \PS. \eg{P = 150 \m{} 10Q, P = 30 + 5Q \so Q* 8, P* 70. Tax 30: 120 \m{} 15Q = 30 \so Q 6, \PB{} 90, \PS{} 60. Buyers 20, sellers 10, revenue 180, DWL 30.}
+\eg{Was \$10. Now buyers pay 12, sellers keep 9 \so tax 3: buyers 2, sellers 1.}
+\tq{Subsidy} = negative tax. \f{\PS{} \m{} \PB{} = subsidy}. Paid to buyers: D up by s. To sellers: S down by s. Q \up, inelastic side \textbf{gains} more, DWL = too many units. \eg{P = 100 \m{} Q, P = 20 + Q, s = 20 \so Q 40\ar{}50, \PB{} 50, \PS{} 70, cost 1,000, DWL 100.}
+\tb{\begin{tabular}{@{}l|l|l|l@{}}&Binds if&Result&Traded\\\hl\textbf{Ceiling} (rent)&below P*&shortage&Qs\\\textbf{Floor} (min.\ wage)&above P*&surplus&Qd\\\textbf{Quota} (milk)&below Q*&P \up to D at Qmax&Qmax\end{tabular}}
+\bad{Ceiling above P* or floor below P* \so \textbf{not binding}, nothing changes.} \eg{P = 100 \m{} Q, P = 20 + Q, P* 60. Ceiling 40 \so Qd 60, Qs 20, sold 20, shortage 40. Floor 80 \so Qd 20, Qs 60, surplus 40. Quota 30 \so P = \$70.}
+\tp{Hit a target Q} Tax = D price \m{} S price at that Q. Floor = D price at that Q.
+\ch{7}{Welfare and efficiency}
+\F{CS = under D, above P. PS = above S, under P. Triangle = \hf{} \x{} base \x{} height.}
+\F{DWL = \hf{} \x{} $|$Q* \m{} Q$|$ \x{} gap between MB and MC at Q}
+\gp{Too few (yellow = DWL)}{\fill[dem!20](0,9.5)--(3,6.5)--(3,5)--(0,5);\fill[sup!18](0,5)--(3,5)--(3,3.5)--(0,.5);\fill[yl](3,6.5)--(4.5,5)--(3,3.5);\Dl\Sl\node at(1.2,6.4){CS};\node at(1.2,3.6){PS};\node[below]at(3,0){Q};\node[below]at(4.5,0){Q*};\dt{3,3.5}{3,0}\dt{4.5,5}{4.5,0}}{Too many: MC $>$ MB}{\fill[yl](4.5,5)--(6,6.5)--(6,3.5);\Dl\Sl\node[below]at(6.1,0){Q};\node[below]at(4.5,0){Q*};\dt{6,3.5}{6,0}\dt{4.5,5}{4.5,0}}
+\eg{P = 12 \m{} Q, P = 3 + \hf Q \so Q 6, P 6, CS 18, PS 9. Cap at 4: MB 8, MC 5 \so DWL \hf\x2\x3 = 3.}
+\tq{Efficient} = max total surplus. \textbf{Production}: lowest-MC sellers. \textbf{Allocation}: highest-MB buyers. \textbf{Quantity}: MB = MC. \textbf{Efficiency} = size of the pie, \textbf{equity} = how it's split. Willingness to pay reflects ability to pay.
+\tp{Market failures} Market power (too little), externalities, private information, irrationality, government limits.
+\ch{8}{Comparative advantage}
+\textbf{Absolute} = fewer inputs, can be in everything. \textbf{Comparative} = \textbf{lower OC}, never in both goods. Specialize by comparative.
+\F{TIME per unit: OC of X = time X \dv time Y\\ OUTPUT: OC of X = output Y \dv output X}
+\eg{Time. Sam: toast 10 min, soup 30 \so soup = 3 toasts. Kim: 5, 20 \so 4. Sam makes soup, though slower.} \eg{Output. Canada 6 lumber or 3 tractors \so tractor = 2. Brazil 4 or 1 \so 4. Canada makes tractors.}
+\tp{Gains} Total output after specializing \m{} before. \eg{Ana: shirt 20 min, hat 30. Bo: 60, 40. Each does 4 h shirts, 2 h hats: 16 shirts + 7 hats. After: Ana 18 shirts, Bo 9 hats \so +2, +2.}
+\ch{9}{International trade}
+\tb{\begin{tabular}{@{}l|c|c|c|c|c|c@{}}&P&Made&Bought&CS&PS&Total\\\hl\textbf{\PW{} $<$ \PA{}: import}&\dn&\dn&\up&\up&\dn&\up\\\textbf{\PW{} $>$ \PA{}: export}&\up&\up&\dn&\dn&\up&\up\end{tabular}}
+\F{Gain from trade = \hf{} \x{} amount traded \x{} $|$\PW{} \m{} \PA{}$|$}
+\gp{Import = Qd \m{} Qs}{\fill[yl](2.5,3)--(4.5,5)--(6.5,3);\Dl\Sl\draw(0,3)node[left]{\PW}--(8.6,3);\draw[<->,line width=.5pt](2.5,2.2)--(6.5,2.2);\node[below]at(4.5,2.1){imports};\node at(4.5,3.8){gain};}{Export = Qs \m{} Qd}{\fill[yl](2.5,7)--(4.5,5)--(6.5,7);\Dl\Sl\draw(0,7)node[left]{\PW}--(8.6,7);\draw[<->,line width=.5pt](2.5,7.7)--(6.5,7.7);\node[above]at(4.5,7.8){exports};\node at(4.5,6.3){gain};}
+\PW{} changes \so home price follows. \PW{} \up: exporter exports \textbf{more}, importer imports \textbf{less}.
+\F{Tariff: price = \PW{} + t. Revenue = t \x{} imports LEFT (area E). DWL = \hf{} \x{} t \x{} drop in imports (D + F).}
+\par\nobreak\vskip1pt\hbox to\hsize{\begin{tikzpicture}[g,x=.1in,y=.056in,baseline=(current bounding box.center)]\draw[line width=.45pt](0,9.5)--(0,0)--(9,0);\fill[yl](1.5,2)--(3,3.5)--(3,2);\fill[yl](6,3.5)--(7.5,2)--(6,2);\fill[dem!18](3,2)rectangle(6,3.5);\Dl\Sl\draw(0,2)--(8.6,2)node[right]{\PW};\draw(0,3.5)--(8.6,3.5)node[right]{+t};\node at(.9,2.75){C};\node at(2.6,2.45){D};\node at(4.5,2.75){E};\node at(6.4,2.45){F};\end{tikzpicture}\hfil\parbox{.84in}{\raggedright\textbf{C} to home sellers\\\textbf{E} tax revenue\\\textbf{D} costly home output\\\textbf{F} lost buying\\\textbf{C+D+E+F} = CS lost}}\par
+\tp{Quota} Same price as the tariff, but E goes to \textbf{licence holders}. \f{DWL = D + F, plus E if they are foreign}.
+\eg{P = 1,000 \m{} 10Q, P = 200 + 6Q, \PA{} 500. \PW{} 350: buy 65, make 25, import 40, gain \hf\x40\x150 = 3,000. Tariff 60: import 24, revenue 1,440, DWL \hf\x60\x16 = 480. \PW{} 650: buy 35, make 75, export 40.} Tariff so high nobody imports \so revenue 0. \eg{P = 60 \m{} Q, P = Q, \PW{} 20: buy 40, make 20, import 20, gain \hf\x20\x10 = 100.} \eg{\$20 tariff, home output +8k, buying \m12k \so imports \m20k \so DWL \hf\x20\x20k = \$200k.}
+\tp{Sources of advantage} Endowments, climate, human capital, \textbf{acquired} (learning by doing, scale).
+\tp{Reasons to limit trade} Security, \textbf{infant industry} (shield until they can compete), fair play, standards, jobs. Slow inspections = \textbf{non-tariff barrier}.
+\tp{Rules} GATT \so WTO (1995). \textbf{Most-favoured-nation}: treat partners alike. \textbf{National treatment}: imports like home goods once inside. \textbf{Free-trade area} (CUSMA, CETA, CPTPP) \so \textbf{customs union} (+ common external policy, Mercosur) \so \textbf{common market} (+ labour and capital move, EU).
+\ch{?}{Question words \so answer (Ch.\ 1--9)}
+\w{for certain}{double shift: the one they agree on}
+\w{already paid, non-refundable}{sunk, ignore}
+\w{worded differently}{framing effect}
+\w{depends on what others do}{interdependence}
+\w{more users, more useful}{network effect}
+\w{same land, same machines}{substitutes in production}
+\w{made together}{complements in production}
+\w{units actually sold}{min(Qd, Qs)}
+\w{how much does revenue change}{elastic or inelastic?}
+\w{who bears the tax}{the inelastic side}
+\w{collected from buyers instead}{no difference}
+\w{total benefits, bigger pie}{efficiency}
+\w{fair, who gains}{equity}
+\w{better at everything}{absolute advantage}
+\w{who should make it}{lower OC}
+\w{young firms need time}{infant industry}
+\w{rents to licence holders}{quota}
+\w{common external policy}{customs union}
+\par\textbf{Line from a graph}: P = start height $\pm$ (rise \dv run) \x{} Q. \eg{\$150 at Q 0, \$0 at Q 15 \so P = 150 \m{} 10Q.}
+\ch{!}{Check before you circle}
+\newcommand\ck[1]{\par\hangindent=.7em\textbullet\ ##1}
+\ck{Elasticity: Q on top, midpoint, keep the sign.}
+\ck{Ceiling or floor: does it bind? Sold = short side.}
+\ck{Comparative advantage: hours per unit, or units per hour?}
+\ck{Hiring: marginal, not total. Same time unit as the wage.}
+\ck{Demand shifts, or only quantity demanded?}
+\ck{Tax: the buyers' \textbf{share} is \PB{} \m{} P*, not \PB.}
+\ck{DWL: is there a \hf? Is Q in thousands?}
+\ck{Revenue uses the \textbf{new} quantity.}
+\ck{Supply shift from income or tastes? Never.}
+\ck{Free trade: total surplus \up, but someone loses.}
+\F{Stuck? Circle it, move on, come back at the end. Check your units.}
+}
+
+\long\def\back{%
+\ch{10}{Externalities and public goods}
+\F{MSC = MPC + MEC. Negative \so market makes too MUCH. Tax = MEC.\\ MSB = MPB + MEB. Positive \so too LITTLE. Subsidy = MEB.}
+\gp{Negative: Q* where MSC = D}{\fill[yl](3.25,6.25)--(4.5,7.5)--(4.5,5);\Dl\Sl\draw[or](0,3)--(6.5,9.5);\node[left]at(5.8,9){MSC};\dt{3.25,6.25}{3.25,0}\dt{4.5,5}{4.5,0}\node[below]at(3.1,0){Q*};\node[below]at(4.8,0){Qm};}{Positive: Q* where MSB = S}{\fill[yl](4.5,5)--(4.5,7.5)--(5.75,6.25);\Dl\Sl\draw[or](2.5,9.5)--(9,3)node[right]{MSB};\dt{5.75,6.25}{5.75,0}\dt{4.5,5}{4.5,0}\node[below]at(4.3,0){Qm};\node[below]at(6,0){Q*};}
+DWL = \hf{} \x{} $|$Qm \m{} Q*$|$ \x{} MEC. Surplus at market Q = surplus at Q* \m{} DWL. \eg{D 20 \m{} Q, MPC 2 + Q, MEC 4 \so Qm 9, Q* 7, tax \$4, DWL \hf\x2\x4 = 4.} \eg{D 10 \m{} .5Q, S .5Q, MSC 2 + .5Q \so Q* 8, Qm 10. Best 32, DWL 2, so market surplus 30.}
+\tp{Coase} Clear property rights + cheap bargaining \so efficient. The right only decides \textbf{who pays}. Fails with many people or unclear rights. \eg{Drums worth \$50 to them, cost you \$30, you own the quiet \so they pay you \$30--50 and play.}
+\tp{Cap and trade} Total is fixed, permits are traded, cuts happen where \textbf{cheapest}. Cheap cutter: cuts a lot, sells permits. \textbf{Bans} are blunt: the efficient amount is often not zero.
+\tb{\begin{tabular}{@{}l|l|l@{}}&\textbf{Rival}&\textbf{Nonrival}\\\hl\textbf{Excludable}&private: pizza&club: streaming, gym\\\textbf{Not}&common: fish, beach&public: defence, lights\end{tabular}}
+\textbf{Public} \so free riders, too little. \textbf{Common} \so tragedy, overused; fix with access rights or catch limits. Markets work best for excludable + rival.
+\ch{11}{Labour market}
+\F{MRPL = marginal product \x{} price of output. Hire while MRPL \ge wage.}
+\eg{\$6 smoothie, MP 40, 30, 20, 10, wage \$120 \so MRPL 240, 180, 120, 60 \so hire 3.}
+\tp{Labour demand right} Product demand \up (\textbf{derived demand}), productivity \up, hiring subsidy. \textbf{Left}: payroll tax, insurance, other non-wage costs. \textbf{Cheaper machines}: \textbf{scale} effect \up (make more) vs.\ \textbf{substitution} \dn (replace workers); bigger one wins.
+\tp{Labour supply right} Immigration, cheaper childcare, lower income tax. \textbf{Left}: wage \up in a \textbf{rival} job, retirements. Own wage = move along.
+\tp{Raise in pay} \textbf{Substitution}: leisure costs more \so work more. \textbf{Income}: richer \so work less. Raise + fewer hours \so income effect won (supply bends back). Lottery win = only income effect. \textbf{Extensive} = work or not, \textbf{intensive} = how many hours. Market supply still slopes up: new people enter.
+\eg{Tutors: demand \up, rival wages \up \so W \up sure, jobs ?. Taxis: demand \dn, drivers leave \so jobs \dn sure, W ?.}
+\ch{12}{Why wages differ}
+\textbf{Human capital}: school makes you productive, skill is used. \textbf{Signalling}: proves ability, unrelated field; must be \textbf{costlier for weaker people}. Everyone has it \so no signal. \textbf{Efficiency wage}: pay above market for effort when it's hard to monitor. \textbf{Compensating differential}: risky or unpleasant \so pay \up; nice job \so pay \dn. \textbf{Superstars}: taste for the best + cheap reach.
+\gp{Monopsony (one employer)}{\draw[dem](0,9.5)--(9,0.5)node[right,xshift=-1pt]{\tiny MRPL};\Sl\draw[or](0,.5)--(4.5,9.5);\node[left]at(4.2,9){MC lab.};\fill(3,3.5)circle(1pt);\dt{3,6.5}{3,0}\dt{4.5,5}{4.5,0}\draw[dashed](0,5)node[left]{min}--(4.5,5);\dt{0,3.5}{3,3.5}\node[left]at(0,3.5){W};\node[below]at(2.8,0){L};\node[below]at(5.2,0){L comp.};}{One person's labour supply}{\draw[sup]plot[smooth]coordinates{(1.5,.8)(4,3)(5.8,5.4)(5.5,7.4)(4.2,9.2)};\node[right]at(5.1,8.4){income wins};\node[right]at(5,3){substitution};\node[right]at(5,2){wins};\node[left]at(0,9){W};\node[below]at(8.5,0){hours};}
+\tp{Minimum wage} Competitive \so unemployment. \textbf{Monopsony} pays W $<$ MRPL and hires too few, so a moderate minimum can raise wage \textbf{and} jobs. \textbf{Unions} raise bargaining power.
+\tp{Discrimination} \textbf{Taste} = prejudice (competition shrinks only this one), \textbf{implicit} = unconscious, \textbf{statistical} = group averages, \textbf{institutional} = rules (referrals only). A raw pay gap isn't proof: compare similar workers. R\'esum\'e studies change only the name.
+\ch{13}{Inequality and poverty}
+Most to least unequal: \textbf{wealth} (stock; top 20\% own 63\%), \textbf{annual income} (flow; top fifth 12\x{} the bottom), \textbf{permanent income}, \textbf{consumption} (4\x, smoothed by saving). Quartile 25\%, \textbf{quintile 20\%}, decile 10\%. First quintile cut-off = 20th percentile. All incomes double \so ratios same. \textbf{High mobility} = child's income depends little on parents' (Canada passes on about 25\%).
+\tp{Poverty} \textbf{Absolute} = can't afford basics. \textbf{Relative} = far behind others; rises if only the rich gain. Canada: \textbf{Market Basket Measure}, adjusted for local prices. World line \$2.15 a day.
+\F{METR = (extra tax + lost benefits) \dv extra income}
+Near 100\% \so \textbf{poverty trap}. \eg{+\$400: tax 80, credit 20, housing 60 \so 160/400 = 40\%. +\$5,000 but \$200 worse off \so trap.}
+\tq{Redistribute?} For: \textbf{diminishing marginal utility} (\$100 matters more to the poor). Against: \textbf{leaky bucket} (admin, weaker incentives, avoidance).
+\tp{Tools} \textbf{Social insurance} pays after an event: EI, CPP, workers' comp. \textbf{Means-tested} = low income: CCB, OAS, GST credit, CWB. \textbf{In-kind} = the good itself: housing, lunches. Cheap childcare cuts the \textbf{cost of working}; cash doesn't. Income tax \textbf{progressive}, sales tax \textbf{regressive} (bigger share from the poor).
+\ch{14}{Market power}
+\tb{\begin{tabular}{@{}l|l|l|l|l@{}}&Firms&Product&Entry&Long-run profit\\\hl\textbf{Perfect comp.}&many&identical&free&0, flat demand\\\textbf{Monopolistic}&many&\textbf{different}&free&0\\\textbf{Oligopoly}&few&either&hard&possible\\\textbf{Monopoly}&one&unique&blocked&possible\end{tabular}}
+Oligopoly = \textbf{strategic interdependence} (wireless, Visa). More substitutes \so more elastic \so less power.
+\F{(1) Q where MR = MC. (2) Go UP to demand for the price.}
+\F{MR = new price (output effect) \m{} price cut \x{} OLD Q (discount effect)\\ P = a \m{} bQ \so MR = a \m{} 2bQ}
+MR $>$ MC \so sell more. MR $<$ MC \so sell less, raise P. No exact match \so last unit with MR \ge MC. Price-taker: MR = P.
+\gp{One price: DWL}{\fill[yl](3,6.5)--(4.8,4.7)--(3,3.5);\Dl\draw[or](0,9.5)--(4.75,0)node[above right]{MR};\draw[sup](0,1.5)--(9,7.5)node[right]{MC};\fill(3,6.5)circle(1pt);\fill(3,3.5)circle(1pt);\dt{0,6.5}{3,6.5}\dt{3,6.5}{3,0}\node[left]at(0,6.5){P};\node[below]at(3,0){Q};\node[above]at(5.3,5.5){best};}{Perfect discrimination}{\fill[sup!16](0,9.5)--(7.5,2)--(0,2);\Dl\draw[sup](0,2)--(9,2)node[right]{MC};\dt{7.5,2}{7.5,0}\node[below]at(7.5,0){Q*};\node at(2.6,4){all profit};\node at(5.9,7.6){CS 0, DWL 0};}
+\eg{\$9\ar{}8, sales 4\ar{}5: 8 \m{} 4 = \$4. \$5\ar{}4, 7\ar{}8: 4 \m{} 7 = \m\$3.} \eg{P 90, 80, 70, 60 for 1--4 \so TR 90, 160, 210, 240 \so MR 90, 70, 50, 30. MC 20, 30, 45, 50 \so sell 3 at \$70.} \eg{P = 50 \m{} 2Q, MC 10: 50 \m{} 4Q = 10 \so Q 10, P 30. Best Q 20 \so DWL \hf\x10\x20 = 100.}
+A price ceiling where D = MC \textbf{raises} output. Too low \so can't cover fixed cost.
+\tp{Policy} \textbf{Collusion}: rivals fix prices, rig bids. \textbf{Predatory pricing}: below cost until rivals quit. \textbf{Mergers} that lessen competition. \textbf{Natural monopoly}: one network is cheapest, AC keeps falling (water). \textbf{Patents}: more innovation vs.\ higher prices. Innovation peaks at \textbf{moderate} competition. Imports limit local power.
+\ch{15}{Profit, entry, exit}
+\F{Economic profit = revenue \m{} explicit \m{} implicit\\ = (P \m{} AC) \x{} Q}
+Implicit = salary and benefits given up + \textbf{interest} on savings (not the savings). Zero is fine: equals your next-best option. \eg{150k \m{} 70k \m{} 60k job \m{} 5\% of 100k (5k) = \$15k \so start.}
+AC = AFC + AVC. AFC always falls, AVC rises, so AC is U-shaped. \eg{Revenue 140k, costs 80k, quit a 60k job, 50k savings at 6\% \so 140 \m{} 80 \m{} 60 \m{} 3 = \m\$3k \so don't.} \eg{Fixed 200, \$6 each, 50 units \so AC \$10.} \textbf{How much? MR vs.\ MC. In or out? P vs.\ AC.}
+\gp{P $>$ AC: green = profit}{\fill[gr!18](0,4.5)rectangle(3,6.5);\Dl\draw[gr]plot[smooth]coordinates{(.9,9)(1.7,6.2)(3,4.5)(5,3.8)(7,4.4)(8.6,6)}node[right]{AC};\dt{3,6.5}{3,0}\node[left]at(0,6.5){P};\node[below]at(3,0){Q};}{Long run: P = AC, profit 0}{\draw[gr]plot[smooth]coordinates{(1.1,9.4)(2,6.6)(3.2,4.9)(5,4.1)(7,4.7)(8.6,6.2)}node[right]{AC};\draw[dem](0,7.6)--(8.6,.2)node[above right]{D};\fill(3.2,4.85)circle(1pt);\dt{3.2,4.85}{3.2,0}\dt{0,4.85}{3.2,4.85}\node[left]at(0,4.85){P};\node[below]at(3.2,0){Q};}
+\textbf{Entry}: each firm's D shifts left, gets flatter. \textbf{Exit} (P $<$ AC): survivors' D right and steeper, losses shrink.
+\tp{Barriers} \textbf{Demand}: switching costs, loyalty, network effects. \textbf{Supply}: learning by doing (experience), economies of scale (size), key inputs. \textbf{Rules}: patents, licences. \textbf{Deterrence}: spare capacity, cash, many brands, tough reputation.
+\ch{16}{Price discrimination}
+Needs \textbf{market power}, \textbf{no resale}, and a way to spot willingness to pay. \textbf{Perfect}: each pays their max \so MR = D, \f{efficient Q, DWL 0, CS 0}. \eg{P = 20 \m{} Q, MC 4: one price \so Q 8, P 12. Perfect \so Q 16, CS 0.}
+\tp{Groups} MR = MC in \textbf{each}; \f{inelastic group pays more}. Traits: easy to verify, hard to change. \eg{MC 20. P = 100 \m{} 10Q \so Q 4, \$60. P = 60 \m{} 4Q \so Q 5, \$40.} New buyers only, above MC \so CS, PS, total all \up.
+\tp{Hurdles} Must bother \textbf{high}-WTP buyers more: waiting (paperback), versions, coupons, haggling, sales. More of the same good = \textbf{quantity discount}; different goods = \textbf{bundling}.
+\ch{17}{Strategy}
+\textbf{Five forces}: rivals, entrants, substitutes, supplier power, buyer power (\textbf{not} government). Stronger \so less profit. Price war: similar goods, visible prices, easy switching.
+\F{Want the most customers \so locate CLOSE (middle). Want less price competition \so go FAR.}
+Two candidates \so \textbf{median voter}. \textbf{Ads}: D right \textbf{and} steeper. Identical goods \so whole industry advertises. Informative ads cut search costs and prices. Both spend, nobody gains = arms race, business stealing.
+\tq{Bargaining power} = your \textbf{next-best alternative}. \textbf{Hold-up}: after a \textbf{relationship-specific} investment, the partner squeezes you. Fix: contract first, reputation, vertical integration. \eg{Max to pay = with \m{} without = 10 \m{} (5 + 3) = \$2M.} \textbf{Make}: no hold-up, lower transaction costs. \textbf{Buy}: specialists, sharper incentives.
+\ch{18}{Game theory}
+\F{Fix the rival's move, underline your best payoff, repeat for both. Two underlines in a cell = Nash equilibrium.}
+{\renewcommand{\arraystretch}{1.12}\tb{\begin{tabular}{@{}l|cc@{}}\textbf{A, B}&B high&B low\\\hl A high&90, 90&40, \underline{110}\\A low&\underline{110}, 40&\underline{60}, \underline{60}\end{tabular}\hskip5pt\begin{tabular}{@{}l|cc@{}}\textbf{A, B}&B mall&B park\\\hl A mall&5, 4&\underline{9}, \underline{6}\\A park&\underline{7}, \underline{8}&4, 3\end{tabular}}}
+Nash = nobody gains by changing \textbf{alone}; not always the best outcome. \textbf{Prisoner's dilemma}: both cheat, both worse off (cartels, ads, aquifer, chores). \textbf{Coordination}: several equilibria (bank run = bad one); fix with talk, focal points, laws.
+\tp{Sequential} \textbf{Backward induction: solve the LAST mover first.} \eg{B first. Mall \so A picks park (7$>$5) \so B gets 8. Park \so A picks mall (9$>$4) \so B gets 6. B picks mall.} \textbf{First mover} shapes what is left, \textbf{second mover} sees it first.
+\tp{Repeated} Known last round \so unravels, cheat from the start. No known end \so cooperation \textbf{possible}. \textbf{Grim trigger}: cooperate until one cheat, then never. \eg{Cheat: +20 once, \m30 every year after.} Threats must be \textbf{credible}. Ultimatum game: people reject unfair splits.
+\ch{19}{Private information}
+\F{KNEW something before the deal = adverse selection. DOES something after the deal = moral hazard.}
+\tp{Adverse selection, sellers know} Offer = $\sum$ share \x{} value. Good ones leave, recalculate. \eg{50 bad (\$2k), 50 good (\$10k): offer 6,000 \so 30 good wanting 8k leave. 50 bad, 20 good: 4,286 \so those wanting 5k leave \so only bad at \$2k.}
+\tp{Buyers know} Premium = \textbf{average} risk \x{} payout; only people above average buy. \eg{\$10k loss, risks 2, 6, 12, 20, 30\%: 14\% \so \$1,400 \so last two buy. Then \$2,500 \so only the 30\%.} Problem = \textbf{too few trades}.
+\tp{Fixes} Reviews, labs, \textbf{signals costlier for bad types} (warranty), disclosure, menus that make people sort themselves (collateral = low rate), \textbf{mandates}, subsidies.
+\tp{Moral hazard} Insured \so less care. \textbf{Principal} hires, \textbf{agent} acts, effort hidden (shareholders/CEO, owner/mechanic). Fix: \textbf{monitor} (GPS), complements (good tools), \textbf{a stake} (deductible, shares, bonus), pick well.
+\ch{20}{Uncertainty}
+\F{EV = $\sum$ chance \x{} payoff. Fair bet: EV = 0.}
+\textbf{Averse} (curve bends) rejects fair bets, may take good ones. \textbf{Neutral} = straight line. \textbf{Loving} seeks them. MU falls slower \so less averse. Taking a bet with EV $>$ 0 tells you nothing.
+\par\nobreak\vskip1pt\hbox to\hsize{\begin{tikzpicture}[g,x=.088in,y=.062in,baseline=(current bounding box.center)]\draw[line width=.45pt](0,9.8)--(0,0)--(9.6,0);\draw[gr]plot[smooth]coordinates{(.6,.6)(1.5,4)(3,6.2)(5,7.8)(7,8.7)(9,9.3)}node[right]{U};\draw[dashed](1.5,4)--(8,9);\fill(4.75,6.5)circle(1pt);\dt{0,6.5}{4.75,6.5}\dt{4.75,6.5}{4.75,0}\dt{3.3,6.5}{3.3,0}\node[below left]at(4,0){sure \$};\node[below right]at(4.3,0){expected \$};\fill[or](3.3,6.5)circle(1pt);\node[left]at(0,6.5){EU};\end{tikzpicture}\hfil\parbox{.83in}{\raggedright\textbf{Table question:} average the \textbf{utilities}, then find the \textbf{sure} income with that utility.}}\par
+\eg{50\% \$20k (U 40), 50\% \$80k (U 80) \so EU 60. Table: \$38k has U 60 \so \$38k, not \$50k.}
+\tp{Cut risk} \textbf{Spread}: share one risk. \textbf{Diversify}: many unrelated risks (can't remove \textbf{systematic}: recession). \textbf{Hedge}: lock a price, less downside \textbf{and} upside. \textbf{Insurance}: \f{fair premium = chance \x{} loss}. \eg{5\% \x{} 4,000 = 200 fair. 2\% \x{} 30,000 = 600 $<$ 750, not fair, averse may still buy.} \textbf{Information} = bad outcomes avoided \x{} value. \eg{30\%\ar{}10\% of 20 days = 4 \x{} \$15 = \$60.}
+\tp{Biases} (System 1 fast, System 2 careful) \textbf{availability}: easy to recall. \textbf{Anchoring}: first number. \textbf{Representativeness}: stereotype. \textbf{Overconfidence}. \textbf{Focusing}: one feature. \textbf{Loss aversion}: losses hurt more.
+\ch{?}{Question words \so answer (10--20)}
+\w{bystanders}{externality}
+\w{watch without paying}{free rider}
+\w{can't monitor, pays extra}{efficiency wage}
+\w{only employer in town}{monopsony}
+\w{identical, price-taker}{perfect competition}
+\w{files are hard to move}{switching costs}
+\w{all my friends are on it}{network effects}
+\w{from experience / from size}{learning by doing / scale}
+\w{useful to only one client}{hold-up}
+\w{better off cheating either way}{prisoner's dilemma}
+\w{before signing / after signing}{adverse selection / moral hazard}
+\w{whole economy}{systematic risk}
+\w{locks in a price}{hedge}
+\ch{!}{Check before you circle}
+\newcommand\ck[1]{\par\hangindent=.7em\textbullet\ ##1}
+\ck{Market power: price is on \textbf{demand}, not where MR = MC.}
+\ck{Discount effect uses the \textbf{old} quantity.}
+\ck{Corrective tax = \textbf{external} cost only, not MSC.}
+\ck{Subtract interest on savings, not the savings.}
+\ck{Average the \textbf{utilities}, not the incomes.}
+\ck{Insurance: compare the premium with your \textbf{own} risk.}
+\ck{Nash doesn't mean best for both.}
+}
+\begin{document}\fontsize{\fs}{\ld}\selectfont\parskip=.5pt plus .7pt\raggedright
+\begin{multicols*}{4}\front\end{multicols*}\newpage
+\begin{multicols*}{4}\back\end{multicols*}
+\end{document}
