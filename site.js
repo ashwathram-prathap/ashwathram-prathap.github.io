@@ -826,7 +826,7 @@
 
   /* ---------- Full only: the 3D chip, the cursors, the effects, the side pins ---------- */
   if (!simple) {
-    var m = document.createElement("script"); m.type = "module"; m.src = "chip.js?v=20261220a";
+    var m = document.createElement("script"); m.type = "module"; m.src = "chip.js?v=20261230a";
     m.onerror = function () { root.classList.remove("ap1-loading"); root.classList.add("ap1-static"); };
     document.body.appendChild(m);
     ["fx.js?v=20261220a", "cursor.js?v=20261220a"].forEach(function (src) { var s = document.createElement("script"); s.src = src; s.async = false; document.body.appendChild(s); });
