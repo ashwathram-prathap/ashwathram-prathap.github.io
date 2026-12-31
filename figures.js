@@ -118,7 +118,7 @@
         var ty = h * 0.72 - k * (h * 0.15);
         leader(g, A[0], A[1], Math.max(A[0] + 20, w * 0.58), ty, A[2], "right", A[3] + "0.9)");
       });
-      text(g, "Qwen2.5-7B · 4-bit · 22.3 tok/s · 4.09 GiB", 14, h - 16, { size: 10, a: 0.55 });
+      text(g, "Qwen2.5-7B · 4-bit · 22.3 tok/s · 4.10 GiB", 14, h - 16, { size: 10, a: 0.55 });
     },
 
     /* Data centre tracker: sources become evidence, pass the gate, ship three outputs */
@@ -138,7 +138,7 @@
       }
       text(g, "567 evidence rows", x2 + bw / 2, y + bh / 2 + 14, { align: "center", size: 10.5 });
       /* the gate */
-      box(g, x3, y - bh / 2, bw, bh, "schema\nvalidator\n+ 125 tests", { stroke: GOLD + "0.95)", color: GOLD + "1)", grow: false, size: 10 });
+      box(g, x3, y - bh / 2, bw, bh, "schema\nvalidator\n+ 166 tests", { stroke: GOLD + "0.95)", color: GOLD + "1)", grow: false, size: 10 });
       /* outputs */
       var outs = ["offline map site", "Excel workbook", "brief"], oy = [y - bh * 0.85, y, y + bh * 0.85];
       outs.forEach(function (s, k) { box(g, x4, oy[k] - 16, w * 0.15, 32, s, { size: 10 }); });
@@ -264,7 +264,7 @@
       leader(g, anchors[0][0], anchors[0][1], lx, h * 0.2, "reaction wheel ×3", "right", GOLD + "1)");
       leader(g, center[0], center[1], lx, h * 0.38, "IMU · quaternion attitude", "right");
       leader(g, center[0] + 6, center[1] + 14, lx, h * 0.56, "STM32F411", "right");
-      leader(g, bottom[0], bottom[1], lx, h * 0.74, "balances on one corner", "right");
+      leader(g, bottom[0], bottom[1], lx, h * 0.74, "goal: balance on one corner", "right");
       text(g, "500 Hz attitude filter · 200 Hz state feedback", 14, 18, { size: 10, a: 0.55 });
       text(g, "step toward a scratch-built UAV", 14, h - 16, { size: 10, a: 0.55 });
     }
@@ -288,7 +288,7 @@
       term(g, s[0], 14, y + rowH / 2 - 2, { size: 10, a: 0.85 });
       term(g, String(s[1]), 150 + bw * (calm ? 1 : grow) + 8, y + rowH / 2 - 2, { size: 12, weight: 600 });
     });
-    term(g, "Log scale · 5 provinces · 125 tests pass", 14, h - 18, { size: 10, a: 0.6 });
+    term(g, "Log scale · 5 provinces · 166 tests pass", 14, h - 18, { size: 10, a: 0.6 });
     term(g, "All sourced", w - 14, 18, { size: 10, align: "right", color: GRN + "1)" });
   };
 
@@ -429,7 +429,7 @@
     var ys = [h * 0.12, h * 0.34, h * 0.56];
     box(g, cx - bw / 2, ys[0], bw, bh, "53 source pages", { size: 10 });
     box(g, cx - bw / 2, ys[1], bw, bh, "567 evidence rows", { size: 10 });
-    box(g, cx - bw / 2, ys[2], bw, bh, "validator + 125 tests", { size: 10, stroke: GOLD + "0.95)", color: GOLD + "1)" });
+    box(g, cx - bw / 2, ys[2], bw, bh, "validator + 166 tests", { size: 10, stroke: GOLD + "0.95)", color: GOLD + "1)" });
     arrow(g, cx, ys[0] + bh + 3, cx, ys[1] - 3, INK + "0.6)");
     arrow(g, cx, ys[1] + bh + 3, cx, ys[2] - 3, INK + "0.6)");
     var outs = ["map site", "Excel", "brief"], ow = (w - 40) / 3, oy = h * 0.8;
