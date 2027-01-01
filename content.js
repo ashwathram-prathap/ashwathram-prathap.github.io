@@ -152,7 +152,7 @@ window.SITE = {
     },
     {
       id: "unimate", side: "cs", show: "all tech", order: { all: 4, tech: 3, biz: 9 },
-      summary: "I co-led a four-person team at Pivot Hacks 2026 and built the Chrome extension for a voice planner in 12 hours.",
+      summary: "I co-led a four-person team at Pivot Hacks 2026 and built most of the Chrome extension for a voice planner made in 12 hours.",
       lead: ["2", "sponsor awards", "Best Use of Snowflake · Best Use of Backboard.io"],
       detailsLabel: "Team results",
       fig: "voice", figBiz: "", caption: "UNIMATE.NPU · voice to plan",
@@ -166,7 +166,7 @@ window.SITE = {
       ],
       facts: [
         ["What it does", "A voice-first planner for overloaded students, shipped as a mobile app and Chrome extension. You talk through your day; it pulls out tasks and constraints and tells you the one thing to do now, what's next and what can wait."],
-        ["My part", "Co-led the team of 4 and built the whole Chrome extension."]
+        ["My part", "Co-led the team of 4 and built most of the Chrome extension."]
       ],
       stack: ["TypeScript", "Node.js", "Snowflake Cortex", "ElevenLabs"],
       links: [["See the project on Devpost", "https://devpost.com/software/unimate-iu6ye8"]]
@@ -215,6 +215,14 @@ window.SITE = {
 
   /* ---------- Experience (newest first) ---------- */
   experience: [
+    {
+      id: "dataannotation", when: "Dec 2026 to now", side: "cs", show: "all tech", tag: "CS",
+      title: "AI Code Evaluator (Contract)", org: "DataAnnotation, remote",
+      bullets: [
+        ["Review AI-generated code for errors and compare outputs from AI models as an independent contractor.", ""],
+        ["Test AI models on coding tasks, find bugs in their output, and assess the quality of their reasoning.", ""]
+      ]
+    },
     {
       id: "frc", when: "2024 to 2026", side: "both", show: "all tech biz", tag: "CS × BBA",
       title: "Team Lead & Business Lead, FIRST Robotics Competition", org: "Bishop P. F. Reding CSS, Milton",
