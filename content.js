@@ -191,7 +191,7 @@ window.SITE = {
     },
     {
       id: "cube", side: "cs", show: "all tech", order: { all: 3, tech: 2, biz: 9 },
-      summary: "Evan Chiu and I are building a cube that's supposed to balance on one corner. It doesn't yet. I lead the software, Evan leads the hardware, and we help each other.",
+      summary: "Evan Chiu and I are building a cube that's supposed to balance on one corner. It doesn't yet. I do the software, Evan does the hardware, and we help each other.",
       lead: ["4", "days", "to a first Arduino prototype"],
       detailsLabel: "Prototype and STM32 port",
       fig: "cube", figBiz: "", caption: "CUBE.IMU · schematic, not a recording",
