@@ -217,10 +217,11 @@ window.SITE = {
   experience: [
     {
       id: "dataannotation", when: "Dec 2026 to now", side: "cs", show: "all tech", tag: "CS",
-      title: "AI Code Evaluator (Contract)", org: "DataAnnotation, remote",
+      title: "LLM Code Evaluator (Contract)", org: "DataAnnotation, remote",
       bullets: [
         ["Review AI-generated code for errors and compare outputs from AI models as an independent contractor.", ""],
-        ["Test AI models on coding tasks, find bugs in their output, and assess the quality of their reasoning.", ""]
+        ["Test AI models on coding tasks, find bugs in their output, and assess the quality of their reasoning.", ""],
+        ["Probe AI models for confidently wrong answers by checking their claims against the code itself.", ""]
       ]
     },
     {
