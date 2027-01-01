@@ -6,12 +6,13 @@
 - LLM Inference Engine: a large language model inference engine built from scratch in C++20 and Apple Metal by directing Codex AI coding agents. Runs GPT-2 and Qwen2.5 (0.5B and 7B). Qwen2.5-7B in 4-bit decodes at 22.3 tokens/s in 4.10 GiB, about 82% of llama.cpp's speed on byte-identical weights; a 4-bit GPU kernel fix gave 3.1x faster decode.
 - Reaction-Wheel Balancing Cube (in progress, with Evan Chiu): being built to balance on its corner using three reaction wheels; it does not balance yet. Ashwathram does the software and helps with hardware; Evan does the hardware and helps with software. The Arduino control code (IMU, quaternions, PID) was written with Codex and edited by hand; they are now porting it to an STM32F411.
 - Canadian Data Centre Deal Tracker: a sourced map of Canada's data centre buildout (40 projects, 17 deals, 5 provinces), every fact backed by a verbatim source quote, built with Codex. Live: https://ashwathram.ca/dc-deal-tracker/site/
-- UniMate: AI academic planning assistant built in 12 hours by a team of four at Pivot Hacks 2026; he built the Chrome extension. Won Best Use of Snowflake and Best Use of Backboard.io.
+- UniMate: AI academic planning assistant built in 12 hours by a team of four at Pivot Hacks 2026; he built most of the Chrome extension. Won Best Use of Snowflake and Best Use of Backboard.io.
 - Dibs: a daily game where each answer can belong to one person worldwide that night, built in 72 hours with Codex and Claude. Live: https://dibs.here
 - claude-career-os: a public template for running a co-op search with Claude, with 9 skills and 8 scheduled tasks. Source: https://github.com/ashwathram-prathap/claude-career-os
 - Sidecall: breach-response tool for private-equity portfolios, built by a team of four at Cal Hacks 13.0.
 
 ## Experience and leadership
+- AI Code Evaluator (Contract), DataAnnotation, Dec 2026 to present
 - Social Media & Marketing Consultant, Zebra Canada
 - Policy & Communications Intern, Office of the Member of Parliament, Milton, ON
 - Team Lead & Business Lead, FIRST Robotics Competition team (funds raised alongside teammates)
