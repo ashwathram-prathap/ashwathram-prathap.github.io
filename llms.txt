@@ -12,7 +12,7 @@
 - Sidecall: breach-response tool for private-equity portfolios, built by a team of four at Cal Hacks 13.0.
 
 ## Experience and leadership
-- AI Code Evaluator (Contract), DataAnnotation, Dec 2026 to present
+- LLM Code Evaluator (Contract), DataAnnotation, Dec 2026 to present
 - Social Media & Marketing Consultant, Zebra Canada
 - Policy & Communications Intern, Office of the Member of Parliament, Milton, ON
 - Team Lead & Business Lead, FIRST Robotics Competition team (funds raised alongside teammates)
