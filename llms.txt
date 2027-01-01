@@ -7,6 +7,8 @@
 - Reaction-Wheel Balancing Cube (in progress, with a partner): being built to balance on its corner using three reaction wheels. He wrote the original Arduino control code (IMU, quaternions, PID); now porting to an STM32F411.
 - Canadian Data Centre Deal Tracker: a sourced map of Canada's data centre buildout (40 projects, 17 deals, 5 provinces), every fact backed by a verbatim source quote, built with Codex. Live: https://ashwathram.ca/dc-deal-tracker/site/
 - UniMate: AI academic planning assistant built in 12 hours by a team of four at Pivot Hacks 2026; he built the Chrome extension. Won Best Use of Snowflake and Best Use of Backboard.io.
+- Dibs: a daily game where each answer can belong to one person worldwide that night, built in 72 hours with Codex and Claude. Live: https://dibs.here
+- claude-career-os: a public template for running a co-op search with Claude, with 9 skills and 8 scheduled tasks. Source: https://github.com/ashwathram-prathap/claude-career-os
 - Sidecall: breach-response tool for private-equity portfolios, built by a team of four at Cal Hacks 13.0.
 
 ## Experience and leadership

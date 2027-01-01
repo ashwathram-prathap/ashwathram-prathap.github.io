@@ -140,7 +140,7 @@
       /* the gate */
       box(g, x3, y - bh / 2, bw, bh, "schema\nvalidator\n+ 166 tests", { stroke: GOLD + "0.95)", color: GOLD + "1)", grow: false, size: 10 });
       /* outputs */
-      var outs = ["offline map site", "Excel workbook", "brief"], oy = [y - bh * 0.85, y, y + bh * 0.85];
+      var outs = ["map site", "Excel workbook", "brief"], oy = [y - bh * 0.85, y, y + bh * 0.85];
       outs.forEach(function (s, k) { box(g, x4, oy[k] - 16, w * 0.15, 32, s, { size: 10 }); });
       ink(g, 0.6);
       arrow(g, x1 + bw * 0.8 + 18, y, x2 - 4, y, INK + "0.6)");
@@ -307,13 +307,13 @@
     }
     var y0 = h - 70;
     g.strokeStyle = AMB + "0.3)"; g.beginPath(); g.moveTo(14, y0); g.lineTo(w - 14, y0); g.stroke();
-    var stats = [["Companies", "303"], ["Payments screened", "304"], ["Time", "~1.4 s"], ["Misses*", "0"], ["False holds*", "0"]];
+    var stats = [["Companies", "303"], ["Payments held", "304"], ["Time", "~1.4 s"], ["Misses*", "0"], ["False holds*", "0"]];
     var cw = (w - 28) / stats.length;
     stats.forEach(function (s, i) {
       term(g, s[0], 14 + i * cw, y0 + 18, { size: 9, a: 0.6 });
       term(g, s[1], 14 + i * cw, y0 + 38, { size: 14, weight: 600, color: (/\*$/.test(s[0])) ? GRN + "1)" : undefined });
     });
-    term(g, "\u25A0 = one company screened in the stress test · *across 18 test scenarios", 14, h - 14, { size: 9, a: 0.55 });
+    term(g, "\u25A0 = one company in the test · *on 18 cases we planted", 14, h - 14, { size: 9, a: 0.55 });
   };
 
   /* claude-career-os: chats -> update files -> daily merge -> state -> dashboard -> chats */

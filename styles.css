@@ -1173,3 +1173,7 @@ ol.revs > li[data-side="bba"] .rev-role h3 { font-family: var(--serif); font-wei
 .rp-item:last-child.rp-cur b::before { background: #8B67E0; }
 .rp-item:first-child:not(.rp-cur) b::before, .rp-item:last-child:not(.rp-cur) b::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 2px; margin-right: 0.45rem; vertical-align: 0.08em; border: 1px solid #6F7B92; }
 a[data-resume]::after { content: " \25BE"; font-size: 0.75em; opacity: 0.7; }
+
+/* Phones: keep the tour text above the buttons, and the top bar inside the screen */
+@media (max-width: 760px) { .full .chap-eng, .full .chap-fab, .full .chap-biz, .full .chap-reveal, .full .chap-outro { bottom: calc(7rem + env(safe-area-inset-bottom, 0px)); } }
+@media (max-width: 460px) { .nav-ach { display: none; } }

@@ -60,7 +60,7 @@ window.SITE = {
       side: "cs",
       show: "all tech",
       status: "Live",
-      what: "At 9 PM ET a category drops. Each answer can belong to one person worldwide.",
+      what: "At 9 PM ET a category drops. Each answer can belong to one person worldwide that night.",
       mine: "Built in 72 hours with Codex and Claude.",
       tags: ["Web", "Cloudflare", "Codex"],
       links: [["Play", "https://dibs.here"]]
@@ -71,11 +71,11 @@ window.SITE = {
       side: "both",
       show: "all tech biz",
       status: "Starting January 2027",
-      what: "Short videos about hard tech, explained quickly, and conversations with people building things. On Instagram, TikTok and X. Nothing posted yet.",
+      what: "Short videos about hard tech, explained quickly, and conversations with people building things. On Instagram, TikTok, YouTube and X.",
       mine: "The edit pipeline is part of the experiment.",
       more: "Whisper and FFmpeg prep the footage. Claude cuts, grades and captions on the DaVinci Resolve timeline through a Lua bridge I set up inside Resolve, and I review every edit. A research loop I'm testing breaks reference reels into hooks, pacing and structure, then into my next script and shot list.",
       tags: ["Claude", "DaVinci Resolve", "Lua", "Whisper", "FFmpeg"],
-      links: [["Instagram", "https://www.instagram.com/ashwa.builds/"], ["TikTok", "https://www.tiktok.com/@ashwa.builds"], ["X", "https://x.com/ashwabuilds"], ["Channel email", "mailto:ashwa.builds@gmail.com"]]
+      links: [["Instagram", "https://www.instagram.com/ashwa.builds/"], ["TikTok", "https://www.tiktok.com/@ashwa.builds"], ["YouTube", "https://www.youtube.com/@ashwa.builds"], ["X", "https://x.com/ashwabuilds"], ["Channel email", "mailto:ashwa.builds@gmail.com"]]
     }
   ],
 
@@ -105,10 +105,10 @@ window.SITE = {
         ["Decode speed-up", "3.1×", "Reported for the same kernel fix"]
       ],
       facts: [
-        ["What it is", "A large language model inference engine built from scratch in C++20 and Apple Metal on my MacBook, by directing Codex AI coding agents. It runs GPT-2 and Qwen2.5 (0.5B and 7B), with a BPE tokenizer, KV cache, grouped-query attention and 4-bit quantization. Logits match Hugging Face."]
+        ["What it is", "A large language model inference engine built from scratch in C++20 and Apple Metal on my MacBook, by directing Codex AI coding agents. It runs GPT-2 and Qwen2.5 (0.5B and 7B), with a BPE tokenizer, KV cache, grouped-query attention and 4-bit quantization. Logits match Hugging Face on the short checks."]
       ],
       stack: ["C++20", "Apple Metal", "Codex"],
-      links: []
+      links: [["Read the source", "https://github.com/ashwathram-prathap/metal-llm-engine"]]
     },
     {
       id: "tracker", side: "both", show: "all tech biz", size: "feature", order: { all: 2, tech: 4, biz: 1 },
@@ -117,7 +117,7 @@ window.SITE = {
       detailsLabel: "Scope and checks",
       figBizLabel: "A sourced record", figLabel: "Evidence pipeline",
       fig: "pipeline", figBiz: "record", caption: "DC.TRACKER · evidence pipeline",
-      figAlt: "Diagram: 53 source pages become 567 evidence rows, pass a schema validator and 166 tests, and build an offline map site, an Excel workbook and a brief",
+      figAlt: "Diagram: 53 source pages become 567 evidence rows, pass a schema validator and 166 tests, and build a map site, an Excel workbook and a brief",
       meta: "Built with Codex · 2026",
       title: "Canadian Data Centre Deal Tracker",
       params: [
@@ -126,7 +126,7 @@ window.SITE = {
         ["Evidence rows", "567", "All matched to 53 source pages by a Python checker"],
         ["Tests", "166", "Plus a schema validator, gating one build"]
       ],
-      facts: [["Build", "One build outputs an offline map site, an Excel workbook and a brief."]],
+      facts: [["Build", "One build outputs a live map site, an Excel workbook and a brief."]],
       stack: ["Python", "pytest", "JavaScript", "Codex"],
       links: [["Open the tracker", "https://ashwathram.ca/dc-deal-tracker/site/"]]
     },
@@ -141,7 +141,7 @@ window.SITE = {
       title: "claude-career-os",
       params: [
         ["Custom skills", "9", "Applications, résumé, outreach, posts and more"],
-        ["Scheduled tasks", "7", "Read-only: they gather and remind, never send"]
+        ["Scheduled tasks", "8", "They gather, draft and update trackers. They never send."]
       ],
       facts: [
         ["What it is", "A career operating system built on a single Claude Project: applications, networking, competitions, interview prep, resume and website, run as chats, skills and scheduled tasks that share one source of truth."],
@@ -174,7 +174,7 @@ window.SITE = {
     {
       id: "sidecall", side: "both", show: "all tech biz", order: { all: 5, tech: 5, biz: 2 },
       summary: "Our Cal Hacks team built breach response for private-equity portfolios: when a shared vendor login leaks, related companies are flagged and payments wait for a human.",
-      lead: ["0 / 0", "misses / false holds", "Across 18 test scenarios"],
+      lead: ["0 / 0", "misses / false holds", "On 18 cases we planted ourselves, not a benchmark"],
       detailsLabel: "Test results",
       figBizLabel: "Sample review screen", figLabel: "Breach graph",
       fig: "graph", figBiz: "screen", caption: "SIDECALL.SEC · breach graph",
@@ -182,8 +182,8 @@ window.SITE = {
       meta: "Cal Hacks 13.0 · UC Berkeley · Team of 4 · 2026",
       title: "Sidecall",
       params: [
-        ["Misses / false holds", "0 / 0", "Across 18 test scenarios"],
-        ["Stress-test report", "304 payments", "Screened across 303 companies in about 1.4 s"]
+        ["Misses / false holds", "0 / 0", "On 18 cases we planted ourselves, not a benchmark"],
+        ["One test report", "304 payments held", "Across 303 companies in about 1.4 s, in our test suite"]
       ],
       facts: [["How it decides", "Holds are rule-based. Claude only drafts the alerts that a controller reads before releasing a payment."], ["Team", "Built by a team of four at Cal Hacks 13.0."]],
       stack: ["Convex", "React", "TypeScript", "Claude"],
@@ -261,7 +261,7 @@ window.SITE = {
     },
     {
       id: "senate", when: "2024 to 2026", side: "bba", show: "", tag: "BBA",
-      title: "Lead Senator & Human Rights Council Chair", org: "Halton Catholic District School Board Student Senate",
+      title: "Lead Senator & Human Rights & Equity Council Chair", org: "Halton Catholic District School Board Student Senate",
       bullets: [["Chaired the student senate's Human Rights & Equity Council. The board serves about 36,000 students.", ""], ["Worked with 12+ senators to upgrade a board-wide special education program.", ""]]
     }
   ],
@@ -274,6 +274,7 @@ window.SITE = {
   ],
   channel: [
     ["TikTok", "https://www.tiktok.com/@ashwa.builds"],
+    ["YouTube", "https://www.youtube.com/@ashwa.builds"],
     ["X", "https://x.com/ashwabuilds"],
     ["Instagram", "https://www.instagram.com/ashwa.builds/"],
     ["Channel email", "mailto:ashwa.builds@gmail.com"]
