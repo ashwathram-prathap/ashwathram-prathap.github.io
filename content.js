@@ -191,12 +191,12 @@ window.SITE = {
     },
     {
       id: "cube", side: "cs", show: "all tech", order: { all: 3, tech: 2, biz: 9 },
-      summary: "I wrote the Arduino control loop. My partner handled the CAD.",
+      summary: "Evan Chiu and I are building a cube that's supposed to balance on one corner. It doesn't yet. I lead the software, Evan leads the hardware, and we help each other.",
       lead: ["4", "days", "to a first Arduino prototype"],
       detailsLabel: "Prototype and STM32 port",
       fig: "cube", figBiz: "", caption: "CUBE.IMU · schematic, not a recording",
       figAlt: "Schematic of a cube poised on one corner with three reaction wheels, an IMU and an STM32F411. Illustrative, not footage of the prototype.",
-      meta: "~/balancing-cube · With a partner",
+      meta: "~/balancing-cube · With Evan Chiu",
       wip: true,
       title: "Reaction-Wheel Balancing Cube",
       params: [
@@ -205,8 +205,8 @@ window.SITE = {
         ["State-feedback control", "200 Hz", "Planned rate for the STM32F411 port, in progress"]
       ],
       facts: [
-        ["What it does", "A cube being built to balance on its corner using three reaction wheels, as a first step toward building a UAV from scratch."],
-        ["My part", "IMU reads, quaternion orientation math and the PID loop on the Arduino prototype. Now porting the controller to an STM32F411, redesigning the flywheel and brackets, and learning PCB design."]
+        ["What it does", "A cube being built to balance on its corner using three reaction wheels, as a first step toward building a UAV from scratch. The design follows the open-source remrc/Self-Balancing-Cube."],
+        ["My part", "The software, with help from Evan: IMU reads, quaternion orientation math and the PID loop on the Arduino prototype, using Codex code I checked and edited by hand. We're now porting it to an STM32F411. Evan does the hardware, and I help with that."]
       ],
       stack: ["Arduino C++", "STM32", "IMU"],
       links: []
