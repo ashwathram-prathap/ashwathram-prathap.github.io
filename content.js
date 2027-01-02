@@ -55,6 +55,16 @@ window.SITE = {
       links: [["GitHub", "https://github.com/ashwathram-prathap/market-sim"]]
     },
     {
+      title: "Study guides",
+      side: "cs",
+      show: "all tech",
+      status: "Live",
+      what: "Four free, interactive study sites I made for classmates, with lessons and practice questions.",
+      mine: "Built with AI tools.",
+      tags: ["Web", "JavaScript", "AI tools"],
+      links: []
+    },
+    {
       title: "Dibs",
       fig: "drop",
       side: "cs",

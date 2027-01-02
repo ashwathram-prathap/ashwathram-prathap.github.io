@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CS135 final cram</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="claude:search" content="A one-day cram kit for a CS135 Racket final exam. It has a timed plan for the day, a sheet of code patterns to memorise, practice questions with hidden answers, and short-answer flashcards. Checkboxes track progress.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16191c);--panel:light-dark(#d5dbe0,#22272c);--card:light-dark(#f3f5f7,#1d2125);--ink:light-dark(#111417,#eef1f4);--muted:light-dark(#4d5660,#a3adb8);--line:light-dark(#c3cad1,#343b42);--red:#e8251a;--ok:light-dark(#1f7a3a,#5fd38a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.1;margin:0}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.9em}
+html{scroll-padding-top:64px}
+pre{font:13.5px/1.5 "JetBrains Mono",ui-monospace,monospace;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px;margin:10px 0 0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.top{background:var(--panel);border-bottom:1px solid var(--line)}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;padding:28px 16px 32px}
+.clock{font:700 clamp(48px,9vw,96px)/1 "Inter Tight",sans-serif;letter-spacing:-.02em}
+.clock small{display:block;letter-spacing:0;font:600 15px/1.4 Inter,sans-serif;color:var(--muted);margin-top:8px}
+h1{font-size:clamp(30px,4.5vw,46px);margin:18px 0 10px}
+.lead{color:var(--muted);margin:8px 0 0;max-width:68ch}
+.verdict{border-left:4px solid var(--red);padding:4px 0 4px 14px;margin-top:18px}
+.sched{list-style:none;margin:0;padding:0;background:var(--bg);border:1px solid var(--line);border-radius:10px}
+.sched li{border-bottom:1px solid var(--line)}.sched li:last-child{border:0}
+.sched label{display:grid;grid-template-columns:22px 108px minmax(0,1fr);gap:10px;padding:10px 12px;cursor:pointer;align-items:start}
+.sched .t{font:600 13px/1.6 "JetBrains Mono",monospace;color:var(--muted)}
+.sched .now .t{color:var(--red)}
+.sched li.now{background:color-mix(in srgb,var(--red) 9%,transparent)}
+.sched input:checked~.w{opacity:.5;text-decoration:line-through}
+.muted{color:var(--muted);font-size:14px}
+input[type=checkbox]{width:18px;height:18px;margin:3px 0 0;accent-color:var(--red)}
+nav.scroll{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .row{display:flex;gap:6px;padding:8px 16px;max-width:1240px;margin:0 auto;white-space:nowrap}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;padding:8px 12px;border-radius:999px;border:1px solid var(--line)}
+nav a:hover,nav a:focus-visible{border-color:var(--red);outline:none}
+section{padding:36px 0 8px}
+h2{font-size:clamp(26px,3.6vw,36px);margin-bottom:6px}
+h3.sub{font-size:22px;margin-top:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:14px;margin-top:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+.ch{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ch h3{font-size:19px;flex:1}
+.num{font:700 14px/1 "Inter Tight",sans-serif;background:var(--ink);color:var(--bg);border-radius:6px;padding:6px 8px}
+.tag{font-size:13px;color:var(--muted)}
+.why{margin:10px 0 0}
+.card p{margin:10px 0 0}
+.done{margin-left:auto;font-size:14px;display:inline-flex;gap:6px;align-items:center;cursor:pointer;min-height:32px}
+.q:has(.done input:checked){border-color:var(--ok)}
+.q:has(.done input:checked) .num{background:var(--ok)}
+details{margin-top:10px}
+summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;align-items:center}
+summary:focus-visible{outline:2px solid var(--red);outline-offset:2px;border-radius:4px}
+.ans summary{color:var(--red)}
+.setup summary{color:var(--muted);font-weight:400;font-size:14px}
+.note{font-size:14.5px;color:var(--muted)}
+.tactics{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:10px;margin:14px 0 0;padding:0;list-style:none;counter-reset:t}
+.tactics li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px 12px 48px;position:relative;counter-increment:t}
+.tactics li::before{content:counter(t);position:absolute;left:14px;top:12px;font:700 16px "Inter Tight",sans-serif;color:var(--red)}
+.exam{display:grid;gap:10px;margin-top:14px}.exam .card{margin:0}
+.exam summary{font-size:18px}
+.flashes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px;margin-top:14px}
+.flash{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:0}
+.flash p{margin:4px 0 8px;color:var(--muted)}
+.prog{font-weight:600}
+footer{padding:40px 16px 60px;color:var(--muted);font-size:14px;max-width:1240px;margin:0 auto}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.sched label{grid-template-columns:22px minmax(0,1fr)}.sched .t{grid-column:2}.sched .w{grid-column:2}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style></head><body>
+<div class="top"><div class="wrap hero">
+<div>
+<div class="clock" id="clock">--<small>until you stop studying at 6:45 pm</small></div>
+<h1>The plan for today</h1>
+<p class="lead">If you're behind, don't try to cover the remaining lessons from scratch. The exam asks for a handful of code shapes over and over. This page gives you those shapes and practice on each one.</p>
+<p class="verdict"><b>Patterns or understanding?</b> Patterns, for today. Each pattern below covers a whole family of exam questions. Write each one a few times and the understanding comes with it. Every answer here was run against its tests and uses only constructs from the exam's allowed list.</p>
+<p class="lead prog" id="prog"></p>
+</div>
+<ol class="sched" id="sched"><li><label><input type="checkbox" data-k="t1"><span class="t">10:15 to 10:45</span><span class="w"><b>L19: patterns 1 and 2, plus the table: keep = filter, change each = map, make n = build-list, combine into one = foldr.</b><br><span class="muted">Only if foldr feels unclear: read the foldr part of L19 in your study guide (15 minutes, no more).</span></span></label></li><li><label><input type="checkbox" data-k="t2"><span class="t">10:45 to 12:00</span><span class="w"><b>Practice A on paper. Before writing, say which tools it needs (&quot;keep, then combine&quot;).</b><br><span class="muted">The biggest block of marks: Q9 was 23 points.</span></span></label></li><li><label><input type="checkbox" data-k="t3"><span class="t">12:00 to 12:30</span><span class="w"><b>L18: patterns 3 and 4, then Practice B.</b><br><span class="muted">Producing a lambda, sort with your own test, contracts with arrows.</span></span></label></li><li><label><input type="checkbox" data-k="t4"><span class="t">12:30 to 1:30</span><span class="w"><b>Patterns 5 and 6, then Practice C (E only if time).</b><br><span class="muted">General trees were 19 points.</span></span></label></li><li><label><input type="checkbox" data-k="t5"><span class="t">1:30 to 2:15</span><span class="w"><b>Patterns 7 to 9, then Practice D1 to D3 and F1, F2.</b><br><span class="muted">Graphs and lists of records.</span></span></label></li><li><label><input type="checkbox" data-k="t6"><span class="t">2:15 to 2:30</span><span class="w"><b>Break and a snack.</b></span></label></li><li><label><input type="checkbox" data-k="t7"><span class="t">2:30 to 5:00</span><span class="w"><b>The example final, on paper, timed at 150 minutes. Leave Q4 for last.</b><br><span class="muted">If you already did it, redo only the questions you lost marks on.</span></span></label></li><li><label><input type="checkbox" data-k="t8"><span class="t">5:00 to 5:45</span><span class="w"><b>Mark it. Rewrite anything you got wrong, from memory.</b></span></label></li><li><label><input type="checkbox" data-k="t9"><span class="t">5:45 to 6:15</span><span class="w"><b>Stepping (G) and the short answers.</b><br><span class="muted">History, randomness and Turing machines are free marks.</span></span></label></li><li><label><input type="checkbox" data-k="t10"><span class="t">6:15 to 6:45</span><span class="w"><b>Eat. Reread the pattern sheet only. Stop at 6:45.</b><br><span class="muted">Water, pencils, WatCard. Nothing new after 6:15.</span></span></label></li></ol>
+</div></div>
+<nav class="scroll" aria-label="Sections"><div class="row"><a href="#tactics">In the exam</a><a href="#patterns">Patterns</a><a href="#practice">Practice</a><a href="#short">Short answers</a></div></nav>
+<main class="wrap">
+<section id="tactics"><h2>In the exam</h2><p class="lead">From the example final's mark split (Q9 23, Q8 19, Q7 17, Q6 13, Q5 11) and the review session: up to L23, Intermediate Student with lambda.</p><ol class="tactics"><li>Start with Q1 to Q3 (sorting facts, history, list notation): 10 quick marks.</li><li>Then the no-recursion question and the records questions. Leave the one marked hardest for last.</li><li>Stuck? Write the template anyway: the cond, the base case, the recursive call. Templates earn partial marks.</li><li>Helpers are allowed and don't need to be in a local unless the question says so. Reuse earlier parts when a question lets you.</li><li>Only allowed constructs. No if, equal?, string-length, list-ref, andmap or ormap. Use cond, length of string-&gt;list, and foldr instead.</li><li>Quote notation and list abbreviations are allowed: '(1 2 3) is fine.</li><li>Write the purpose or contract only when the question asks for it, and copy the given contract when there is one.</li><li>&quot;No recursion&quot; means no function may call itself, not even a local helper or two helpers calling each other.</li></ol></section>
+<section id="patterns"><h2>Pattern sheet</h2><p class="lead">Nine shapes. Read one, cover it, write it from memory, check. Ordered by how many marks they cover.</p><div class="grid"><article class="card" id="p-alf"><div class="ch"><span class="num">1</span><h3>Abstract list functions: the one-liners</h3><span class="tag">L19</span></div><p class="why">Q9 on the example final was 23 points of exactly these, with recursion banned. Memorise the shapes.</p><pre>(foldr + 0 lst)                          ; sum
+(length (filter odd? lst))               ; count the ones that pass
+(foldr max (first lst) lst)              ; largest (non-empty list)
+(foldr min (first lst) lst)              ; smallest (non-empty list)
+(map (lambda (x) (* 2 x)) lst)           ; change every element
+(filter (lambda (x) (&gt; x 3)) lst)        ; keep some elements
+(build-list 5 (lambda (i) (* i i)))      ; i = 0, 1, 2, 3, 4
+(foldl cons empty lst)                   ; reverse
+(foldr append empty lol)                 ; flatten a list of lists
+(map list xs ys)                         ; zip two lists into pairs
+(map + xs ys)                            ; add two lists in lockstep
+
+;; any? / all? without ormap or andmap
+(foldr (lambda (x rror) (or (odd? x) rror)) false lst)
+(foldr (lambda (x rror) (and (odd? x) rror)) true lst)
+(not (empty? (filter odd? lst)))         ; also &quot;any odd?&quot;
+
+;; strings: turn into a list of chars, work, turn back
+(list-&gt;string (filter (lambda (c) (not (char=? c #\space)))
+                      (string-&gt;list s)))</pre></article><article class="card" id="p-foldr"><div class="ch"><span class="num">2</span><h3>Turning recursion into foldr</h3><span class="tag">L19</span></div><p class="why">If you can write it recursively, you can write it with foldr: the base case is the base value, the else case is the lambda, and the recursive call becomes rror (&quot;result of recursing on the rest&quot;).</p><pre>;; recursive version
+(define (keep-pos lst)
+  (cond [(empty? lst) empty]                          ; base
+        [(&gt; (first lst) 0) (cons (first lst) (keep-pos (rest lst)))]
+        [else (keep-pos (rest lst))]))
+
+;; foldr version: (first lst) -&gt; x, (keep-pos (rest lst)) -&gt; rror
+(define (keep-pos2 lst)
+  (foldr (lambda (x rror)
+           (cond [(&gt; x 0) (cons x rror)]
+                 [else rror]))
+         empty                                         ; base
+         lst))
+
+;; foldl walks left to right with an accumulator
+;; (foldl f start (list a b c)) = (f c (f b (f a start)))
+(define (count-up lst) (foldl (lambda (x acc) (add1 acc)) 0 lst))</pre></article><article class="card" id="p-fn"><div class="ch"><span class="num">3</span><h3>Functions as values</h3><span class="tag">L17 and L18</span></div><p class="why">Producing a function means: write (lambda ...) as the answer. Consuming one means: call it like any other function.</p><pre>;; produce a function
+(define (make-adder n) (lambda (m) (+ n m)))      ; ((make-adder 3) 4) =&gt; 7
+(define (compose f g) (lambda (x) (f (g x))))     ; ((compose add1 sqr) 3) =&gt; 10
+(define (twice f) (lambda (x) (f (f x))))         ; ((twice add1) 5) =&gt; 7
+
+;; consume functions
+(define (apply-all lof x) (map (lambda (f) (f x)) lof))
+
+;; sort with your own &quot;comes before?&quot; test
+(sort (list 5 1 4) &gt;)                                    ; (list 5 4 1)
+(sort (list &quot;ccc&quot; &quot;a&quot; &quot;bb&quot;)
+      (lambda (a b) (&lt; (length (string-&gt;list a))
+                       (length (string-&gt;list b)))))      ; shortest first
+
+;; contracts with functions in them
+;; make-adder: Num -&gt; (Num -&gt; Num)
+;; compose: (Y -&gt; Z) (X -&gt; Y) -&gt; (X -&gt; Z)
+;; apply-all: (listof (X -&gt; Y)) X -&gt; (listof Y)</pre></article><article class="card" id="p-local"><div class="ch"><span class="num">4</span><h3>local</h3><span class="tag">L16</span></div><p class="why">Use it to compute something once instead of twice (efficiency marks), or to write a helper that can see the outer parameters.</p><pre>(define (bigger-half lst)
+  (local [(define avg (/ (foldr + 0 lst) (length lst)))]   ; computed once
+    (filter (lambda (x) (&gt; x avg)) lst)))
+
+;; a helper inside local can use n without passing it
+(define (count-multiples n lst)
+  (local [(define (mult? x) (zero? (remainder x n)))]
+    (length (filter mult? lst))))</pre></article><article class="card" id="p-ntree"><div class="ch"><span class="num">5</span><h3>General trees (NTree)</h3><span class="tag">L15</span></div><p class="why">19 points on the example final. An NTree is a number or a non-empty list of NTrees, so the list case is just map/foldr over the subtrees.</p><pre>;; An NTree is one of
+;; * Num
+;; * (cons NTree (listof NTree))
+
+;; TEMPLATE: check number? first, else work over the list of subtrees
+(define (nt-sum nt)
+  (cond [(number? nt) nt]
+        [else (foldr + 0 (map nt-sum nt))]))
+
+(define (nt-depth nt)
+  (cond [(number? nt) 0]
+        [else (add1 (foldr max 0 (map nt-depth nt)))]))
+
+(define (nt-contains? nt v)
+  (cond [(number? nt) (= nt v)]
+        [else (foldr (lambda (t rror) (or (nt-contains? t v) rror)) false nt)]))
+
+;; the same thing as two functions that call each other
+(define (nt-sum2 nt)
+  (cond [(number? nt) nt]
+        [else (list-sum (cons (first nt) (rest nt)))]))
+(define (list-sum lont)
+  (cond [(empty? lont) 0]
+        [else (+ (nt-sum2 (first lont)) (list-sum (rest lont)))]))</pre></article><article class="card" id="p-bt"><div class="ch"><span class="num">6</span><h3>Binary trees and BSTs</h3><span class="tag">L13</span></div><p class="why">Two recursive calls, one per child. In a BST, only go down the side that can hold the answer.</p><pre>;; A BT is one of: empty, (list Num BT BT)    ; (list label left right)
+(define (bt-count t)
+  (cond [(empty? t) 0]
+        [else (+ 1 (bt-count (second t)) (bt-count (third t)))]))
+
+(define (bst-insert n t)
+  (cond [(empty? t) (list n empty empty)]
+        [(&lt; n (first t)) (list (first t) (bst-insert n (second t)) (third t))]
+        [(&gt; n (first t)) (list (first t) (second t) (bst-insert n (third t)))]
+        [else t]))
+
+(define (bst-&gt;list t)                    ; in order: left, label, right
+  (cond [(empty? t) empty]
+        [else (append (bst-&gt;list (second t))
+                      (list (first t))
+                      (bst-&gt;list (third t)))]))</pre></article><article class="card" id="p-graph"><div class="ch"><span class="num">7</span><h3>Graphs</h3><span class="tag">L20</span></div><p class="why">Memorise neighbours, then reachable? and count-paths are one line each with foldr over the neighbours. find-path is the backtracking pair: try each neighbour, move on if it gives empty.</p><pre>;; A Graph is a (listof (list Sym (listof Sym)))
+(define g '((A (C D E)) (B (E J)) (C ()) (D (F J)) (E (K))
+            (F (K H)) (H ()) (J (H)) (K ())))
+
+(define (neighbours v g)
+  (cond [(empty? g) empty]
+        [(symbol=? v (first (first g))) (second (first g))]
+        [else (neighbours v (rest g))]))
+
+;; DAG only: is there a path from o to d?
+(define (reachable? o d g)
+  (or (symbol=? o d)
+      (foldr (lambda (n rror) (or (reachable? n d g) rror))
+             false (neighbours o g))))
+
+;; DAG only: how many paths from o to d?
+(define (count-paths o d g)
+  (cond [(symbol=? o d) 1]
+        [else (foldr + 0 (map (lambda (n) (count-paths n d g))
+                              (neighbours o g)))]))
+
+;; find a path (empty if none): two functions that call each other
+(define (find-path o d g)
+  (cond [(symbol=? o d) (list d)]
+        [else (local [(define p (find-path/list (neighbours o g) d g))]
+                (cond [(empty? p) empty]
+                      [else (cons o p)]))]))
+(define (find-path/list nbrs d g)
+  (cond [(empty? nbrs) empty]
+        [else (local [(define p (find-path (first nbrs) d g))]
+                (cond [(empty? p) (find-path/list (rest nbrs) d g)]
+                      [else p]))]))
+
+;; cyclic graphs: add a &quot;visited&quot; list argument, and give up
+;; (produce empty / false) when the current node is already in it.</pre></article><article class="card" id="p-assoc"><div class="ch"><span class="num">8</span><h3>Lists of records: update or add</h3><span class="tag">L11 and L12</span></div><p class="why">Example final Q7 (17 points) was this shape: walk the list; if this entry has the key, rebuild it; otherwise keep it and recurse; at empty, add a new entry.</p><pre>;; A Tally is a (listof (list Sym Nat))
+(define (add-one key t)
+  (cond [(empty? t) (list (list key 1))]
+        [(symbol=? key (first (first t)))
+         (cons (list key (add1 (second (first t)))) (rest t))]
+        [else (cons (first t) (add-one key (rest t)))]))
+
+;; build a whole table by inserting every item
+(define (tally los) (foldl add-one empty los))
+
+;; look a key up
+(define (lookup key t)
+  (cond [(empty? t) 0]
+        [(symbol=? key (first (first t))) (second (first t))]
+        [else (lookup key (rest t))]))</pre></article><article class="card" id="p-pairs"><div class="ch"><span class="num">9</span><h3>Every pair, and comparing two structures</h3><span class="tag">L09 and L11</span></div><p class="why">Pairs: match the first element with each later one, then recurse on the rest. Equality: walk both in lockstep; both empty is true, one empty is false.</p><pre>;; all pairs (x y) with x before y in lst, that pass ok?
+(define (all-pairs ok? lst)
+  (cond [(empty? lst) empty]
+        [else (append (map (lambda (y) (list (first lst) y))
+                           (filter (lambda (y) (ok? (first lst) y)) (rest lst)))
+                      (all-pairs ok? (rest lst)))]))
+
+;; are two lists of numbers the same?
+(define (same-nums? a b)
+  (cond [(and (empty? a) (empty? b)) true]
+        [(or (empty? a) (empty? b)) false]
+        [else (and (= (first a) (first b))
+                   (same-nums? (rest a) (rest b)))]))</pre></article></div></section>
+<section id="practice"><h2>Practice questions</h2><p class="lead">Do them on paper first. Tick "Got it" only if you wrote it right without opening the answer. Open "Setup code" if you want to test in DrRacket.</p><h3 class="sub" id="sec-A">A. No recursion allowed</h3><p class="lead">Abstract list functions, like Q9 (23 points). Highest value: do these first.</p><div class="grid"><article class="card q" id="q-A1"><div class="ch"><span class="num">A1</span><label class="done"><input type="checkbox" data-k="A1"> Got it</label></div><p>No recursion. Write <code>sum-odd-squares</code> that consumes a list of integers and produces the sum of the squares of the odd ones.</p><details class="ans"><summary>Show answer</summary><pre>(define (sum-odd-squares lst)
+  (foldr + 0 (map sqr (filter odd? lst))))
+(check-expect (sum-odd-squares (list 1 2 3)) 10)
+(check-expect (sum-odd-squares empty) 0)</pre></details></article><article class="card q" id="q-A2"><div class="ch"><span class="num">A2</span><label class="done"><input type="checkbox" data-k="A2"> Got it</label></div><p>No recursion. Write <code>count-if</code> that consumes a predicate and a list and produces how many elements pass.</p><details class="ans"><summary>Show answer</summary><pre>;; count-if: (X -&gt; Bool) (listof X) -&gt; Nat
+(define (count-if pred? lst)
+  (length (filter pred? lst)))
+(check-expect (count-if even? (list 1 2 4)) 2)</pre></details></article><article class="card q" id="q-A3"><div class="ch"><span class="num">A3</span><label class="done"><input type="checkbox" data-k="A3"> Got it</label></div><p>No recursion. Write <code>all-short?</code> that consumes a list of strings and produces true if every string has at most 3 characters. (<code>string-length</code> is not on the allowed list.)</p><details class="ans"><summary>Show answer</summary><pre>(define (all-short? los)
+  (foldr (lambda (s rror) (and (&lt;= (length (string-&gt;list s)) 3) rror))
+         true los))
+(check-expect (all-short? (list &quot;a&quot; &quot;abc&quot;)) true)
+(check-expect (all-short? (list &quot;a&quot; &quot;abcd&quot;)) false)
+(check-expect (all-short? empty) true)</pre></details></article><article class="card q" id="q-A4"><div class="ch"><span class="num">A4</span><label class="done"><input type="checkbox" data-k="A4"> Got it</label></div><p>No recursion. Write <code>my-map</code> and <code>my-filter</code> using only foldr.</p><details class="ans"><summary>Show answer</summary><pre>(define (my-map f lst)
+  (foldr (lambda (x rror) (cons (f x) rror)) empty lst))
+(define (my-filter p? lst)
+  (foldr (lambda (x rror) (cond [(p? x) (cons x rror)] [else rror])) empty lst))
+(check-expect (my-map add1 (list 1 2)) (list 2 3))
+(check-expect (my-filter odd? (list 1 2 3)) (list 1 3))</pre></details></article><article class="card q" id="q-A5"><div class="ch"><span class="num">A5</span><label class="done"><input type="checkbox" data-k="A5"> Got it</label></div><p>No recursion. Write <code>remove-vowels</code> that consumes a string and produces it with every lowercase a, e, i, o, u removed.</p><details class="ans"><summary>Show answer</summary><pre>(define (remove-vowels s)
+  (list-&gt;string
+   (filter (lambda (c) (not (or (char=? c #\a) (char=? c #\e) (char=? c #\i)
+                                (char=? c #\o) (char=? c #\u))))
+           (string-&gt;list s))))
+(check-expect (remove-vowels &quot;banana split&quot;) &quot;bnn splt&quot;)</pre></details></article><article class="card q" id="q-A6"><div class="ch"><span class="num">A6</span><label class="done"><input type="checkbox" data-k="A6"> Got it</label></div><p>No recursion. Write <code>times-table</code> that consumes n and produces an n-by-n list of lists where row i, column j holds (i+1)(j+1).</p><details class="ans"><summary>Show answer</summary><pre>(define (times-table n)
+  (build-list n (lambda (i)
+                  (build-list n (lambda (j) (* (add1 i) (add1 j)))))))
+(check-expect (times-table 2) (list (list 1 2) (list 2 4)))
+(check-expect (times-table 0) empty)</pre></details></article><article class="card q" id="q-A7"><div class="ch"><span class="num">A7</span><label class="done"><input type="checkbox" data-k="A7"> Got it</label></div><p>No recursion. Write <code>row-sums</code> (a list of lists of numbers to the list of each row's sum) and <code>flatten</code> (a list of lists to one list).</p><details class="ans"><summary>Show answer</summary><pre>(define (row-sums lol) (map (lambda (row) (foldr + 0 row)) lol))
+(define (flatten lol) (foldr append empty lol))
+(check-expect (row-sums (list (list 1 2) empty (list 5))) (list 3 0 5))
+(check-expect (flatten (list (list 1 2) empty (list 5))) (list 1 2 5))</pre></details></article><article class="card q" id="q-A8"><div class="ch"><span class="num">A8</span><label class="done"><input type="checkbox" data-k="A8"> Got it</label></div><p>No recursion. Write <code>dot</code> that consumes two lists of numbers of the same length and produces their dot product.</p><details class="ans"><summary>Show answer</summary><pre>(define (dot a b) (foldr + 0 (map * a b)))
+(check-expect (dot (list 1 2 3) (list 4 5 6)) 32)</pre></details></article><article class="card q" id="q-A9"><div class="ch"><span class="num">A9</span><label class="done"><input type="checkbox" data-k="A9"> Got it</label></div><p>No recursion. Write <code>max-by</code> that consumes a function f and a non-empty list, and produces the element x with the largest (f x) (the first one if tied).</p><details class="ans"><summary>Show answer</summary><pre>(define (max-by f lst)
+  (foldr (lambda (x rror) (cond [(&gt;= (f x) (f rror)) x] [else rror]))
+         (first lst) lst))
+(check-expect (max-by abs (list 3 -7 5)) -7)
+(check-expect (max-by abs (list 2 -2)) 2)</pre></details></article><article class="card q" id="q-A10"><div class="ch"><span class="num">A10</span><label class="done"><input type="checkbox" data-k="A10"> Got it</label></div><p>No recursion. Write <code>average</code> of a non-empty list, and <code>above-average</code> that keeps the elements bigger than the average (compute the average once).</p><details class="ans"><summary>Show answer</summary><pre>(define (average lst) (/ (foldr + 0 lst) (length lst)))
+(define (above-average lst)
+  (local [(define avg (average lst))]
+    (filter (lambda (x) (&gt; x avg)) lst)))
+(check-expect (average (list 1 2 3 6)) 3)
+(check-expect (above-average (list 1 2 3 6)) (list 6))</pre></details></article><article class="card q" id="q-A11"><div class="ch"><span class="num">A11</span><label class="done"><input type="checkbox" data-k="A11"> Got it</label></div><p>No recursion. Write <code>index-of-max</code> that consumes a non-empty list of numbers and produces the position (from 0) of its largest element. Hint: build a list of the positions with build-list.</p><details class="ans"><summary>Show answer</summary><pre>(define (index-of-max lst)
+  (local [(define big (foldr max (first lst) lst))
+          (define pairs (map list (build-list (length lst) (lambda (i) i)) lst))]
+    (first (first (filter (lambda (p) (= (second p) big)) pairs)))))
+(check-expect (index-of-max (list 4 9 2 9)) 1)</pre></details></article><article class="card q" id="q-A12"><div class="ch"><span class="num">A12</span><label class="done"><input type="checkbox" data-k="A12"> Got it</label></div><p>No recursion. Write <code>squash</code> that consumes a list and removes every element equal to the one right before it (like the example final's de-dup, but write it yourself with foldr).</p><details class="ans"><summary>Show answer</summary><pre>(define (squash same? lst)
+  (foldr (lambda (x rror)
+           (cond [(empty? rror) (list x)]
+                 [(same? x (first rror)) rror]
+                 [else (cons x rror)]))
+         empty lst))
+(check-expect (squash = (list 1 1 2 1 1)) (list 1 2 1))
+(check-expect (squash symbol=? empty) empty)</pre></details></article></div><h3 class="sub" id="sec-B">B. Functions as values</h3><p class="lead">L17 and L18: lambda, producing functions, sort with your own test, contracts.</p><div class="grid"><article class="card q" id="q-B1"><div class="ch"><span class="num">B1</span><label class="done"><input type="checkbox" data-k="B1"> Got it</label></div><p>Write <code>make-multiplier</code> that consumes k and produces a function that multiplies its argument by k. Give its contract.</p><details class="ans"><summary>Show answer</summary><pre>;; make-multiplier: Num -&gt; (Num -&gt; Num)
+(define (make-multiplier k) (lambda (x) (* k x)))
+(check-expect ((make-multiplier 3) 5) 15)
+(check-expect (map (make-multiplier 2) (list 1 2)) (list 2 4))</pre></details></article><article class="card q" id="q-B2"><div class="ch"><span class="num">B2</span><label class="done"><input type="checkbox" data-k="B2"> Got it</label></div><p>Write <code>compose-all</code> that consumes a list of functions and produces one function that applies them right to left: ((compose-all (list f g h)) x) = (f (g (h x))). The empty list gives the identity function.</p><details class="ans"><summary>Show answer</summary><pre>(define (compose-all lof)
+  (foldr (lambda (f rror) (lambda (x) (f (rror x))))
+         (lambda (x) x)
+         lof))
+(check-expect ((compose-all (list add1 sqr)) 3) 10)
+(check-expect ((compose-all empty) 7) 7)</pre></details></article><article class="card q" id="q-B3"><div class="ch"><span class="num">B3</span><label class="done"><input type="checkbox" data-k="B3"> Got it</label></div><p>Write <code>sort-by-second</code> that sorts a list of two-element lists by their second element, smallest first.</p><details class="ans"><summary>Show answer</summary><pre>(define (sort-by-second lop)
+  (sort lop (lambda (a b) (&lt; (second a) (second b)))))
+(check-expect (sort-by-second (list (list 'x 3) (list 'y 1) (list 'z 2)))
+              (list (list 'y 1) (list 'z 2) (list 'x 3)))</pre></details></article><article class="card q" id="q-B4"><div class="ch"><span class="num">B4</span><label class="done"><input type="checkbox" data-k="B4"> Got it</label></div><p>Write <code>curry</code> and <code>uncurry</code> (from the review session). (((curry f) x) y) should equal (f x y), and ((uncurry (curry f)) x y) should equal (f x y).</p><details class="ans"><summary>Show answer</summary><pre>;; curry: (X Y -&gt; Z) -&gt; (X -&gt; (Y -&gt; Z))
+(define (curry f) (lambda (x) (lambda (y) (f x y))))
+;; uncurry: (X -&gt; (Y -&gt; Z)) -&gt; (X Y -&gt; Z)
+(define (uncurry f) (lambda (x y) ((f x) y)))
+(check-expect (((curry cons) 0) (list 1)) (list 0 1))
+(check-expect ((uncurry (curry -)) 10 3) 7)</pre></details></article><article class="card q" id="q-B5"><div class="ch"><span class="num">B5</span><label class="done"><input type="checkbox" data-k="B5"> Got it</label></div><p>Give the most specific contract for each:</p><pre>(a) (define (h f lst) (map f (filter number? lst)))
+(b) (define (k p? a b) (cond [(p? a) a] [else b]))
+(c) (define (m n) (lambda (s) (string-append s (list-&gt;string (build-list n (lambda (i) #\!))))))</pre><details class="ans"><summary>Show answer</summary><pre>;; (a) h: (Num -&gt; X) (listof Any) -&gt; (listof X)
+;; (b) k: (X -&gt; Bool) X X -&gt; X
+;; (c) m: Nat -&gt; (Str -&gt; Str)</pre></details></article><article class="card q" id="q-B6"><div class="ch"><span class="num">B6</span><label class="done"><input type="checkbox" data-k="B6"> Got it</label></div><p>Write <code>keep-true-for-all</code> that consumes a list of predicates and a value, and produces the predicates that are true for that value.</p><details class="ans"><summary>Show answer</summary><pre>(define (keep-true-for-all lop v)
+  (filter (lambda (p?) (p? v)) lop))
+(check-expect (length (keep-true-for-all (list even? odd? (lambda (x) (&gt; x 0))) 4)) 2)</pre><p class="note">You can't check-expect a list of functions directly (functions can't be compared), so the test counts them.</p></details></article></div><h3 class="sub" id="sec-C">C. General trees (NTree)</h3><p class="lead">L15, like Q8 (19 points).</p><div class="grid"><article class="card q" id="q-C1"><div class="ch"><span class="num">C1</span><label class="done"><input type="checkbox" data-k="C1"> Got it</label></div><p>NTree. Write <code>nt-flatten</code> that produces a list of every number in the tree, left to right.</p><details class="setup"><summary>Setup code for testing in DrRacket</summary><pre>(define nt (list 6 (list 8 9 3) (list 1 (list 5 2) 7) 4))</pre></details><details class="ans"><summary>Show answer</summary><pre>(define (nt-flatten nt)
+  (cond [(number? nt) (list nt)]
+        [else (foldr append empty (map nt-flatten nt))]))
+(check-expect (nt-flatten nt) (list 6 8 9 3 1 5 2 7 4))
+(check-expect (nt-flatten 5) (list 5))</pre></details></article><article class="card q" id="q-C2"><div class="ch"><span class="num">C2</span><label class="done"><input type="checkbox" data-k="C2"> Got it</label></div><p>NTree. Write <code>nt-map</code> that consumes a function and an NTree and applies the function to every number, keeping the shape.</p><details class="setup"><summary>Setup code for testing in DrRacket</summary><pre>(define nt (list 6 (list 8 9 3) (list 1 (list 5 2) 7) 4))</pre></details><details class="ans"><summary>Show answer</summary><pre>(define (nt-map f nt)
+  (cond [(number? nt) (f nt)]
+        [else (map (lambda (t) (nt-map f t)) nt)]))
+(check-expect (nt-map add1 (list 1 (list 2 3))) (list 2 (list 3 4)))
+(check-expect (nt-map add1 4) 5)</pre></details></article><article class="card q" id="q-C3"><div class="ch"><span class="num">C3</span><label class="done"><input type="checkbox" data-k="C3"> Got it</label></div><p>NTree. Write <code>nt-max</code> that produces the largest number in the tree.</p><details class="setup"><summary>Setup code for testing in DrRacket</summary><pre>(define nt (list 6 (list 8 9 3) (list 1 (list 5 2) 7) 4))</pre></details><details class="ans"><summary>Show answer</summary><pre>(define (nt-max nt)
+  (cond [(number? nt) nt]
+        [else (foldr max (nt-max (first nt)) (map nt-max nt))]))
+(check-expect (nt-max nt) 9)
+(check-expect (nt-max -3) -3)</pre></details></article><article class="card q" id="q-C5"><div class="ch"><span class="num">C5</span><label class="done"><input type="checkbox" data-k="C5"> Got it</label></div><p>NTree. Write <code>nt-count-at</code> that consumes a depth d and an NTree and produces how many numbers are exactly d levels down (a lone number is at depth 0; the elements of the top list are at depth 1).</p><details class="ans"><summary>Show answer</summary><pre>(define (nt-count-at d nt)
+  (cond [(number? nt) (cond [(zero? d) 1] [else 0])]
+        [(zero? d) 0]
+        [else (foldr + 0 (map (lambda (t) (nt-count-at (sub1 d) t)) nt))]))
+(check-expect (nt-count-at 1 (list 6 (list 8 9) 4)) 2)
+(check-expect (nt-count-at 2 (list 6 (list 8 9) 4)) 2)
+(check-expect (nt-count-at 0 5) 1)</pre></details></article></div><h3 class="sub" id="sec-D">D. Graphs</h3><p class="lead">L20. Use g and neighbours from the pattern sheet.</p><div class="grid"><article class="card q" id="q-D1"><div class="ch"><span class="num">D1</span><label class="done"><input type="checkbox" data-k="D1"> Got it</label></div><p>Graph (g from the pattern sheet). No recursion. Write <code>out-degrees</code> that produces a list of (list node number-of-out-neighbours) for every node.</p><details class="setup"><summary>Setup code for testing in DrRacket</summary><pre>(define g '((A (C D E)) (B (E J)) (C ()) (D (F J)) (E (K)) (F (K H)) (H ()) (J (H)) (K ())))
+(define (neighbours v g) (cond [(empty? g) empty] [(symbol=? v (first (first g))) (second (first g))] [else (neighbours v (rest g))]))</pre></details><details class="ans"><summary>Show answer</summary><pre>(define (out-degrees g)
+  (map (lambda (entry) (list (first entry) (length (second entry)))) g))
+(check-expect (first (out-degrees g)) (list 'A 3))
+(check-expect (length (out-degrees g)) 9)</pre></details></article><article class="card q" id="q-D2"><div class="ch"><span class="num">D2</span><label class="done"><input type="checkbox" data-k="D2"> Got it</label></div><p>Graph. No recursion. Write <code>sources</code> that produces every node with no in-edges (no other node points to it), in graph order.</p><details class="setup"><summary>Setup code for testing in DrRacket</summary><pre>(define g '((A (C D E)) (B (E J)) (C ()) (D (F J)) (E (K)) (F (K H)) (H ()) (J (H)) (K ())))
+(define (neighbours v g) (cond [(empty? g) empty] [(symbol=? v (first (first g))) (second (first g))] [else (neighbours v (rest g))]))</pre></details><details class="ans"><summary>Show answer</summary><pre>(define (sources g)
+  (local [(define all-targets (foldr append empty (map second g)))]
+    (filter (lambda (v) (empty? (filter (lambda (t) (symbol=? t v)) all-targets)))
+            (map first g))))
+(check-expect (sources g) (list 'A 'B))</pre></details></article><article class="card q" id="q-D3"><div class="ch"><span class="num">D3</span><label class="done"><input type="checkbox" data-k="D3"> Got it</label></div><p>Graph (a DAG). Write <code>path-length</code> that produces the number of edges on the shortest path from o to d, or false if there is none.</p><details class="setup"><summary>Setup code for testing in DrRacket</summary><pre>(define g '((A (C D E)) (B (E J)) (C ()) (D (F J)) (E (K)) (F (K H)) (H ()) (J (H)) (K ())))
+(define (neighbours v g) (cond [(empty? g) empty] [(symbol=? v (first (first g))) (second (first g))] [else (neighbours v (rest g))]))</pre></details><details class="ans"><summary>Show answer</summary><pre>(define (path-length o d g)
+  (cond [(symbol=? o d) 0]
+        [else (local [(define lens (filter number?
+                                           (map (lambda (n) (path-length n d g))
+                                                (neighbours o g))))]
+                (cond [(empty? lens) false]
+                      [else (add1 (foldr min (first lens) lens))]))]))
+(check-expect (path-length 'A 'H g) 3)
+(check-expect (path-length 'A 'K g) 2)
+(check-expect (path-length 'C 'H g) false)</pre></details></article><article class="card q" id="q-D4"><div class="ch"><span class="num">D4</span><label class="done"><input type="checkbox" data-k="D4"> Got it</label></div><p>Graph with cycles. Write <code>reach?</code> that consumes o, d and a graph that may have cycles, and produces true if d can be reached from o. Use a visited list.</p><details class="setup"><summary>Setup code for testing in DrRacket</summary><pre>(define (neighbours v g) (cond [(empty? g) empty] [(symbol=? v (first (first g))) (second (first g))] [else (neighbours v (rest g))]))</pre></details><details class="ans"><summary>Show answer</summary><pre>(define (in? s los) (not (empty? (filter (lambda (x) (symbol=? x s)) los))))
+(define (reach/acc o d g visited)
+  (cond [(symbol=? o d) true]
+        [(in? o visited) false]
+        [else (foldr (lambda (n rror) (or (reach/acc n d g (cons o visited)) rror))
+                     false (neighbours o g))]))
+(define (reach? o d g) (reach/acc o d g empty))
+(define cyc '((A (B)) (B (A C)) (C ()) (D (A))))
+(check-expect (reach? 'A 'C cyc) true)
+(check-expect (reach? 'C 'A cyc) false)
+(check-expect (reach? 'A 'D cyc) false)</pre></details></article></div><h3 class="sub" id="sec-E">E. Binary trees and BSTs</h3><p class="lead">L13.</p><div class="grid"><article class="card q" id="q-E1"><div class="ch"><span class="num">E1</span><label class="done"><input type="checkbox" data-k="E1"> Got it</label></div><p>Binary tree as (list label left right). Write <code>bt-leaves</code> that produces the list of labels of the leaves, left to right.</p><details class="ans"><summary>Show answer</summary><pre>(define (bt-leaves t)
+  (cond [(empty? t) empty]
+        [(and (empty? (second t)) (empty? (third t))) (list (first t))]
+        [else (append (bt-leaves (second t)) (bt-leaves (third t)))]))
+(check-expect (bt-leaves (list 5 (list 1 empty empty) (list 6 empty (list 14 empty empty)))) (list 1 14))
+(check-expect (bt-leaves empty) empty)</pre></details></article><article class="card q" id="q-E2"><div class="ch"><span class="num">E2</span><label class="done"><input type="checkbox" data-k="E2"> Got it</label></div><p>BST. Write <code>bst-count-range</code> that counts labels from lo to hi inclusive, never visiting a subtree that can't hold one.</p><details class="ans"><summary>Show answer</summary><pre>(define (bst-count-range lo hi t)
+  (cond [(empty? t) 0]
+        [(&lt; (first t) lo) (bst-count-range lo hi (third t))]
+        [(&gt; (first t) hi) (bst-count-range lo hi (second t))]
+        [else (+ 1 (bst-count-range lo hi (second t))
+                 (bst-count-range lo hi (third t)))]))
+(check-expect (bst-count-range 2 10 (list 5 (list 1 empty empty) (list 6 empty (list 14 empty empty)))) 2)
+(check-expect (bst-count-range 0 99 empty) 0)</pre></details></article><article class="card q" id="q-E3"><div class="ch"><span class="num">E3</span><label class="done"><input type="checkbox" data-k="E3"> Got it</label></div><p>Write <code>list-&gt;bst</code> (from the review session) that builds a BST from a list of distinct numbers without sorting.</p><details class="ans"><summary>Show answer</summary><pre>(define (list-&gt;bst lst)
+  (cond [(empty? lst) empty]
+        [else (list (first lst)
+                    (list-&gt;bst (filter (lambda (x) (&lt; x (first lst))) lst))
+                    (list-&gt;bst (filter (lambda (x) (&gt; x (first lst))) lst)))]))
+(check-expect (list-&gt;bst (list 5 2 8)) (list 5 (list 2 empty empty) (list 8 empty empty)))</pre></details></article></div><h3 class="sub" id="sec-F">F. Lists of records</h3><p class="lead">Like Q5 to Q7 (41 points together).</p><div class="grid"><article class="card q" id="q-F1"><div class="ch"><span class="num">F1</span><label class="done"><input type="checkbox" data-k="F1"> Got it</label></div><p>A Grade is (list Str Num), a name and a mark. Write <code>top-students</code> that consumes a list of Grades and a cutoff and produces the names of everyone at or above it, highest mark first.</p><details class="ans"><summary>Show answer</summary><pre>(define (top-students grades cutoff)
+  (map first (sort (filter (lambda (g) (&gt;= (second g) cutoff)) grades)
+                   (lambda (a b) (&gt; (second a) (second b))))))
+(check-expect (top-students (list (list &quot;Ana&quot; 71) (list &quot;Bo&quot; 90) (list &quot;Cy&quot; 55)) 70)
+              (list &quot;Bo&quot; &quot;Ana&quot;))</pre></details></article><article class="card q" id="q-F2"><div class="ch"><span class="num">F2</span><label class="done"><input type="checkbox" data-k="F2"> Got it</label></div><p>A Roster is a (listof (list Sym (listof Sym))): a course and its students. Write <code>enrol</code> that consumes a student, a course and a Roster and adds the student to that course, adding the course if it isn't there yet (like insert-vsl).</p><details class="ans"><summary>Show answer</summary><pre>(define (enrol student course r)
+  (cond [(empty? r) (list (list course (list student)))]
+        [(symbol=? course (first (first r)))
+         (cons (list course (cons student (second (first r)))) (rest r))]
+        [else (cons (first r) (enrol student course (rest r)))]))
+(check-expect (enrol 'ana 'cs135 empty) (list (list 'cs135 (list 'ana))))
+(check-expect (enrol 'bo 'cs135 (list (list 'math (list 'cy)) (list 'cs135 (list 'ana))))
+              (list (list 'math (list 'cy)) (list 'cs135 (list 'bo 'ana))))</pre></details></article><article class="card q" id="q-F3"><div class="ch"><span class="num">F3</span><label class="done"><input type="checkbox" data-k="F3"> Got it</label></div><p>Write <code>courses-of</code> that consumes a student and a Roster (from F2) and produces every course the student is in. No recursion.</p><details class="ans"><summary>Show answer</summary><pre>(define (courses-of s r)
+  (map first (filter (lambda (entry)
+                       (not (empty? (filter (lambda (x) (symbol=? x s)) (second entry)))))
+                     r)))
+(check-expect (courses-of 'ana (list (list 'math (list 'ana)) (list 'cs (list 'bo)) (list 'art (list 'bo 'ana))))
+              (list 'math 'art))</pre></details></article><article class="card q" id="q-F4"><div class="ch"><span class="num">F4</span><label class="done"><input type="checkbox" data-k="F4"> Got it</label></div><p>Write <code>same-sum-pairs</code> that consumes a list of distinct numbers and a target, and produces every pair (list a b), a before b in the list, with a + b = target.</p><details class="ans"><summary>Show answer</summary><pre>(define (same-sum-pairs lst target)
+  (cond [(empty? lst) empty]
+        [else (append (map (lambda (y) (list (first lst) y))
+                           (filter (lambda (y) (= (+ (first lst) y) target)) (rest lst)))
+                      (same-sum-pairs (rest lst) target))]))
+(check-expect (same-sum-pairs (list 1 4 3 2) 5) (list (list 1 4) (list 3 2)))</pre></details></article></div><h3 class="sub" id="sec-G">G. Stepping</h3><p class="lead">L16 and L17 rules. Write one step per line.</p><div class="grid"><article class="card q" id="q-G1"><div class="ch"><span class="num">G1</span><label class="done"><input type="checkbox" data-k="G1"> Got it</label></div><p>Step to a value, one step per line (Intermediate Student with lambda):</p><pre>(define (f x) (local [(define y (* x 2))] (+ y 1)))
+(f 3)</pre><details class="ans"><summary>Show answer</summary><pre>=&gt; ((lambda (x) (local [(define y (* x 2))] (+ y 1))) 3)
+=&gt; (local [(define y (* 3 2))] (+ y 1))
+=&gt; (define y_0 (* 3 2)) (+ y_0 1)
+=&gt; (define y_0 6) (+ y_0 1)
+=&gt; (define y_0 6) (+ 6 1)
+=&gt; (define y_0 6) 7</pre></details></article><article class="card q" id="q-G2"><div class="ch"><span class="num">G2</span><label class="done"><input type="checkbox" data-k="G2"> Got it</label></div><p>Step to a value:</p><pre>(define (g h) (lambda (n) (h (h n))))
+((g add1) 5)</pre><details class="ans"><summary>Show answer</summary><pre>=&gt; (((lambda (h) (lambda (n) (h (h n)))) add1) 5)
+=&gt; ((lambda (n) (add1 (add1 n))) 5)
+=&gt; (add1 (add1 5))
+=&gt; (add1 6)
+=&gt; 7</pre></details></article><article class="card q" id="q-G3"><div class="ch"><span class="num">G3</span><label class="done"><input type="checkbox" data-k="G3"> Got it</label></div><p>Step to a value:</p><pre>(define x 4)
+(local [(define x 10) (define (sq y) (* y x))] (sq x))</pre><details class="ans"><summary>Show answer</summary><pre>=&gt; (define x_0 10) (define (sq_0 y) (* y x_0)) (sq_0 x_0)
+=&gt; (define x_0 10) (define (sq_0 y) (* y x_0)) (sq_0 10)
+=&gt; (define x_0 10) (define (sq_0 y) (* y x_0)) (* 10 x_0)
+=&gt; (define x_0 10) (define (sq_0 y) (* y x_0)) (* 10 10)
+=&gt; (define x_0 10) (define (sq_0 y) (* y x_0)) 100</pre><p class="note">The outer x (4) is never used: inside the local, x means the local x. Applying sq_0 is one step (its body with y replaced).</p></details></article></div></section>
+
+<section id="short"><h2>Short answers</h2><p class="lead">Sorting, randomness, stepping rules and history. Say the answer, then open to check.</p><div class="flashes"><details class="flash"><summary>Insertion sort, worst case</summary><p>O(n²). It is stable.</p></details><details class="flash"><summary>Merge sort, worst case</summary><p>O(n log n). It can be stable.</p></details><details class="flash"><summary>Is Racket's built-in sort stable?</summary><p>Yes.</p></details><details class="flash"><summary>(= 2 (sqr (sqrt 2)))</summary><p>false: (sqrt 2) is inexact, so the square is not exactly 2.</p></details><details class="flash"><summary>(random 1)</summary><p>Always 0. (random n) gives a natural number from 0 to n − 1.</p></details><details class="flash"><summary>A list of 100 random numbers from 1 to 100</summary><p>(build-list 100 (lambda (i) (add1 (random 100))))</p></details><details class="flash"><summary>Turing complete</summary><p>Can compute anything a Turing machine can, given enough time and memory.</p></details><details class="flash"><summary>Busy beaver</summary><p>The Turing machine with n states that runs the most steps before halting.</p></details><details class="flash"><summary>Halting problem</summary><p>No program can decide, for every program and input, whether it halts.</p></details><details class="flash"><summary>Ada Lovelace</summary><p>Wrote about how to use Babbage's Analytical Engine; often called the first programmer.</p></details><details class="flash"><summary>Grace Hopper</summary><p>Built the first compiler, working for the US Navy.</p></details><details class="flash"><summary>John McCarthy</summary><p>Created Lisp, Racket's ancestor.</p></details><details class="flash"><summary>David Hilbert</summary><p>Posed a famous set of mathematical problems, including whether maths can be decided mechanically.</p></details><details class="flash"><summary>Alan Turing</summary><p>Turing machines: an unbounded tape plus finite control.</p></details><details class="flash"><summary>Alonzo Church</summary><p>Lambda calculus.</p></details><details class="flash"><summary>Katherine Johnson</summary><p>Calculations for NASA that were critical to the first crewed spaceflights.</p></details><details class="flash"><summary>John von Neumann</summary><p>The stored-program computer design: program and data in the same memory.</p></details><details class="flash"><summary>α-conversion (local)</summary><p>Rename each local name to a fresh one (name_0), lift the definitions to the top, replace the local with its body. All one step.</p></details><details class="flash"><summary>β-reduction (lambda)</summary><p>((lambda (x) e) v) ⇒ e with x replaced by v. A function's name is first replaced by its lambda (one step). A lambda is already a value: don't simplify inside it.</p></details><details class="flash"><summary>(or (&lt; 1 2) (/ 1 0))</summary><p>true: or stops at the first true, so (/ 1 0) never runs.</p></details><details class="flash"><summary>(list 1 (list 2) 3) with cons only</summary><p>(cons 1 (cons (cons 2 empty) (cons 3 empty)))</p></details><details class="flash"><summary>'(1 (2 3) a)</summary><p>(list 1 (list 2 3) 'a). Quote makes symbols of names, and lists of brackets.</p></details></div></section>
+</main>
+<footer>Exam: Monday Dec 14 at 7:00 pm, 150 minutes. Stop studying at 6:45. You've done the hard part of the course already; today is about putting the shapes on paper.</footer>
+<script>{
+const KEY="cs135cram:";
+const get=k=>{try{return localStorage.getItem(KEY+k)==="1"}catch(e){return false}};
+const set=(k,v)=>{try{localStorage.setItem(KEY+k,v?"1":"0")}catch(e){}};
+const boxes=[...document.querySelectorAll("input[data-k]")];
+const qs=boxes.filter(b=>b.closest(".q"));
+const prog=document.getElementById("prog");
+const upd=()=>{const n=qs.filter(b=>b.checked).length;prog.textContent=n+" of "+qs.length+" practice questions done";
+  const items=[...document.querySelectorAll("#sched li")];items.forEach(li=>li.classList.remove("now"));
+  const next=items.find(li=>!li.querySelector("input").checked);if(next)next.classList.add("now");};
+boxes.forEach(b=>{b.checked=get(b.dataset.k);b.addEventListener("change",()=>{set(b.dataset.k,b.checked);upd();});});
+upd();
+const stop=new Date("2026-12-14T18:45:00-05:00");
+const clock=document.getElementById("clock");const lab=clock.querySelector("small");
+const tick=()=>{const ms=stop-new Date();let t;
+  if(ms<=0)t="Stop";else{const h=Math.floor(ms/3600000),m=Math.floor(ms%3600000/60000);t=h+"h "+String(m).padStart(2,"0")+"m";}
+  clock.firstChild.nodeValue=t;};
+tick();setInterval(tick,30000);
+}</script>
+</body></html>
