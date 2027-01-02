@@ -1,0 +1,4 @@
+# Working notes stay on GitHub but are not published as web pages.
+exclude:
+  - PROCESS.md
+  - UPDATING.md
