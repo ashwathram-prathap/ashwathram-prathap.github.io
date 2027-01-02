@@ -753,7 +753,7 @@
     var LINK = { "Apple Metal": "#engine", "STM32": "#cube", "C++ (Arduino)": "#cube", "Python": "#tracker", "Snowflake Cortex": "#unimate", "ElevenLabs": "#unimate", "TypeScript": "#unimate", "Claude Code": "#careeros", "Codex": "#engine" };
     var L = ["Python", "Java", "TypeScript", "Node.js", "C++ (Arduino)", "Apple Metal", "STM32"];
     var R = ["Claude Code", "Codex", "Snowflake Cortex", "ElevenLabs", "Power BI", "Excel modelling"];
-    var Tp = ["Google AI Cert.", "Reliability Clearance"], B = ["English", "Tamil"];
+    var Tp = ["Google AI Cert."], B = ["English", "Tamil"];
     function esc(t) { return t.replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
     function cls(label, kind) { return kind === "L" ? "pin-cs" : /Power BI|Excel/.test(label) ? "pin-bba" : kind === "R" ? "pin-ai" : "pin-o"; }
     function wrapLink(inner, label) { var h = LINK[label]; return h ? '<a href="' + h + '" class="pin-link" aria-label="' + esc(label) + ': open the project that uses it">' + inner + "</a>" : inner; }
