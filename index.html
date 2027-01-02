@@ -129,7 +129,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Tinos:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20270101a">
+  <link rel="stylesheet" href="styles.css?v=20270102b">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -315,6 +315,7 @@
       <section class="frame ds-sec block" aria-labelledby="activity" data-key="activity" data-show="all tech">
         <div class="block-head"><h2 class="ds-h" id="activity"><span class="ds-n index"></span><span class="t-all">Activity</span><span class="t-cs">Typical activity</span><span class="t-biz">Activity</span></h2></div>
         <div class="block-body">
+          <div class="heat-years mono" id="heat-years" role="group" aria-label="Contribution year" hidden></div>
           <div class="heat-scroll" id="heat-scroll" hidden tabindex="0" aria-label="GitHub contribution heatmap, scrollable">
             <div class="heat" id="heat" role="img" aria-label="GitHub contribution heatmap"></div>
           </div>
@@ -400,7 +401,7 @@
       else new MutationObserver(function (m, obs) { if (r.classList.contains("ap1-static")) { paint(); obs.disconnect(); } }).observe(r, { attributes: true, attributeFilter: ["class"] });
     })();
   </script>
-  <script src="site.js?v=20270102a"></script>
+  <script src="site.js?v=20270102b"></script>
   <script>if (window.self !== window.top) document.querySelector(".wayback-btn").hidden = true;</script>
 </body>
 </html>

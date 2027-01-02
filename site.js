@@ -709,39 +709,64 @@
     tr.innerHTML = html + (simple || calm ? "" : '<span aria-hidden="true">' + html + "</span>");
   })();
 
-  /* GitHub contributions. A real grid or nothing invented: on failure, just the profile link */
+  /* GitHub contributions, one calendar year at a time. A real grid or nothing invented: on failure, just the profile link */
   (function () {
     var grid = $("#heat"); if (!grid || !window.fetch) return;
-    var URL_ = "https://github-contributions-api.jogruber.de/v4/ashwathram-prathap?y=last", KEY = "heat-v1";
+    var URL_ = "https://github-contributions-api.jogruber.de/v4/ashwathram-prathap?y=all", KEY = "heat-v2";
+    /* "today" as YYYY-MM-DD in Toronto, so the year turns over at local midnight */
+    var today = new Date().toLocaleDateString("en-CA", { timeZone: "America/Toronto" });
+    function fmt(n) { return Number(n).toLocaleString("en-CA"); }
     function draw(data) {
-      var days = data && data.contributions; if (!days || !days.length) return;
-      /* phones show the most recent half year, labelled as such */
-      var narrow = window.innerWidth < 640;
-      if (narrow) days = days.slice(-182);
-      var first = new Date(days[0].date + "T00:00:00");
-      for (var i = 0; i < first.getDay(); i++) { var pad = document.createElement("span"); pad.className = "heat-pad"; grid.appendChild(pad); }
-      grid.style.setProperty("--weeks", Math.ceil((first.getDay() + days.length) / 7));
-      var total = 0;
-      days.forEach(function (d) {
-        var cell = document.createElement("span"), lvl = Math.max(0, Math.min(4, Number(d.level) || 0));
-        cell.className = "heat-cell l" + lvl; cell.title = d.count + (d.count === 1 ? " contribution" : " contributions") + " on " + d.date;
-        total += Number(d.count) || 0; grid.appendChild(cell);
+      var all = data && data.contributions; if (!all || !all.length) return;
+      all = all.slice().sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
+      var years = [];
+      all.forEach(function (d) { var y = d.date.slice(0, 4); if (y <= today.slice(0, 4) && years.indexOf(y) < 0) years.push(y); });
+      if (!years.length) return;
+      years.reverse();
+      var wrap = $("#heat-scroll"), bar = $("#heat-years");
+      function show(year) {
+        var days = all.filter(function (d) { return d.date.slice(0, 4) === year; });
+        grid.textContent = "";
+        var first = new Date(days[0].date + "T00:00:00");
+        for (var i = 0; i < first.getDay(); i++) { var pad = document.createElement("span"); pad.className = "heat-pad"; grid.appendChild(pad); }
+        grid.style.setProperty("--weeks", Math.ceil((first.getDay() + days.length) / 7));
+        var total = 0, now = null;
+        days.forEach(function (d) {
+          var cell = document.createElement("span"), lvl = Math.max(0, Math.min(4, Number(d.level) || 0));
+          cell.className = "heat-cell l" + lvl;
+          if (d.date <= today || Number(d.count) > 0) {
+            cell.title = fmt(d.count) + (Number(d.count) === 1 ? " contribution" : " contributions") + " on " + d.date;
+            now = cell;
+          }
+          total += Number(d.count) || 0; grid.appendChild(cell);
+        });
+        var label = fmt(total) + (total === 1 ? " contribution in " : " contributions in ") + year;
+        grid.setAttribute("aria-label", "GitHub contribution grid: " + label);
+        $("#heat-total").textContent = label + " on ";
+        Array.prototype.forEach.call(bar.children, function (b) { b.setAttribute("aria-pressed", String(b.textContent === year)); });
+        wrap.hidden = false;
+        /* on narrow screens, keep the latest day in view */
+        wrap.scrollLeft = now ? Math.max(0, now.getBoundingClientRect().right - grid.getBoundingClientRect().left + 40 - wrap.clientWidth) : 0;
+      }
+      bar.textContent = "";
+      years.forEach(function (y) {
+        var b = document.createElement("button"); b.type = "button"; b.textContent = y;
+        b.addEventListener("click", function () { show(y); });
+        bar.appendChild(b);
       });
-      var span = narrow ? "the last 6 months" : "the last year";
-      var label = (narrow || !(data.total && data.total.lastYear != null) ? total : data.total.lastYear) + " contributions in " + span;
-      grid.setAttribute("aria-label", "GitHub contribution grid: " + label + ", " + days[0].date + " to " + days[days.length - 1].date);
-      $("#heat-total").textContent = label + " on ";
-      var lastDay = null; days.forEach(function (d) { if (Number(d.count) > 0) lastDay = d.date; });
+      bar.hidden = years.length < 2;
+      show(years[0]);
+      var lastDay = null; all.forEach(function (d) { if (Number(d.count) > 0) lastDay = d.date; });
       var sb = $("#sb-git");
       if (sb && lastDay) { sb.textContent = "Last commit " + new Date(lastDay + "T12:00:00").toLocaleDateString("en-CA", { month: "short", day: "numeric" }); sb.hidden = false; }
-      var wrap = $("#heat-scroll"); wrap.hidden = false; wrap.scrollLeft = wrap.scrollWidth;
     }
     var cached = null;
     try { cached = JSON.parse(sessionStorage.getItem(KEY)); } catch (e) {}
-    if (cached && cached.data && Date.now() - cached.t < 3600000) { draw(cached.data); return; }
+    if (cached && cached.data && Date.now() - cached.t < 600000) { draw(cached.data); return; }
     var ctl = window.AbortController ? new AbortController() : null;
     var to = setTimeout(function () { if (ctl) ctl.abort(); }, 6000);
-    fetch(URL_, ctl ? { signal: ctl.signal } : undefined)
+    /* no-cache: revalidate, so the browser never shows yesterday's count */
+    fetch(URL_, { cache: "no-cache", signal: ctl ? ctl.signal : undefined })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (data) { clearTimeout(to); try { sessionStorage.setItem(KEY, JSON.stringify({ t: Date.now(), data: data })); } catch (e) {} draw(data); })
       .catch(function () { clearTimeout(to); var n = $("#heat-total"); if (n) n.textContent = "Contribution history lives on "; });

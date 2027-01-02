@@ -349,6 +349,10 @@ kbd { font-family: var(--mono); font-size: 0.68rem; padding: 0.05rem 0.35rem; bo
 .heat-cell { background: rgba(160, 185, 230, 0.08); }
 .heat-cell.l1 { background: #4A3A10; } .heat-cell.l2 { background: #7A5E14; } .heat-cell.l3 { background: #B88A1C; } .heat-cell.l4 { background: #E5B42B; }
 .heat-note { margin: 0.7rem 0 0; color: var(--ink-3); }
+.heat-years { display: inline-flex; justify-self: start; gap: 2px; padding: 2px; margin-bottom: 0.6rem; border: 1px solid var(--rule-2); border-radius: 999px; }
+.heat-years[hidden] { display: none; }
+.heat-years button { font: inherit; font-size: 0.74rem; color: var(--ink-3); background: none; border: 0; border-radius: 999px; padding: 0.25rem 0.7rem; cursor: pointer; }
+.heat-years button[aria-pressed="true"] { background: var(--ink); color: #05070C; }
 
 /* Package information */
 .pkg td:first-child { width: 4.5rem; }
@@ -685,7 +689,7 @@ kbd { font-family: var(--mono); font-size: 0.68rem; padding: 0.05rem 0.35rem; bo
 
 /* ---------- Print: a clean one-pager for recruiters ---------- */
 @media print {
-  .rail, .nav, .statusbar, .ticker, .dock, .cur-cv, .cur-tag, .fx-cv, .reveal, .palette, .ach-panel, .ach-toast, .unlock, .figs, .nb-fig, .pinout, .heat-scroll, .heat-note, .mode, .rings, .quotes-wrap { display: none !important; }
+  .rail, .nav, .statusbar, .ticker, .dock, .cur-cv, .cur-tag, .fx-cv, .reveal, .palette, .ach-panel, .ach-toast, .unlock, .figs, .nb-fig, .pinout, .heat-scroll, .heat-years, .heat-note, .mode, .rings, .quotes-wrap { display: none !important; }
   body, .sheet, :root[data-lens] .sheet { background: #fff !important; color: #000 !important; }
   .sheet * { color: #000 !important; background: transparent !important; box-shadow: none !important; text-shadow: none !important; }
   .fb { grid-template-columns: 1fr !important; padding: 0.6rem 0 !important; border: 0 !important; break-inside: avoid; }
@@ -1144,7 +1148,7 @@ ol.revs > li[data-side="bba"] .rev-role h3 { font-family: var(--serif); font-wei
 
 /* Simple, simpler: plain black paper, one column of work, no decoration */
 .simple .sheet { background-image: none !important; background-color: #07080B; }
-.simple .reveal-aura, .simple .rail, .simple .fig-switch, .simple .pinout, .simple .heat-scroll, .simple .ds-rev, .simple .bars, .simple .nb-fig { display: none !important; }
+.simple .reveal-aura, .simple .rail, .simple .fig-switch, .simple .pinout, .simple .heat-scroll, .simple .heat-years, .simple .ds-rev, .simple .bars, .simple .nb-fig { display: none !important; }
 .simple .chap-reveal, .simple .chap-eng, .simple .chap-fab, .simple .chap-biz { display: none !important; }
 .simple .reveal-pin { grid-template-areas: "hero hero hero still still still"; background-image: none; padding-bottom: 1rem; }
 @media (max-width: 860px) { .simple .reveal-pin { grid-template-areas: "hero" "still"; } }
